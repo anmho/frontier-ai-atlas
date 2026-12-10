@@ -51,3 +51,9 @@
 
 .plan-mobile-summary{display:none}.plan-number:has(input[aria-label$="($)"]) small{order:-1;padding:0 0 0 7px}
 @media(max-width:800px){.plan-mobile-summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;position:sticky;top:54px;z-index:3;background:var(--paper-2);border:1px solid var(--line-strong);padding:6px 12px;margin:12px 0 16px;font:13px var(--mono)}.plan-mobile-summary strong{font:500 19px var(--serif);color:var(--green)}}
+.plan-home-choices .plan-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sticker-sharedLuxury{background-image:url('./assets/plan-shared.webp')}
+#shared-luxury{scroll-margin-top:125px}
+.plan-listing{font-size:14px;line-height:1.55;border-inline-start:3px solid var(--gold);padding-inline-start:12px}
+.plan-listing a{text-decoration:underline}
+@media(max-width:420px){.plan-home-choices .plan-choice-grid{grid-template-columns:1fr}}

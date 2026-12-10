@@ -52,3 +52,9 @@ Event rows retain the original date precision, the published round or event type
 The planner at `#lifestyle` uses fictional example inputs from `src/data/lifestyle.js`. The budget and equity views share income assumptions in memory for the life of the tab. Housing percentages apply to rent and shared utilities. Deposits and down payments affect upfront cash. Enter car principal after any down payment. Annual allowances represent expenses outside the monthly inputs. The equity comparison uses pre-tax cash pay and option spreads, while the lifestyle comparison uses the editable take-home share.
 
 The six original cut-paper illustrations in `src/assets/plan-*.webp` depict representative room layouts and vehicles. The apartment cutaways are illustrations of housing types, independent of specific properties.
+
+### Closing thesis and protected editions
+
+The closing thesis combines the dated research with figures computed by the lifestyle model. The final scenario commentary updates in the browser when the planner or career review changes. Running `npm run build` always produces the public, illustrative edition.
+
+The existing owner deployment supplies local, Git-ignored files in `.owner-edition/` (edition.json and home.webp). Only for the Access-protected custom domain, run `ATLAS_OWNER_EDITION=1 npm run build` followed by `wrangler deploy`. Keep private builds out of GitHub Pages and public artifact uploads. Rebuild normally before using dist for a public preview.

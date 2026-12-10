@@ -2,6 +2,7 @@
 export const housing = [
   {id:'room', name:'Rented room', hint:'Private bedroom · shared common areas', rent:1400, share:100, utilities:100, deposit:1400},
   {id:'shared', name:'Shared two-bedroom', hint:'Two bedrooms · split the lease', rent:4800, share:50, utilities:260, deposit:2400},
+  {id:'sharedLuxury', name:'Shared luxury two-bedroom', hint:'Two tenants · split the luxury lease', rent:6200, share:50, utilities:260, deposit:3100},
   {id:'luxury', name:'Luxury apartment', hint:'Entire apartment · sole tenant', rent:4200, share:100, utilities:250, deposit:4200}
 ];
 export const transport = [
@@ -45,4 +46,11 @@ export function evaluatePlan(s, home, car) {
   const payout = s.liquidity === 'sale' ? spread : 0;
   const breakEven = grossGap <= 0 ? 0 : share > 0 ? (grossGap + exercise)/share : Infinity;
   return {homeCost,payment,carCost:payment+car.running,other,recurring,spending,upFront,netPay,target,margin,requiredNet,firstYear,grossGap,share,exercise,modeledValue,spread,payout,breakEven,advantage:payout-grossGap};
+}
+
+export function baselinePlan(b) {
+  return {...initialPlan, home:'sharedLuxury',income:b.income,alternative:b.alternative,
+    bonus:b.bonus,reference:b.reference,ownership:b.options/b.shares*100,
+    dilution:b.dilution,strike:b.options*b.unitStrike,multiple:1,
+    net:Math.round(b.netMonthly*120000/b.income)/100};
 }

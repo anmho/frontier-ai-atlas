@@ -1,3 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+
 const base = process.env.BASE_PATH || '/';
-export default defineConfig({ base, build: { outDir: 'dist', emptyOutDir: true } });
+const ownerEdition = process.env.ATLAS_OWNER_EDITION === '1';
+const privateFile = name => readFileSync(new URL('./.owner-edition/' + name, import.meta.url));
+
+export default defineConfig({
+  base,
+  define: { __ATLAS_EDITION__: ownerEdition ? JSON.stringify(JSON.parse(privateFile('edition.json'))) : 'null' },
+  plugins: ownerEdition ? [{
+    name: 'owner-housing-art',
+    generateBundle() {
+      this.emitFile({type:'asset', fileName:'assets/owner-home.webp', source:privateFile('home.webp')});
+    }
+  }] : [],
+  build: { outDir:'dist', emptyOutDir:true }
+});

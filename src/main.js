@@ -17,6 +17,7 @@ import { diagrams } from './data/diagrams.js';
 import { calculators, roadmap } from './data/calculators.js';
 import { skillTree, positionPaths, companyAxes, companyMap } from './data/visualizations.js';
 import { learningResources, resourcePaths } from './data/learning-resources.js';
+import { mountConclusion } from './conclusion.js';
 import { mountLifestyle } from './lifestyle.js';
 import { mountFunding, fundingSearchEntries } from './funding.js';
 import { mountSalaryBands, salarySearchEntries } from './salary-bands.js';
@@ -26,7 +27,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const sections = [
- ['overview','Overview'],['systems-map','Systems map'],['curriculum','Curriculum'],['failure-atlas','Failure atlas'],['diagram-lab','Diagram lab'],['calculators','Calculators'],['market-map','Company & skill map'],['career-paths','Career pathways'],['reading-room','Learning resources'],['roadmap','Learning roadmap'],['base-pay','Base pay by specialty'],['funding','Funding & exits'],['lifestyle','Equity & lifestyle']
+ ['overview','Overview'],['systems-map','Systems map'],['curriculum','Curriculum'],['failure-atlas','Failure atlas'],['diagram-lab','Diagram lab'],['calculators','Calculators'],['market-map','Company & skill map'],['career-paths','Career pathways'],['reading-room','Learning resources'],['roadmap','Learning roadmap'],['base-pay','Base pay by specialty'],['funding','Funding & exits'],['lifestyle','Equity & lifestyle'],['conclusion','Closing thesis']
 ];
 const nav = sections.map(([id,name],i)=>`<a href="#${id}" class="nav-link ${i===0?'active':''}" data-section="${id}"><span class="nav-index">${String(i+1).padStart(2,'0')}</span>${name}</a>`).join('');
 $('#app').innerHTML = `
@@ -54,13 +55,14 @@ $('#app').innerHTML = `
 <section class="section" id="base-pay"></section>
 <section class="section" id="funding"></section>
 <section class="section" id="lifestyle"></section>
-<footer class="footer"><div class="footer-brand"><span class="brand-mark">FA</span><div><b>Frontier AI Atlas</b><small>A continuously extensible field reference</small></div></div><div>PUBLIC RESEARCH EDITION <span>·</span> 09 DEC 2026<br><small>Built for learning, measurement, and careful technical judgment.</small></div><a href="#overview">Back to top ↑</a></footer>
+<section class="section" id="conclusion"></section>
+<footer class="footer"><div class="footer-brand"><span class="brand-mark">FA</span><div><b>Frontier AI Atlas</b><small>A continuously extensible field reference</small></div></div><div>${__ATLAS_EDITION__?'PROTECTED OWNER EDITION':'PUBLIC RESEARCH EDITION'} <span>·</span> 09 DEC 2026<br><small>Built for learning, measurement, and careful technical judgment.</small></div><a href="#overview">Back to top ↑</a></footer>
 </main></div>
 <div class="search-modal" id="search-modal" aria-hidden="true"><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search atlas"><div class="search-input-wrap"><span>⌕</span><input id="global-search" placeholder="Search topics, skills, failure modes…" autocomplete="off"><kbd>ESC</kbd></div><div class="search-results" id="search-results"><p class="search-empty">Search the curriculum, failure atlas, diagrams and references.</p></div><div class="search-foot">ENTER open · ↑↓ navigate · ESC close</div></div></div>`;
 
 mountSalaryBands($('#base-pay'));
 mountFunding($('#funding'));
-const showPlannerView=mountLifestyle($('#lifestyle'));
+const showPlannerView=mountLifestyle($('#lifestyle'),mountConclusion($('#conclusion')));
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-planner-view]');if(a)showPlannerView(a.dataset.plannerView)});
 function renderLayerDetail(id){const x=layers.find(a=>a.id===id)||layers[0];$('#layer-detail').innerHTML=`<span class="mini-kicker">LAYER ${String(layers.indexOf(x)+1).padStart(2,'0')}</span><h3>${esc(x.name)}</h3><p>${esc(x.detail)}</p><div class="skill-chips">${x.skills.map(s=>`<a href="#curriculum" class="skill-chip">${esc(s)}</a>`).join('')}</div><div class="layer-stamp">SYSTEM MAP <b>↗</b></div>`}
 renderLayerDetail(layers[0].id);
@@ -121,7 +123,7 @@ function $$(s,root=document){return [...root.querySelectorAll(s)]}renderRoadmap(
 const themeSaved=localStorage.getItem('frontier-atlas-theme');if(themeSaved)document.documentElement.dataset.theme=themeSaved;$('#theme-toggle').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('frontier-atlas-theme',next)});
 // Search overlays and navigation.
 const modal=$('#search-modal'),searchInput=$('#global-search');function closeSearch(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');searchInput.value=''}function openSearch(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');setTimeout(()=>searchInput.focus(),0)}$('#search-open').addEventListener('click',openSearch);$('#search-modal').addEventListener('click',e=>{if(e.target===modal)closeSearch()});document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();openSearch()}if(e.key==='Escape')closeSearch()});
-const searchIndex=[{title:"Lifestyle cost calculator",section:"lifestyle",desc:"Apartment, room, car, budget, savings, compensation, equity, exit and break-even sliders"},...fundingSearchEntries,...salarySearchEntries,...sections.map(([id,name])=>({title:name,section:id,desc:`Open ${name} section`})),...curriculum.map(c=>({title:c.name,section:'curriculum',desc:`${c.domain} · ${c.stage}`})),...failures.map(f=>({title:f.name,section:'failure-atlas',desc:`${f.domain} · ${f.mechanism}`})),...diagrams.map(d=>({title:d.title,section:'diagram-lab',desc:d.caption})),...papers.map(p=>({title:p[0],section:'reading-room',desc:p[2]}))];
+const searchIndex=[{title:'Closing thesis & recommendation',section:'conclusion',desc:'Decision, evidence, cash gap, equity outcomes and career fit'},{title:__ATLAS_EDITION__?.home.name || 'Shared luxury two-bedroom',section:'shared-luxury',desc:'Shared luxury apartment, rent split and utilities'}, {title:"Lifestyle cost calculator",section:"lifestyle",desc:"Apartment, room, car, budget, savings, compensation, equity, exit and break-even sliders"},...fundingSearchEntries,...salarySearchEntries,...sections.map(([id,name])=>({title:name,section:id,desc:`Open ${name} section`})),...curriculum.map(c=>({title:c.name,section:'curriculum',desc:`${c.domain} · ${c.stage}`})),...failures.map(f=>({title:f.name,section:'failure-atlas',desc:`${f.domain} · ${f.mechanism}`})),...diagrams.map(d=>({title:d.title,section:'diagram-lab',desc:d.caption})),...papers.map(p=>({title:p[0],section:'reading-room',desc:p[2]}))];
 function showSearch(){const q=searchInput.value.toLowerCase().trim();const hits=q?searchIndex.filter(x=>`${x.title} ${x.desc}`.toLowerCase().includes(q)).slice(0,12):[];$('#search-results').innerHTML=hits.length?hits.map((x,i)=>`<a class="search-result" href="#${x.section}" data-result="${i}"><span><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></span><span>↗</span></a>`).join(''):`<p class="search-empty">${q?'No results. Try a system, skill, or failure mode.':'Search curriculum, failure modes, diagrams and papers.'}</p>`;$('#search-results').querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSearch))}searchInput.addEventListener('input',showSearch);document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.toggle('active',x===a));$('#sidebar').classList.remove('mobile-open');$('#scrim').classList.remove('visible')}));
 // Highlight active section during scroll.
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.section===e.target.id))}},{rootMargin:'-25% 0px -65% 0px'});sections.forEach(([id])=>{const e=document.getElementById(id);if(e)observer.observe(e)});
