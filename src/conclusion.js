@@ -48,13 +48,13 @@ function rentFigure(plan,home){
   const car=edition?.car;
   const compare=car?[home,edition.currentHome].map(h=>{
     const m=evaluatePlan(plan,h,car);
-    return `<div class="plan-line"><span>${h.name}</span><b>${exact(m.margin)} / mo</b></div>`;
+    return `<div class="th-budget-row"><div class="plan-line"><span>${h.name} · after expenses</span><b>${exact(m.cashSurplus)} / mo</b></div><small>After savings target ${exact(m.margin)} / mo</small></div>`;
   }).join(''):'';
   return `<figure class="th-rent"><figcaption><span class="mini-kicker">MONTHLY CASH · ${b?'WORKING ESTIMATE':'ILLUSTRATION'}</span><h3>Protect the apartment first.</h3></figcaption>
     <p>${exact(rent)} in housing costs uses ${(100*rent/takeHome).toFixed(1)}% of ${dollars(takeHome)} in estimated take-home. That leaves <b>${exact(takeHome-rent)}</b> for the vehicle, living expenses and savings.</p>
     <div class="th-rent-bar" aria-hidden="true"><i style="width:${Math.min(100,100*rent/takeHome)}%"></i></div>
     <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} base lease split equally, plus your parking and share of utilities and building fees. Deposit unquoted.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p>
-    ${car?`<h4>Left after monthly expenses with the M340i</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. The figures include expense headroom and subtract the cash portion of the savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
+    ${car?`<h4>Left after monthly expenses with the M340i</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. Main figures subtract expenses and headroom. Smaller figures also subtract the cash savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
 }
 export function mountConclusion(root){
   const plan=b?baselinePlan(b):{...initialPlan};
@@ -89,7 +89,7 @@ export function mountConclusion(root){
     refresh();new MutationObserver(refresh).observe(lab,{childList:true,subtree:true,characterData:true});
   });
   return ({plan:s,metrics:m,homeName,carName})=>{
-    root.querySelector('[data-live-budget]').textContent=`${homeName} with ${carName} leaves ${signed(m.margin)} per month ${s.buffer || s.savings?'after the entered expenses, headroom and savings target':'after budgeted expenses and before additional savings'}. ${m.margin<0?'Reduce recurring costs or secure more liquid pay before relying on this plan.':'The entered monthly budget clears. Check omitted expenses and the upfront cash requirement of '+dollars(m.upFront)+'.'}`;
+    root.querySelector('[data-live-budget]').textContent=`${homeName} with ${carName} leaves ${signed(m.cashSurplus)} per month after expenses and headroom, then ${signed(m.margin)} after the savings target. ${m.margin<0?'The savings target is not fully covered by this budget. Check the upfront cash requirement of '+dollars(m.upFront)+'.':'The entered budget and savings target clear. Check omitted expenses and the upfront cash requirement of '+dollars(m.upFront)+'.'}`;
     const hurdle=m.grossGap<=0?'Startup liquid pay already covers the comparison.':Number.isFinite(m.breakEven)?'The break-even distributable sale is '+billions(m.breakEven)+'.':'With zero vested ownership, a sale cannot close this pay gap.';
     root.querySelector('[data-live-equity]').textContent=`Over ${s.years} year${s.years===1?'':'s'}, ${s.liquidity==='round'?'a financing yields zero cash proceeds':'the selected sale yields '+dollars(m.afterTax)+' after exercise and modeled tax'}. The startup path finishes ${dollars(Math.abs(m.advantage))} ${m.advantage<0?'behind':m.advantage>0?'ahead of':'away from'} the alternative in gross cash. ${hurdle}`;
   };
