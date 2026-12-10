@@ -9,7 +9,8 @@ const signed = n => (Math.round(n)>0?'+':'')+usd(n);
 const field = (id,label,max,step,unit,min=0) => ({id,label,max,step,unit,min});
 const payFields=[
   field('income','Startup liquid pay per year',1000000,1000,'$'),
-  field('alternative','Alternative liquid pay per year',1000000,1000,'$'),
+  field('alternative','Snap liquid pay · year 1',1000000,1000,'$'),
+  field('alternativeLater','Snap liquid pay · year 2 onward',1000000,1000,'$'),
   field('net','Take-home share after payroll deductions',100,.01,'%',1)
 ];
 const housingFields=[
@@ -56,7 +57,7 @@ const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-rea
 const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
 function renderPayTimeline(years, equityAfterTax, hasSale, exitYear) {
   const max=Math.max(1,...years.flatMap(y=>[y.snap,y.startup]));
-  return `<div class="pay-timeline-legend"><span><i class="snap"></i>Snap · liquid pay</span><span><i class="startup"></i>Straiker · take-home</span></div>${years.map(y=>`<div class="pay-timeline-row"><b class="timeline-year">Year ${y.year}</b><div class="timeline-bars"><span class="timeline-bar snap" style="width:${100*y.snap/max}%"><small>Snap ${usd(y.snap)}</small></span><span class="timeline-bar startup" style="width:${100*y.startup/max}%"><small>Straiker ${usd(y.startup)}</small></span>${hasSale&&y.year===exitYear?`<strong class="timeline-equity">Exit proceeds ${usd(equityAfterTax)}</strong>`:''}</div></div>`).join('')}`;
+  return `<div class="pay-timeline-legend"><span><i class="snap"></i>Snap · liquid pay</span><span><i class="startup"></i>Straiker · take-home</span></div>${years.map(y=>`<div class="pay-timeline-row"><b class="timeline-year">Year ${y.year}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/max}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/max}%"></span><small class="timeline-value">${usd(y.startup)}</small></div>${hasSale&&y.year===exitYear?`<strong class="timeline-equity">Exit proceeds ${usd(equityAfterTax)}</strong>`:''}</div></div>`).join('')}`;
 }
 
 export function mountLifestyle(root,onUpdate) {
@@ -94,22 +95,22 @@ export function mountLifestyle(root,onUpdate) {
     ${line('Housing including parking & fees','homeCost')}${line('Vehicle including fuel','carCost')}${edition?itemFields.map(x=>line(x.label,x.id)).join(''):line('Living expenses & annual allowances','other')}${line('Listed monthly spending','recurring')}${line('Expense headroom','headroom')}${line('Spending with headroom','spending')}${line('Cash left after all-in costs','cashSurplus')}${line('Additional cash savings target','target')}${line('Take-home pay','netPay')}
     <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Purchases covered by annual allowances','covered')}${line('Year 1 listed cash outlay','yearOneListed')}${line('Year 1 balance after target','firstYear')}
     </aside></div>
-  <div data-pane="equity" class="plan-layout" hidden><div class="plan-editor"><h3>Your option grant</h3>
-    <div class="plan-fields">${controls(equityFields,'plan',s)}</div>
-    ${line('Total exercise cost at selected vesting','exercise')}
+  <div data-pane="equity" class="plan-layout plan-equity-layout" hidden><div class="plan-editor"><details class="plan-details plan-adjust"><summary>Adjust assumptions</summary><div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}</div></details>
     <details class="plan-details"><summary>Advanced options</summary><div class="plan-fields">
     <label class="plan-event">Sale tax treatment <select data-treatment><option value="iso">Qualifying ISO sale · long-term capital gain</option><option value="nso">Nonqualified options · exercise and sell together</option><option value="flat">Financial configurator · flat effective rate</option></select></label>
     <div data-flat-tax hidden>${controls([field('equityTax','Effective tax on option gain',95,1,'%')],'plan',s)}</div>
     ${detail('Vesting, company shares & sale terms',controls(grantFields,'plan',s)+'<label class="plan-event">Liquidity event <select data-event><option value="sale">Cash sale</option><option value="round">Private financing only</option></select></label>')}
     ${detail('Pay comparison assumptions',controls(terms,'plan',s))}
     </div></details>
-    </div><aside class="plan-receipt" aria-label="Equity comparison"><h3>Grant gain at exit</h3>
+    </div><aside class="plan-receipt equity-receipt" aria-label="Equity comparison">
+    <figure class="equity-timeline"><figcaption><span class="plan-overline">YEAR-BY-YEAR · AFTER TAX PAY</span><h3>Cash compensation and exit timing</h3><p>Annual take-home pay with the assumed option sale shown in its selected year. No investment growth is included.</p></figcaption><div data-pay-timeline></div></figure>
+    <h3>Grant gain at exit</h3>
     <div class="option-gains"><div><span>Before tax</span><strong data-read="gainBeforeTax"></strong></div><div><span>After tax</span><strong data-read="afterTax"></strong></div></div>
     ${line('Company exit valuation','modeledValue')}${line('Exit price per share','perShare')}${line('Exercise cost','exercise')}${line('Estimated tax','saleTax')}
-    <p data-read="equityNote"></p><p data-read="taxNote"></p><hr>
+    <p data-read="equityNote"></p>
+    <details class="plan-details"><summary>Tax treatment and assumptions</summary><div class="plan-notes"><p data-read="taxNote"></p><p data-read="comparisonNote"></p></div></details><hr>
     <h3>${edition?.alternativeName || 'Alternative'} baseline</h3>
-    ${line('Annual liquid compensation','alternative')}${line((edition?.startupName || 'Startup')+' annual starting pay','income')}${line('Gross liquid pay forgone over horizon','grossGap')}${line('After-tax pay forgone over horizon','netPayGap')}${line('Startup advantage after tax','netAdvantage')}
-    <p data-read="comparisonNote"></p><figure class="equity-timeline"><figcaption><span class="plan-overline">YEAR-BY-YEAR · AFTER TAX PAY</span><h4>Cash compensation and exit timing</h4><p>Annual take-home pay with the assumed option sale shown in its selected year. No investment growth is included.</p></figcaption><div data-pay-timeline></div></figure>
+    ${line('Year 1 liquid compensation','alternative')}${line('Year 2 onward liquid compensation','alternativeLater')}${line((edition?.startupName || 'Startup')+' annual starting pay','income')}${line('Gross liquid pay forgone over horizon','grossGap')}${line('After-tax pay forgone over horizon','netPayGap')}${line('Startup advantage after tax','netAdvantage')}
     ${detail('Gross comparison',line('Gross advantage over liquid pay','advantage')+line('Break-even sale vs. gross pay gap','breakEven'))}
     </aside></div>
   ${detail('Income assumptions · both views',controls(edition?[...payFields.slice(0,2),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s))}
@@ -144,14 +145,14 @@ export function mountLifestyle(root,onUpdate) {
       breakEven:Number.isFinite(m.breakEven)?compact(m.breakEven):'Unreachable',share:(m.share*100).toLocaleString('en-US',{maximumFractionDigits:6})+'%',
       budgetNote:'Monthly take-home after listed expenses and expense headroom. The smaller figure below subtracts your savings target.',
       taxNote:s.treatment==='iso'?'Qualifying ISO scenario for a single California filer. Hold the shares more than one year after exercise and more than two years after grant. Exercise-year AMT and later credits are excluded.':s.treatment==='nso'?'Assumes same-day NSO exercise and sale. The spread is wage income.':'Uses the financial configurator’s editable effective rate.',
-      comparisonNote:`Projection over ${s.years} years at flat ${edition?.alternativeName || "alternative"} pay. Includes the startup signing payment of ${usd(s.bonus)} and any entered raise. The illustrative option sale occurs in year ${Math.min(s.years,s.exitYear||4)}. No investment growth is included.`,
+      comparisonNote:`Projection over ${s.years} years. ${edition?.alternativeName||"Alternative"} pay is ${usd(s.alternative)} in year 1 and ${usd(s.alternativeLater??s.alternative)} in later years. Includes the startup signing payment of ${usd(s.bonus)} and any entered raise. The illustrative option sale occurs in year ${Math.min(s.years,s.exitYear||4)}. No investment growth is included.`,
       equityNote:s.liquidity==='sale'?'Gain is net of the exercise price. After-tax gain also deducts the estimated sale tax.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
     root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
     const netOf=gross=>s.retirement==null?gross*s.net/100:takeHome(gross,{retirement401k:s.retirement});
     const timeline=Array.from({length:s.years},(_,i)=>{
       const months=Math.min(12,Math.max(0,(i+1)*12-s.raiseMonth));
       const start=s.income+s.raise*months/12+(i===0?s.bonus:0);
-      return {year:i+1,snap:netOf(s.alternative),startup:netOf(start)};
+      return {year:i+1,snap:netOf(i===0?s.alternative:(s.alternativeLater??s.alternative)),startup:netOf(start)};
     });
     $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,m.afterTax,s.liquidity==='sale',Math.min(s.years,s.exitYear||4));
     mobileResult();

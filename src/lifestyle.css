@@ -85,3 +85,25 @@
 .timeline-bar.snap{background:var(--gold)}
 .timeline-bar small{position:absolute;left:7px;top:4px;font:10px var(--mono);color:#fff;white-space:nowrap}
 .timeline-equity{font:11px var(--mono);color:var(--green);padding:5px 0}
+#lifestyle>.section-heading{margin-bottom:14px}
+#lifestyle>.section-heading{margin-bottom:14px}
+.plan-equity-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.plan-equity-layout>.plan-editor{order:2}
+.plan-equity-layout>.equity-receipt{order:1;position:static}
+.plan-adjust{margin:0;background:var(--white)}
+.plan-adjust summary{padding:9px 12px}
+.equity-receipt>.equity-timeline{margin:0 0 22px;padding:clamp(18px,3vw,34px);background:var(--white)}
+.equity-timeline figcaption h3{font:500 clamp(24px,3vw,38px)/1.1 var(--serif);margin:0 0 5px}
+.equity-timeline figcaption p{max-width:70ch;font-size:14px;margin:5px 0 18px}
+.pay-timeline-row{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0}
+.timeline-bars{gap:8px}
+.timeline-bar{height:30px}
+.timeline-bar small{top:7px;left:10px;font-size:11px}
+.timeline-equity{font-size:13px;padding:7px 0 2px}
+.equity-receipt>.plan-details{margin-top:12px}
+@media(max-width:800px){.plan-equity-layout{grid-template-columns:minmax(0,1fr)}.pay-timeline-row{grid-template-columns:52px minmax(0,1fr);gap:8px}.timeline-bar small{font-size:9px}}
+.timeline-entry{display:grid;grid-template-columns:minmax(30px,1fr) 82px;align-items:center;gap:8px;min-width:0}
+.timeline-bar{min-width:4px;height:23px}
+.timeline-bar small{display:none}
+.timeline-value{font:11px var(--mono);text-align:right;white-space:nowrap}
+@media(max-width:800px){.timeline-entry{grid-template-columns:minmax(24px,1fr) 78px;gap:5px}.timeline-value{font-size:9px}}

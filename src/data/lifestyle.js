@@ -12,7 +12,7 @@ export const transport = [
   {id:'coupe', name:'BMW M4 Competition', hint:'Two-door sports coupe', balance:65000, apr:7, months:60, upfront:12000, running:650}
 ];
 export const initialPlan = {
-  home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:220000, net:70,
+  home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:450000, alternativeLater:600000, net:70,
   essentials:1400, annual:3600, oneOff:1500, buffer:10, savings:15,
   reference:500, exitBillions:1, treatment:"iso", options:50000, shares:50000000, unitStrike:.5, dilution:30, vest:100, equityTax:36, preference:0,
   years:4, exitYear:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
@@ -51,7 +51,9 @@ export function evaluatePlan(s, home, car) {
   const covered=Math.min(s.oneOff, (s.items || []).reduce((sum,item,i)=>sum+Math.min(item.covered || 0,12*s['expense'+i]),0));
   const yearOneListed=12*recurring+upFront-covered;
   const firstYear = firstYearNet - cashTarget(firstYearNet,Math.min(firstGross,s.retirement || 0)) - yearSpend - upFront + covered;
-  const grossGap = (s.alternative - s.income) * s.years - s.bonus - Math.max(0,horizon-s.raiseMonth)*s.raise/12;
+  const snapGross=Array.from({length:s.years},(_,year)=>year===0?s.alternative:(s.alternativeLater??s.alternative));
+  const startupGross=Array.from({length:s.years},(_,year)=>s.income+s.raise*Math.min(12,Math.max(0,(year+1)*12-s.raiseMonth))/12+(year===0?s.bonus:0));
+  const grossGap=snapGross.reduce((sum,pay,year)=>sum+pay-startupGross[year],0);
   const share = s.options/s.shares * (1-s.dilution/100) * s.vest/100;
   const exercise = s.unitStrike * s.options * s.vest/100;
   const modeledValue = s.exitBillions * 1e9;
@@ -68,7 +70,7 @@ export function evaluatePlan(s, home, car) {
     const raisedMonths=Math.min(12,Math.max(0,(year+1)*12-s.raiseMonth));
     const yearPay=s.income+s.raise*raisedMonths/12+(year===0?s.bonus:0);
     if(year+1===modeledExitYear)saleYearPay=yearPay;
-    netPayGap+=paycheck(s.alternative)-paycheck(saleYearPay);
+    netPayGap+=paycheck(year===0?s.alternative:(s.alternativeLater??s.alternative))-paycheck(saleYearPay);
   }
   const saleTax=optionSaleTax(gainBeforeTax,saleYearPay,s.retirement ?? 0,s.treatment,s.equityTax);
   const afterTax=gainBeforeTax-saleTax;
@@ -77,7 +79,7 @@ export function evaluatePlan(s, home, car) {
 }
 
 export function baselinePlan(b) {
-  return {...initialPlan, items:b.items,...Object.fromEntries(b.items.map((x,i)=>['expense'+i,x.amount])), retirement:b.retirement, annual:0, oneOff:b.oneOff, buffer:20, savings:20, income:b.income,alternative:b.alternative,
+  return {...initialPlan, items:b.items,...Object.fromEntries(b.items.map((x,i)=>['expense'+i,x.amount])), retirement:b.retirement, annual:0, oneOff:b.oneOff, buffer:20, savings:20, income:b.income,alternative:b.alternative,alternativeLater:b.alternativeLater,
     bonus:b.bonus,reference:b.reference,options:b.options,shares:b.shares,
     dilution:b.dilution,unitStrike:b.unitStrike,exitBillions:b.scenarioExit/1e9,
     net:Math.round(b.netMonthly*120000/b.income)/100};
