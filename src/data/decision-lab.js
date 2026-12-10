@@ -17,3 +17,11 @@ export const decisionGates = [
   'Write a downside case and identify what is reversible if the thesis fails.',
   'Name the evidence and review date that would make you change your choice.'
 ];
+
+export const decisionProtocol = [
+  {step:'S · SETTING',title:'Name the decision',text:'State the outcome, time horizon, reversibility, and constraints before comparing options.'},
+  {step:'P · PEOPLE',title:'Assign ownership',text:'You own the choice. Ask other people for evidence they can verify; don’t mistake their incentives or confidence for your decision.'},
+  {step:'A · ALTERNATIVES',title:'Compare real paths',text:'Include staying, switching, and a time-boxed or delayed path. Score the actual role and written terms, not the company label.'},
+  {step:'D · DECIDE',title:'Apply gates, then score',text:'Clear non-negotiables and recurring budget first. Use weighted career fit to surface trade-offs, then check which evidence could reverse the result.'},
+  {step:'E · EXPLAIN',title:'Write the trigger',text:'Record the reason, next action, owner, and review date. Reopen the decision when new evidence crosses that trigger.'}
+];

@@ -35,7 +35,7 @@ The workflow sets `BASE_PATH` from the repository name. For a local project-path
 - `src/data/calculators.js`: formulas, editable assumptions, and learning roadmap.
 - `src/data/learning-resources.js`: skill-linked textbooks, courses, code labs, official docs, research feeds, and frontier lab channels.
 - `src/data/visualizations.js`: skill progression, role-to-skill coverage, and company adjacency graphs.
-- `src/data/decision-lab.js` and `src/decision-lab.js`: local-only professional goal and career tradeoff scoring with a separate budget gate.
+- `src/data/decision-lab.js` and `src/decision-lab.js`: a local-only SPADE decision protocol, professional goal and career tradeoff scoring, evidence checks, and a separate budget gate.
 - `src/main.js`: reusable renderers, filtering, search, calculators, local checklist, theme, navigation.
 - `src/style.css`: responsive editorial design system.
 
