@@ -60,7 +60,7 @@ $('#app').innerHTML = `
 <section class="section" id="funding"></section>
 <section class="section" id="lifestyle"></section>
 <section class="section" id="conclusion"></section>
-<footer class="footer"><div class="footer-brand"><span class="brand-mark">FA</span><div><b>Frontier AI Atlas</b><small>A continuously extensible field reference</small></div></div><div>${__ATLAS_EDITION__?'PROTECTED OWNER EDITION':'PUBLIC RESEARCH EDITION'} <span>·</span> 09 DEC 2026<br><small>Built for learning, measurement, and careful technical judgment.</small></div><a href="#overview">Back to top ↑</a></footer>
+<footer class="footer"><div class="footer-brand"><span class="brand-mark">FA</span><div><b>Frontier AI Atlas</b><small>A continuously extensible field reference</small></div></div><div>${__ATLAS_EDITION__?'PROTECTED OWNER EDITION':'PUBLIC RESEARCH EDITION'} <span>·</span> 10 DEC 2026<br><small>Built for learning, measurement, and careful technical judgment.</small></div><a href="#overview">Back to top ↑</a></footer>
 </main></div>
 <div class="search-modal" id="search-modal" aria-hidden="true"><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search atlas"><div class="search-input-wrap"><span>⌕</span><input id="global-search" placeholder="Search topics, skills, failure modes…" autocomplete="off"><kbd>ESC</kbd></div><div class="search-results" id="search-results"><p class="search-empty">Search the curriculum, failure atlas, diagrams and references.</p></div><div class="search-foot">ENTER open · ↑↓ navigate · ESC close</div></div></div>`;
 

@@ -39,8 +39,8 @@ const studies = {
   },
   'Tesla Optimus': {
     heading: 'Optimus and Digital Optimus ML roles publish wide salary bands',
-    roles: ['Machine Learning Engineer, Realtime Games, Digital Optimus','SI Engineer, Computer Use Agents, Digital Optimus','Reinforcement Learning Engineer, Policy, Optimus','SI Engineer, Policy, Optimus','SI Engineer, Vision & Foundation Models, Optimus'],
-    note: 'These five current postings span $148K–$558K in annual salary, with Tesla stating cash and stock awards may be additional. The roles cover both software agents and embodied robot policies; the broad ranges are not a typical offer or total compensation estimate, and grant amounts are undisclosed.'
+    roles: ['Machine Learning Engineer, Realtime Games, Digital Optimus','SI Engineer, Computer Use Agents, Digital Optimus','Reinforcement Learning Engineer, Policy, Digital Optimus','Reinforcement Learning Engineer, Policy, Optimus','SI Engineer, Policy, Optimus','SI Engineer, Vision & Foundation Models, Optimus','SI Engineer, Manipulation, Optimus','Machine Learning Infrastructure Simulation Engineer, Optimus','SI Infrastructure Engineer, Distributed Training, Optimus'],
+    note: 'These nine current postings span $148K–$558K in published annual salary, with Tesla stating cash and stock awards may be additional. They cover agentic models, robot learning, manipulation, simulation, and distributed training infrastructure. The endpoints are broad posting ranges, not a typical offer or total compensation estimate; award values are undisclosed.'
   },
   'Reflection AI': {
     heading: 'Relevant research and infrastructure roles do not disclose numerical pay',

@@ -39,6 +39,7 @@ function careerEvidence(){
 function marketEvidence(){
   return `<article class="th-block"><h3>Can Straiker turn one finding into repeat business?</h3><p>${edition?.market || 'Straiker announced a $64M Series A, bringing reported funding to $85M. Customer retention and repeatable deployment matter more to the long-term case than the size of a financing.'} ${source('https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce','Straiker funding announcement')}</p>
     <p>Straiker describes a concrete product workflow. A finding from STAR Labs can become a regression test in Ascend AI and a runtime policy in Defend AI. A customer that reruns the test after each release has a reason to keep paying. A finding that travels safely to a second deployment could make the product cheaper to deliver. ${source('https://www.straiker.ai/platform','Straiker platform')}</p>
+    <p><b>The market hypothesis.</b> The “market for silver bullets” argument is that better information about product capabilities can improve buyer and seller decisions. For Straiker, that thesis matters if realistic, held-out evaluations become credible evidence that changes model, release, or purchasing decisions. The paper supports a testable market mechanism; it does not establish Straiker’s demand, a network effect, or an exit outcome. ${source('https://iang.org/papers/market_for_silver_bullets.html','Ian Grigg, “The Market for Silver Bullets”')}</p>
     <p><b>What would increase conviction?</b> Two independent customers renew or expand on the same capability, and the second deployment takes less engineering time. Repeated custom work, or data rights that prevent reuse, would weaken the case for a network effect. For the career decision, ask who owns the evaluation and which release or training decision its results can change. ${source('#market-map','Company map')}</p>
     <p>A round prices the shares investors bought. Preferred shares can carry payout rights that employee common shares lack. The cap table, senior claims, dilution and sale terms determine how much reaches an option holder. ${study} · ${financing}</p></article>`;
 }
@@ -59,7 +60,7 @@ function rentFigure(plan,home){
 export function mountConclusion(root){
   const plan=b?baselinePlan(b):{...initialPlan};
   const home=edition?.home || housing.find(h=>h.id===plan.home);
-  root.innerHTML=`<header class="section-heading"><div><span class="section-kicker">CLOSING THESIS · 09 DEC 2026</span><h2>${edition?.title || 'Buy the upside you can afford.'}</h2>
+  root.innerHTML=`<header class="section-heading"><div><span class="section-kicker">CLOSING THESIS · 10 DEC 2026</span><h2>${edition?.title || 'Buy the upside you can afford.'}</h2>
     <p class="section-deck">${edition?.lede || 'Favor the role that gives you ownership of a measurable technical result. Give private equity a place in the wealth case only after recurring cash covers the life you want to protect.'}</p></div></header>
     <p class="th-meta">AI-authored assessment · ${b?'Owner-reported terms and public evidence':'Illustrative baseline and public evidence'}</p>
     ${marketEvidence()}${careerEvidence()}
