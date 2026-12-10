@@ -107,3 +107,10 @@
 .timeline-bar small{display:none}
 .timeline-value{font:11px var(--mono);text-align:right;white-space:nowrap}
 @media(max-width:800px){.timeline-entry{grid-template-columns:minmax(24px,1fr) 78px;gap:5px}.timeline-value{font-size:9px}}
+.pay-timeline-legend i.startup{background:var(--green-2)}
+.pay-timeline-legend i.paper{background:linear-gradient(90deg,var(--green-2) 50%,var(--gold) 50%)}
+.timeline-bar.combined{background:var(--gold)}
+.timeline-bar.combined i{display:block;height:100%;background:var(--green-2)}
+.timeline-paper{font:10px/1.45 var(--mono);color:var(--muted);text-align:right}
+.plan-adjust>.plan-fields{padding:0 12px 12px}
+.plan-adjust .plan-details{margin-block:8px}
