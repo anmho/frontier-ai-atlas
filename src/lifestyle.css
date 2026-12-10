@@ -31,6 +31,12 @@
 .plan-fields,.plan-notes{padding:0 12px 10px}
 .plan-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:7px 0;border-bottom:1px solid var(--line);min-width:0}
 .plan-control:last-child{border:0}.plan-control label,.plan-event{font:500 14px/1.3 'DM Sans',sans-serif}
+.plan-savings-control{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.2fr);align-items:center;gap:10px;margin:14px 0 20px;padding:13px 12px;border:1px solid var(--line-strong);border-top:2px solid var(--green-2);background:var(--white)}
+.plan-savings-control h3{margin:0 0 4px;font:500 18px/1.2 var(--serif)}
+.plan-savings-control p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.plan-savings-control .plan-fields{padding:0}
+.plan-savings-cash{display:grid;gap:2px;margin-top:9px;color:var(--muted);font-size:11px}
+.plan-savings-cash strong{color:var(--green);font:500 14px var(--mono);font-variant-numeric:tabular-nums}
 .plan-number{display:flex;align-items:center;border:1px solid var(--line-strong);background:var(--paper);border-radius:4px}
 .plan-number input{width:85px;max-width:100%;background:transparent;color:var(--ink);border:0;text-align:right;font:14px var(--mono);padding:5px}.plan-number small{font:12px var(--mono);color:var(--muted);padding-right:6px}
 .plan-number input:invalid{outline:2px solid var(--rose)}
@@ -44,6 +50,7 @@
 .plan-plot{margin:16px 0}.plan-plot figcaption{font:12px var(--mono);color:var(--muted);margin-bottom:8px}.plan-plot>div{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:6px;font-size:12px}.plan-plot i{background:var(--gold);height:7px}.plan-plot>div:last-child i{background:var(--green-2)}
 @media(max-width:1050px){.plan-layout{grid-template-columns:minmax(0,1.5fr) minmax(215px,1fr)}.plan-choice-grid{gap:5px}.plan-choice{padding:6px}.plan-sticker{height:80px}}
 @media(max-width:800px){.plan-layout{grid-template-columns:1fr}.plan-receipt{position:static}.plan-sticker{height:clamp(70px,16vw,110px)}.plan-details{margin:10px 0 18px}.plan-choice strong{font-size:17px}}
+@media(max-width:650px){.plan-savings-control{grid-template-columns:1fr;gap:5px}}
 @media(max-width:420px){.plan-choice-grid{grid-template-columns:1fr}.plan-choice{display:grid;grid-template-columns:85px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:end;padding:4px 30px 4px 4px}.plan-choice small{align-self:start}.plan-sticker{grid-row:1/3;height:62px}.plan-choice input{top:calc(50% - 8px)}.plan-tools{gap:3px}#lifestyle .plan-tools button{font-size:13px;padding:6px 9px}}
 
 .plan-choice-price{font:500 12px var(--mono);color:var(--green);margin-top:auto;padding-top:4px}

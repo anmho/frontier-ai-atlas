@@ -86,8 +86,9 @@ export function mountLifestyle(root,onUpdate) {
   const ownerPayFields=payFields.map(x=>x.id==='alternative'?{...x,label:`${edition?.alternativeName||'Alternative'} liquid pay · year 1`}:x.id==='alternativeLater'?{...x,label:`${edition?.alternativeName||'Alternative'} liquid pay · year 2 onward`}:x.id==='income'?{...x,label:`${edition?.startupName||'Startup'} liquid pay per year`}:x);
   let timelineMode='gross';
   const itemFields=(defaults.items || []).map((x,i)=>field('expense'+i,x.label,10000,1,'$'));
-  const expenses=edition?[...itemFields,...livingFields.filter(x=>!['essentials','annual','savings'].includes(x.id)).map(x=>x.id==='savings'?{...x,label:'Total savings target including 401(k) · %'}:x)]:livingFields.filter(x=>x.id!=='savings');
-  const savingsField=livingFields.find(x=>x.id==='savings');
+  const expenses=edition?[...itemFields,...livingFields.filter(x=>!['essentials','annual','savings'].includes(x.id))]:livingFields.filter(x=>x.id!=='savings');
+  const savingsField={...livingFields.find(x=>x.id==='savings'),label:edition?'Total savings target · % (401(k) counts)':'Cash savings target · % of take-home'};
+  const savingsHelp=edition?'Your employee 401(k) counts toward this rate. The amount below is additional cash to save each month.':'This is the share of take-home pay set aside in cash.';
   const activeHome=()=>homes.find(x=>x.id===s.home),activeCar=()=>cars.find(x=>x.id===s.vehicle);
   const $=selector=>root.querySelector(selector);
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
@@ -102,7 +103,7 @@ export function mountLifestyle(root,onUpdate) {
     ${choices(cars,'vehicle','How would you get around?',s.vehicle)}
     ${detail('Transport costs','<div data-car-fields></div>')}
     ${edition?detail('Source assumptions and one-time costs','<p>'+edition.budgetNote+'</p><p>'+edition.otherNote+'</p><p><a href="https://anmho.github.io/financial-configurator/">Hosted lifestyle model</a> · <a href="https://github.com/anmho/financial-configurator/blob/272ba96ae877d14d9d229f70ce8227b74fe2cdd1/index.html">Itemized source preset</a> · <a href="https://anmho.github.io/sf-luxury-2b2b-ranking/">Building fee and parking research</a></p>'):''}
-    ${detail('Living expenses & headroom',controls(expenses,'plan',s))}${controls([savingsField],'plan',s)}
+    ${detail('Living expenses & headroom',controls(expenses,'plan',s))}<section class="plan-savings-control" aria-label="Savings target"><div><h3>Savings target</h3><p>${savingsHelp}</p><div class="plan-savings-cash"><span>Additional cash to save each month</span><strong data-read="target"></strong></div></div><div class="plan-fields">${controls([savingsField],'plan',s)}</div></section>
     </div><aside class="plan-receipt" aria-label="Monthly budget">
     <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Left after monthly expenses</h3>
     <strong class="plan-total" data-read="cashSurplus"></strong><p data-read="budgetNote"></p><div class="plan-after-target"><span>Left after savings target</span><strong data-read="margin"></strong></div>
