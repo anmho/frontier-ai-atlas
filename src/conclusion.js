@@ -79,7 +79,7 @@ export function mountConclusion(root){
     ${rentFigure(plan,home)}
     <aside class="th-live"><span class="mini-kicker">YOUR CURRENT PLANNER SETTINGS · RECALCULATED LOCALLY</span><h3>Does this scenario support the move?</h3>
       <p data-live-budget></p><p data-live-equity></p><p data-live-career></p>
-      <div class="th-links">${source('#lifestyle','Edit budget ↗︎')} · ${source('#equity-upside','Open equity upside ↗︎')} · ${source('#career-decision-lab','Review career priorities ↗︎')}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
+      <div class="th-links">${source('#lifestyle','Edit budget ↗')} · ${source('#equity-upside','Open equity upside ↗')} · ${source('#career-decision-lab','Review career priorities ↗')}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
     </aside>
     <div class="th-final"><span class="mini-kicker">WHAT WOULD CHANGE THE CALL?</span><h3>Make the first 90 days count.</h3><p>${edition?.reversal || 'Favor the liquid-pay path if recurring cash falls short or the startup role lacks access to model outcomes. Revisit the choice when written scope, recurring pay or repeat customer demand changes.'}</p>
     <p>In month one, secure a workload, a baseline and a decision-maker who will use the result. By day 90, demonstrate one reproducible improvement with a quality guardrail. At six months, check whether a second team or customer adopted it and whether the compensation review actually happened. That gives the career move a payoff you can document even if the equity takes years to resolve. ${source('#failure-atlas','Production failure atlas')} · ${course}</p></div>`;
