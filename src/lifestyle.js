@@ -64,7 +64,7 @@ export function mountLifestyle(root,onUpdate) {
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
   <p class="section-deck">Price the life you want to keep, then see how large a startup exit would need to be to cover the pay you give up.</p></div></div>
   <div class="plan-tools"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>${edition?'Reset to working baseline':'Reset example'}</button></div>
-  <p class="plan-caption">${edition?'Working budget using the selected lease, M340i and Copilot spending history. Other presets are illustrative.':'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
+  <p class="plan-caption">${edition?'Your saved Copilot budget with the selected housing cost. Switching homes keeps every other input fixed.':'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
   <div class="plan-mobile-summary" aria-live="polite" aria-atomic="true"><span data-mobile-label></span><strong data-mobile-value></strong></div>
   <div data-pane="budget" class="plan-layout"><div class="plan-editor">
     ${choices(homes,'home','Where would you live?',s.home)}
@@ -72,10 +72,10 @@ export function mountLifestyle(root,onUpdate) {
     ${detail('Housing costs','<div data-home-fields></div>',true)}
     ${choices(cars,'vehicle','How would you get around?',s.vehicle)}
     ${detail('Transport costs','<div data-car-fields></div>')}
-    ${edition?detail('Copilot spending and car assumptions','<p>'+edition.budgetNote+'</p><p>'+edition.otherNote+'</p>'):''}
+    ${edition?detail('What’s in the saved Copilot budget?','<p>'+edition.budgetNote+'</p><p>'+edition.otherNote+'</p>'):''}
     ${detail('Living expenses & savings',controls(livingFields,'plan',s))}
     </div><aside class="plan-receipt" aria-label="Monthly budget">
-    <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Money left after saving</h3>
+    <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Money left each month</h3>
     <strong class="plan-total" data-read="margin"></strong><p data-read="budgetNote"></p>
     <div class="plan-ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
     ${line('Housing & utilities','homeCost')}${line('Transportation','carCost')}${line('Other recurring costs','other')}${line('Spending with headroom','spending')}${line('Cash savings target','target')}${line('Take-home pay','netPay')}
@@ -112,15 +112,15 @@ export function mountLifestyle(root,onUpdate) {
   }
   function mobileResult(){
     const budget=!$('[data-pane="budget"]').hidden;
-    $('[data-mobile-label]').textContent=budget?'Left after saving / mo':'Startup path advantage';
+    $('[data-mobile-label]').textContent=budget?'Left each month':'Startup path advantage';
     $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'margin':'advantage')+'"]').textContent;
   }
   function render(){
     const m=evaluatePlan(s,activeHome(),activeCar());
     const reads={...Object.fromEntries(Object.entries(m).map(([k,v])=>[k,usd(v)])),
-      homeCost:exactUSD(m.homeCost),alternativeMargin:signed(s.alternative*s.net/1200*(1-s.savings/100)-m.spending),margin:signed(m.margin),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
+      homeCost:exactUSD(m.homeCost),alternativeMargin:signed(s.alternative*s.net/1200*(1-s.savings/100)-m.spending),margin:(m.margin>0?'+':'')+exactUSD(Math.round(m.margin*100)/100),spending:exactUSD(Math.round(m.spending*100)/100),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
       breakEven:Number.isFinite(m.breakEven)?compact(m.breakEven):'Unreachable',share:(m.share*100).toLocaleString('en-US',{maximumFractionDigits:6})+'%',
-      budgetNote:m.margin<0?'Monthly shortfall at your selected savings target.':'Monthly surplus after recurring costs, headroom and your savings target.',
+      budgetNote:!s.savings && !s.buffer?'Estimated take-home less the entered monthly budget, before any additional savings.':m.margin<0?'Monthly shortfall at your selected savings target.':'Monthly surplus after recurring costs, headroom and your savings target.',
       equityNote:s.liquidity==='sale'?'At the modeled sale, after exercise and the liquid-pay difference.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
     root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
     mobileResult();

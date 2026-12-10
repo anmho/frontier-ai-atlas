@@ -49,7 +49,7 @@ export function evaluatePlan(s, home, car) {
 }
 
 export function baselinePlan(b) {
-  return {...initialPlan, essentials:b.otherMonthly, annual:0, oneOff:0, income:b.income,alternative:b.alternative,
+  return {...initialPlan, essentials:b.otherMonthly, annual:0, oneOff:0, buffer:0, savings:0, income:b.income,alternative:b.alternative,
     bonus:b.bonus,reference:b.reference,ownership:b.options/b.shares*100,
     dilution:b.dilution,strike:b.options*b.unitStrike,multiple:1,
     net:Math.round(b.netMonthly*120000/b.income)/100};
