@@ -33,6 +33,8 @@ The workflow sets `BASE_PATH` from the repository name. For a local project-path
 - `src/data/ecosystem.js`: ecosystem layers, public company examples, skill maps, reading references.
 - `src/data/diagrams.js`: diagram index and editorial caveats.
 - `src/data/calculators.js`: formulas, editable assumptions, and learning roadmap.
+- `src/data/learning-resources.js`: skill-linked textbooks, courses, code labs, official docs, research feeds, and frontier lab channels.
+- `src/data/visualizations.js`: skill progression, role-to-skill coverage, and company adjacency graphs.
 - `src/main.js`: reusable renderers, filtering, search, calculators, local checklist, theme, navigation.
 - `src/style.css`: responsive editorial design system.
 
