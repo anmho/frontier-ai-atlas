@@ -108,12 +108,15 @@ export function mountLifestyle(root,onUpdate) {
     <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Purchases covered by annual allowances','covered')}${line('Year 1 listed cash outlay','yearOneListed')}${line('Year 1 balance after target','firstYear')}
     </aside></div>
   <div data-pane="equity" class="plan-layout plan-equity-layout" hidden><aside class="plan-receipt equity-receipt" aria-label="Equity comparison">
-    <button class="plan-adjust-trigger" type="button" data-assumptions-toggle aria-expanded="false" aria-controls="equity-assumptions"><span>Adjust assumptions</span><small>Regular &amp; advanced</small><i aria-hidden="true"></i></button>
-    <div class="plan-assumptions-panel" id="equity-assumptions" data-assumptions-panel hidden>
+    <figure class="equity-timeline"><figcaption><span class="plan-overline">YEAR-BY-YEAR · GROSS USD</span><h3>Three pay paths</h3><p>Straiker liquid pay, Snap liquid pay, and Straiker liquid pay plus nonliquid option value. The four annual rows share a scale; the four-year total has its own scale.</p></figcaption>
+    <div class="plan-assumptions-menu">
+      <button class="plan-adjust-trigger" type="button" data-assumptions-toggle aria-expanded="false" aria-controls="equity-assumptions"><span>Adjust assumptions</span><small>Regular &amp; advanced</small><i aria-hidden="true"></i></button>
+      <div class="plan-assumptions-panel" id="equity-assumptions" data-assumptions-panel hidden>
       <section class="assumption-group" aria-label="Regular assumptions"><h4>Regular</h4><div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}${controls(edition?[...payFields.slice(0,3),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s)}</div></section>
       <details class="plan-details assumption-advanced"><summary>Advanced</summary><div class="plan-fields"><label class="plan-event">Sale tax treatment <select data-treatment><option value="iso">Qualifying ISO sale · long-term capital gain</option><option value="nso">Nonqualified options · exercise and sell together</option><option value="flat">Financial configurator · flat effective rate</option></select></label><div data-flat-tax hidden>${controls([field('equityTax','Effective tax on option gain',95,1,'%')],'plan',s)}</div>${detail('Vesting, company shares & sale terms',controls(grantFields,'plan',s)+'<label class="plan-event">Liquidity event <select data-event><option value="sale">Cash sale</option><option value="round">Private financing only</option></select></label>')}${detail('Pay comparison assumptions',controls(terms,'plan',s))}${detail('Tax and model assumptions','<p data-read="taxNote"></p><p data-read="comparisonNote"></p>')}${detail('Gross comparison',line('Gross advantage over liquid pay','advantage')+line('Break-even sale vs. gross pay gap','breakEven'))}</div></details>
+      </div>
     </div>
-    <figure class="equity-timeline"><figcaption><span class="plan-overline">YEAR-BY-YEAR · GROSS USD</span><h3>Three pay paths</h3><p>Straiker liquid pay, Snap liquid pay, and Straiker liquid pay plus nonliquid option value. The four annual rows share a scale; the four-year total has its own scale.</p></figcaption><div data-pay-timeline></div></figure>
+    <div data-pay-timeline></div></figure>
     <h3>Grant gain at exit</h3>
     <div class="option-gains"><div><span>Before tax</span><strong data-read="gainBeforeTax"></strong></div><div><span>After tax</span><strong data-read="afterTax"></strong></div></div>
     ${line('Company exit valuation','modeledValue')}${line('Exit price per share','perShare')}${line('Exercise cost','exercise')}${line('Estimated tax','saleTax')}
@@ -215,6 +218,19 @@ export function mountLifestyle(root,onUpdate) {
       $('[data-assumptions-toggle]').setAttribute('aria-expanded','false');
       root.querySelectorAll('[data-choice]').forEach(i=>i.checked=i.value===s[i.dataset.choice]);
       $('[data-event]').value=s.liquidity;sync();
+    }
+  });
+  document.addEventListener('click',e=>{
+    const menu=$('.plan-assumptions-menu');
+    if(menu&&!menu.contains(e.target)){
+      const panel=$('[data-assumptions-panel]');
+      if(!panel.hidden){panel.hidden=true;$('[data-assumptions-toggle]').setAttribute('aria-expanded','false');}
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      const panel=$('[data-assumptions-panel]');
+      if(panel&&!panel.hidden){panel.hidden=true;$('[data-assumptions-toggle]').setAttribute('aria-expanded','false');$('[data-assumptions-toggle]').focus();}
     }
   });
   root.addEventListener('input',e=>{

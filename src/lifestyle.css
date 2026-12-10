@@ -90,12 +90,16 @@
 .plan-equity-layout{grid-template-columns:minmax(0,1fr);gap:12px}
 .plan-equity-layout>.plan-editor{order:2}
 .plan-equity-layout>.equity-receipt{order:1;position:static}
-.plan-adjust-trigger{width:100%;min-height:42px;display:flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid var(--line-strong);background:var(--white);color:var(--green);text-align:left;font:600 13px var(--sans);cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.plan-assumptions-menu{position:relative;z-index:3;display:flex;justify-content:flex-end;margin:-4px 0 12px}
+#lifestyle .plan-adjust-trigger{min-height:36px;display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line-strong);border-radius:7px;background:var(--white);color:var(--green);text-align:left;font:600 12px var(--sans);cursor:pointer;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
 .plan-adjust-trigger:hover{background:var(--paper);border-color:var(--green)}
 .plan-adjust-trigger small{margin-left:auto;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .plan-adjust-trigger i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .16s ease}
 .plan-adjust-trigger[aria-expanded="true"] i{transform:rotate(225deg)}
-.plan-assumptions-panel{padding:8px 14px 13px;border:1px solid var(--line);border-top:0;background:var(--white)}
+.plan-assumptions-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(760px,calc(100vw - 48px));max-height:min(72vh,760px);overflow:auto;padding:10px 16px 15px;border:1px solid var(--line-strong);border-radius:9px;background:var(--white);box-shadow:0 16px 44px rgba(22,31,27,.2);z-index:10;overscroll-behavior:contain;animation:assumptions-pop .14s ease-out}
+.plan-assumptions-panel[hidden]{display:none}
+@keyframes assumptions-pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.equity-timeline{position:relative}
 .assumption-group h4{margin:8px 0 2px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .assumption-advanced{margin:10px 0 0;border-top:1px solid var(--line)}
 .assumption-advanced>summary{padding:10px 0 5px}
@@ -114,7 +118,7 @@
 .timeline-bar small{top:7px;left:10px;font-size:11px}
 .timeline-equity{font-size:13px;padding:7px 0 2px}
 .equity-receipt>.plan-details{margin-top:12px}
-@media(max-width:800px){.plan-equity-layout{grid-template-columns:minmax(0,1fr)}.pay-timeline-row{grid-template-columns:76px minmax(0,1fr);gap:8px}.timeline-bar small{font-size:9px}}
+@media(max-width:800px){.plan-equity-layout{grid-template-columns:minmax(0,1fr)}.pay-timeline-row{grid-template-columns:76px minmax(0,1fr);gap:8px}.timeline-bar small{font-size:9px}.plan-assumptions-panel{right:0;width:min(760px,calc(100vw - 36px));max-height:70vh;padding-inline:12px}}
 .timeline-entry{display:grid;grid-template-columns:minmax(30px,1fr) 82px;align-items:center;gap:8px;min-width:0}
 .timeline-bar{min-width:4px;height:23px}
 .timeline-bar small{display:none}
