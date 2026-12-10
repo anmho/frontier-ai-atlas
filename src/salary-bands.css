@@ -5,7 +5,7 @@
 #base-pay :is(input,select,button) {min-height:38px;padding:5px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:3px;font:inherit}
 .pay-band,.pay-scale {display:grid;grid-template-columns:minmax(140px,1fr) minmax(90px,1.4fr) 120px;align-items:center;gap:14px}
 .pay-band {border-top:1px solid var(--line);min-height:52px;padding:8px 0;font-size:14px}
-.pay-band strong {font:500 14px var(--mono);text-align:right}
+.pay-band strong {font:500 14px var(--mono);text-align:right;overflow-wrap:anywhere}
 .pay-band-unpriced .pay-rail {background:transparent;border-bottom:1px dashed var(--line)}
 .pay-band-unpriced strong {font:12px var(--mono);color:var(--muted)}
 .pay-rail {position:relative;height:10px;background:var(--paper-2);border-radius:2px}
@@ -92,7 +92,7 @@
 .pay-card-employer {display:block;color:var(--muted);font:10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .pay-card h4 {margin:6px 0 8px;font:600 15px/1.35 var(--sans)}
 .pay-card h4 i {font:inherit;text-decoration:none}
-.pay-card-range {display:block;color:var(--green);font:500 16px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.pay-card-range {display:block;color:var(--green);font:500 16px/1.3 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .pay-card>p {margin:5px 0 10px;color:var(--muted);font-size:12px;line-height:1.45}
 .pay-card details {border-top:1px solid var(--line);padding-top:8px}
 .pay-card summary {color:var(--green);font-size:12px;font-weight:600;cursor:pointer}
