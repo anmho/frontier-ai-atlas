@@ -1,4 +1,4 @@
-import { initialPlan, baselinePlan, evaluatePlan, exitScenarios, housing, transport } from './data/lifestyle.js';
+import { initialPlan, baselinePlan, evaluatePlan, housingCost, exitScenarios, housing, transport } from './data/lifestyle.js';
 import bands from './data/salary-bands.json';
 import './conclusion.css';
 
@@ -43,18 +43,18 @@ function marketEvidence(){
     <p>A round prices the shares investors bought. Preferred shares can carry payout rights that employee common shares lack. The cap table, senior claims, dilution and sale terms determine how much reaches an option holder. ${study} · ${financing}</p></article>`;
 }
 function rentFigure(plan,home){
-  const rent=home.rent*home.share/100;
-  const takeHome=plan.income*plan.net/1200;
+  const rent=housingCost(home);
+  const takeHome=evaluatePlan(plan,home,edition?.car || transport[0]).netPay;
   const car=edition?.car;
   const compare=car?[home,edition.currentHome].map(h=>{
     const m=evaluatePlan(plan,h,car);
     return `<div class="plan-line"><span>${h.name}</span><b>${exact(m.margin)} / mo</b></div>`;
   }).join(''):'';
   return `<figure class="th-rent"><figcaption><span class="mini-kicker">MONTHLY CASH · ${b?'WORKING ESTIMATE':'ILLUSTRATION'}</span><h3>Protect the apartment first.</h3></figcaption>
-    <p>${exact(rent)} in rent uses ${(100*rent/takeHome).toFixed(1)}% of ${dollars(takeHome)} in estimated take-home. That leaves <b>${exact(takeHome-rent)}</b> for utilities, transport, other spending and savings.</p>
+    <p>${exact(rent)} in housing costs uses ${(100*rent/takeHome).toFixed(1)}% of ${dollars(takeHome)} in estimated take-home. That leaves <b>${exact(takeHome-rent)}</b> for the vehicle, living expenses and savings.</p>
     <div class="th-rent-bar" aria-hidden="true"><i style="width:${Math.min(100,100*rent/takeHome)}%"></i></div>
-    <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} lease split equally. Fees and deposit still need quotes.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p>
-    ${car?`<h4>Left each month with the M340i</h4>${compare}<p class="th-foot">Your saved Copilot allocations stay fixed. Only rent changes. The remainder is available for savings and any expenses outside the budget, including unquoted utilities and parking. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
+    <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} base lease split equally, plus your parking and share of utilities and building fees. Deposit unquoted.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p>
+    ${car?`<h4>Left after the savings target with the M340i</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. The figures include expense headroom and subtract the cash portion of the savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
 }
 export function mountConclusion(root){
   const plan=b?baselinePlan(b):{...initialPlan,multiple:1};

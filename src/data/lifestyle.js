@@ -1,3 +1,4 @@
+import {takeHome} from './configurator-tax.js';
 // Amounts are round, fictional USD examples. Each option retains edits during the session.
 export const housing = [
   {id:'room', name:'Rented room', hint:'Private bedroom · shared common areas', rent:1400, share:100, utilities:100, deposit:1400},
@@ -22,22 +23,34 @@ export function monthlyPayment(principal, annualPercent, months) {
   const rate = annualPercent / 1200;
   return rate ? principal * rate / -Math.expm1(-months * Math.log1p(rate)) : principal / months;
 }
+export function housingCost(home) {
+  return (home.rent + home.utilities + (home.fees || 0)) * home.share / 100 + (home.parking || 0);
+}
 export function evaluatePlan(s, home, car) {
-  const homeCost = (home.rent + home.utilities) * home.share / 100;
+  const homeCost = housingCost(home);
   const horizon = s.years * 12;
   const payment = car.fixedPayment ?? (car.months ? monthlyPayment(car.balance,car.apr,car.months) : 0);
-  const other = s.essentials + s.annual / 12;
+  const listedLiving = s.items ? s.items.reduce((sum,x,i)=>sum+s['expense'+i],0) : s.essentials;
+  const other = listedLiving + s.annual / 12;
   const recurring = homeCost + payment + car.running + other;
   const spending = recurring * (1 + s.buffer/100);
   const upFront = home.deposit + (car.upfront || 0) + s.oneOff;
-  const netPay = s.income * s.net / 1200;
-  const target = netPay * s.savings / 100;
+  const paycheck = gross => s.retirement == null ? gross*s.net/100 : takeHome(gross,{retirement401k:s.retirement});
+  const netPay = paycheck(s.income)/12;
+  const retirement=Math.min(s.income,s.retirement || 0)/12;
+  const cashTarget=(net,contribution)=>Math.max(0,(net+contribution)*s.savings/100-contribution);
+  const target=cashTarget(netPay,retirement);
+  const altNet=paycheck(s.alternative)/12;
+  const alternativeMargin=altNet-cashTarget(altNet,Math.min(s.alternative,s.retirement || 0)/12)-spending;
   const margin = netPay - spending - target;
-  const requiredNet = spending / (1 - s.savings/100);
-  const firstYearNet = (s.income + s.bonus + s.raise * Math.max(0,12-s.raiseMonth)/12) * s.net/100;
+  const requiredNet = Math.max(spending,spending / (1 - s.savings/100)-retirement);
+  const firstGross = s.income + s.bonus + s.raise * Math.max(0,12-s.raiseMonth)/12;
+  const firstYearNet = paycheck(firstGross);
   // Only scheduled loan installments enter the first year if the remaining term is short.
   const yearSpend = spending*12 - payment * (car.fixedPayment == null ? Math.max(0,12-(car.months || 0)) : 0) * (1+s.buffer/100);
-  const firstYear = firstYearNet * (1-s.savings/100) - yearSpend - upFront;
+  const covered=Math.min(s.oneOff, (s.items || []).reduce((sum,item,i)=>sum+Math.min(item.covered || 0,12*s['expense'+i]),0));
+  const yearOneListed=12*recurring+upFront-covered;
+  const firstYear = firstYearNet - cashTarget(firstYearNet,Math.min(firstGross,s.retirement || 0)) - yearSpend - upFront + covered;
   const grossGap = (s.alternative - s.income) * s.years - s.bonus - Math.max(0,horizon-s.raiseMonth)*s.raise/12;
   const share = s.ownership/100 * (1-s.dilution/100) * s.vest/100;
   const exercise = s.strike * s.vest/100;
@@ -45,11 +58,11 @@ export function evaluatePlan(s, home, car) {
   const spread = Math.max(0,modeledValue*share-exercise);
   const payout = s.liquidity === 'sale' ? spread : 0;
   const breakEven = grossGap <= 0 ? 0 : share > 0 ? (grossGap + exercise)/share : Infinity;
-  return {homeCost,payment,carCost:payment+car.running,other,recurring,spending,upFront,netPay,target,margin,requiredNet,firstYear,grossGap,share,exercise,modeledValue,spread,payout,breakEven,advantage:payout-grossGap};
+  return {alternativeMargin,covered,yearOneListed,cashSurplus:netPay-spending,headroom:spending-recurring,homeCost,payment,carCost:payment+car.running,other,recurring,spending,upFront,netPay,target,margin,requiredNet,firstYear,grossGap,share,exercise,modeledValue,spread,payout,breakEven,advantage:payout-grossGap};
 }
 
 export function baselinePlan(b) {
-  return {...initialPlan, essentials:b.otherMonthly, annual:0, oneOff:0, buffer:0, savings:0, income:b.income,alternative:b.alternative,
+  return {...initialPlan, items:b.items,...Object.fromEntries(b.items.map((x,i)=>['expense'+i,x.amount])), retirement:b.retirement, annual:0, oneOff:b.oneOff, buffer:20, savings:20, income:b.income,alternative:b.alternative,
     bonus:b.bonus,reference:b.reference,ownership:b.options/b.shares*100,
     dilution:b.dilution,strike:b.options*b.unitStrike,multiple:1,
     net:Math.round(b.netMonthly*120000/b.income)/100};
