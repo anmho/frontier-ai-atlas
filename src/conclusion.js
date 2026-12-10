@@ -29,14 +29,16 @@ function wealthFigure(plan, home) {
 function careerEvidence(){
   const roles=['Research Engineer, Cybersecurity RL','Research Engineer, Code RL (Reinforcement Learning)'].map(name=>bands.find(r=>r.role===name));
   const [cyber,code]=roles;
+  const cyberTraining=bands.find(r=>r.role==='Researcher, Cyber Safety Training');
   const bandText=r=>dollars(r.low)+'–'+dollars(r.high);
   const pay=cyber.low===code.low&&cyber.high===code.high?`Anthropic posted the same ${bandText(cyber)} base range for its US cyber RL and code RL research engineers.`:`Anthropic posted ${bandText(cyber)} for US cyber RL and ${bandText(code)} for code RL.`;
+  const crossLab=cyberTraining?` OpenAI separately lists Cyber Safety Training at ${bandText(cyberTraining)} base plus equity, with work spanning cyber evaluations, post-training and large model runs. Taken together, these postings support a high frontier-research pay ceiling; Anthropic’s matched bands do not show a distinct cyber premium.`:'';
   const straikerJds=edition?`<p class="th-source-links"><span class="mini-kicker">STRAIKER ROLE EVIDENCE</span><br>${source('https://cdn.prod.website-files.com/67e35850d44d18d58bb24073/6ac46bed465fb84ede51b8ab_Straiker-JD_Member-of-Technical-Staff.pdf','Signed MTS description')} · ${source('https://cdn.prod.website-files.com/67e35850d44d18d58bb24073/6ac46c35155aa3700356c65e_Straiker-JD_Member-of-Technical-Staff-AI.pdf','MTS, AI description')} · ${source('https://cdn.prod.website-files.com/67e35850d44d18d58bb24073/6ac43088f35f3e199e9c855c_Straiker-JD_AI-Engineer.pdf','AI Engineer description')}</p>`:'';
   return `<article class="th-block"><h3>Which skill will the next role prove?</h3><p>${edition?.career || 'Production inference builds judgment about hardware utilization, latency and model quality. Evaluation infrastructure builds judgment about task validity, reproducibility and experimental design. A hiring team can assess either through a measured improvement on a real workload.'}</p>
     ${straikerJds}
     <div class="th-path"><b>Inference</b><span>Profile a workload</span><span>Change precision or placement</span><strong>Measure p99, cost and quality</strong></div>
     <div class="th-path"><b>Evaluation</b><span>Build a repeatable task</span><span>Validate the scoring rule</span><strong>Measure held-out performance</strong></div>
-    <p>${pay} Those postings establish a market for both skills. They give little basis for assuming a cyber pay premium, or that a cyber RL engineer must also specialize in GPU kernel libraries. ${source(cyber.source,'Cyber RL posting')} · ${source(code.source,'Code RL posting')} · ${source('#base-pay','Full salary table')}</p></article>`;
+    <p>${pay}${crossLab} The roles also give little basis for assuming a cyber RL engineer must specialize in GPU kernel libraries. ${source(cyber.source,'Anthropic Cyber RL')} · ${source(code.source,'Anthropic Code RL')} · ${cyberTraining?source('https://openai.com/careers/researcher-cyber-safety-training-san-francisco/','OpenAI Cyber Safety Training')+' · ':''}${source('#base-pay','Full salary table')}</p></article>`;
 }
 function escapeHtml(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
 function marketEvidence(){
