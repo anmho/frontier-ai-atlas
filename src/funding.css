@@ -1,0 +1,37 @@
+#funding h3{font:500 clamp(25px,3vw,34px)/1.1 var(--serif);margin:28px 0 12px}
+#funding p,#funding figcaption{max-width:86ch;font-size:15px;line-height:1.6}
+#funding a{color:var(--green);text-decoration:underline;text-underline-offset:.17em}
+.fund-stats,.fund-grid{display:grid;gap:14px;margin:18px 0 28px}
+.fund-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fund-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fund-stats article,.fund-grid figure,.fund-water{background:var(--white);border:1px solid var(--line-strong);padding:clamp(16px,2vw,24px);margin:0;min-width:0}
+#funding .fund-stats h3{font:500 42px/1.05 var(--serif);color:var(--green);margin:0 0 8px}
+.fund-stats h3 small{font-size:23px}.fund-stats article p{margin:6px 0 0}
+#funding .fund-grid h3{margin:0}.fund-grid figcaption{margin-top:18px;color:var(--muted)}
+.fund-bar{display:grid;grid-template-columns:53px 1fr 103px;gap:8px;align-items:center;font:13px var(--mono);padding:4px 0}
+.fund-bar i{height:9px;background:linear-gradient(to right,var(--green-2) var(--share),var(--paper-2) var(--share))}
+.fund-bar strong{text-align:right}.fund-bar small{font-weight:400;color:var(--muted)}
+.fund-filters,.fund-water,.fund-picker{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+#funding :is(input,select){min-height:38px;max-width:100%;border:1px solid var(--line-strong);background:var(--white);color:var(--ink);padding:5px 10px;border-radius:3px}
+#funding label{font-weight:600}.fund-filters label,.fund-water label{display:grid;gap:4px}
+#funding .fund-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:8px;list-style:none;padding:0}
+.fund-timeline li{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--white);border-top:3px solid var(--teal)}
+.fund-timeline time,.fund-timeline a{font:12px var(--mono)}.fund-timeline small,.fund-directory small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.fund-comparison strong{font:500 30px var(--serif);color:var(--green);margin-right:5px}
+.fund-scroll{overflow:auto;border:1px solid var(--line);max-width:100%}
+.fund-scroll table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.fund-scroll th,.fund-scroll td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.fund-scroll thead th{background:var(--paper-2);position:sticky;top:0}
+.fund-directory{max-height:34rem}.fund-directory table{min-width:980px}.fund-directory td:last-child{width:25%}
+.fund-details{padding:12px 0;border-bottom:1px solid var(--line)}.fund-details summary{cursor:pointer;font-weight:600}
+.fund-water output{font:500 20px/1.4 var(--serif);color:var(--green)}.fund-water p{margin:0}
+@media(max-width:780px){.fund-stats,.fund-grid{grid-template-columns:1fr}.fund-directory{max-height:60vh}.fund-filters label{max-width:100%}}
+
+.fund-pairs{margin:24px 0;padding:clamp(16px,2.5vw,28px);background:var(--white);border:1px solid var(--line-strong)}
+#funding .fund-pairs h3{margin-top:0}.fund-pairs figcaption{margin-top:14px;color:var(--muted)}
+.fund-pair{display:grid;grid-template-columns:minmax(140px,1fr) minmax(105px,1.25fr) 66px 98px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.fund-pair small{display:block;color:var(--muted)}.fund-pair b{font:500 16px var(--mono)}
+.fund-track{height:12px;background:linear-gradient(to right,var(--green-2) var(--fill),var(--paper-2) var(--fill));position:relative}
+.fund-track::after{content:'';position:absolute;top:-4px;bottom:-4px;left:var(--reference);border-left:2px solid var(--ink)}
+@media(max-width:650px){.fund-pair{grid-template-columns:1fr auto}.fund-pair>div{grid-column:1;grid-row:auto}.fund-track{grid-column:1;grid-row:auto}.fund-pair b{grid-row:1;grid-column:2}.fund-pair{grid-template-areas:"company ratio" "rail links"}.fund-pair>div{grid-area:company}.fund-pair b{grid-area:ratio}.fund-track{grid-area:rail}.fund-pair>span:last-child{grid-area:links}}
+@media(prefers-reduced-motion:no-preference){.fund-timeline li{animation:fund-appear .24s ease-out both}@keyframes fund-appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}

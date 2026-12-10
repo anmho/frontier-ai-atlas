@@ -1,0 +1,33 @@
+metric,sample,stage,period,value,unit,numerator,denominator,notes,source_url
+Reached round,CB Insights US tech seed cohort,Seed,2008–2010 seed to 2018-08,100.0,percent,1119,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Seed,2008–2010 seed to 2018-08,0.35,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Reached round,CB Insights US tech seed cohort,Second,2008–2010 seed to 2018-08,47.72,percent,534,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Second,2008–2010 seed to 2018-08,3.09,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Reached round,CB Insights US tech seed cohort,Third,2008–2010 seed to 2018-08,29.94,percent,335,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Third,2008–2010 seed to 2018-08,7.3,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Reached round,CB Insights US tech seed cohort,Fourth,2008–2010 seed to 2018-08,15.37,percent,172,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Fourth,2008–2010 seed to 2018-08,15.4,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Reached round,CB Insights US tech seed cohort,Fifth,2008–2010 seed to 2018-08,8.58,percent,96,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Fifth,2008–2010 seed to 2018-08,25,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Reached round,CB Insights US tech seed cohort,Sixth,2008–2010 seed to 2018-08,2.68,percent,30,1119,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,CB Insights US tech seed cohort,Sixth,2008–2010 seed to 2018-08,40,USD millions,,,"Round ordinal. Historical, nominal USD.",https://www.cbinsights.com/research/venture-capital-funnel-2/
+IPO or M&A by cutoff,CB Insights US tech seed cohort,Seed,2008–2010 seed to 2018-08,30,percent,,1119,Source rounded. Exit price and common payout unspecified.,https://www.cbinsights.com/research/venture-capital-funnel-2/
+Median round size,Carta round benchmarks,Seed,Q2 2026,4.5,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median post-money valuation,Carta round benchmarks,Seed,Q2 2026,23.9,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median dilution,Carta round benchmarks,Seed,Q2 2026,19.4,percent,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median round size,Carta round benchmarks,Series A,Q2 2026,14.7,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median post-money valuation,Carta round benchmarks,Series A,Q2 2026,76.3,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median dilution,Carta round benchmarks,Series A,Q2 2026,18.7,percent,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median round size,Carta round benchmarks,Series B,Q2 2026,23.3,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median post-money valuation,Carta round benchmarks,Series B,Q2 2026,166.2,USD millions,,,,https://carta.com/learn/startups/fundraising/series-a/
+Median dilution,Carta round benchmarks,Series B,Q2 2026,13.4,percent,,,,https://carta.com/learn/startups/fundraising/series-a/
+Down rounds,Cooley reported financings,All reported stages,Q1 2026,10.9,percent,,,Share among classified financings. Total count for the pricing-direction subset not supplied here.,https://www.cooley.com/news/insight/2026/2026-11-18-q3-2026-venture-financing-report
+Down rounds,Cooley reported financings,All reported stages,Q2 2026,12.1,percent,,,Share among classified financings. Total count for the pricing-direction subset not supplied here.,https://www.cooley.com/news/insight/2026/2026-11-18-q3-2026-venture-financing-report
+Down rounds,Fenwick Venture Beacon,Seed–B,H2 2024,18.6,percent,,,,https://pages.fenwick.com/rs/228-VTM-002/images/Venture_Beacon_Q2_2025.pdf#page=16
+Down rounds,Fenwick Venture Beacon,Seed–B,H1 2025,17.7,percent,,,,https://pages.fenwick.com/rs/228-VTM-002/images/Venture_Beacon_Q2_2025.pdf#page=16
+Down rounds,Fenwick Venture Beacon,C+,H2 2024,28.4,percent,,,,https://pages.fenwick.com/rs/228-VTM-002/images/Venture_Beacon_Q2_2025.pdf#page=16
+Down rounds,Fenwick Venture Beacon,C+,H1 2025,17,percent,,,,https://pages.fenwick.com/rs/228-VTM-002/images/Venture_Beacon_Q2_2025.pdf#page=16
+Down rounds,Fenwick Venture Beacon,Series B+,Q2 2026,13.2,percent,,,Priced B+ rounds. Stage grouping differs from 2025 report.,https://www.fenwick.com/insights/publications/q2-2026-venture-beacon-key-vc-market-trends
+Sold below last mark,Morningstar/PitchBook comparable unicorn acquisitions,Unicorn acquisitions,Q3 2026,55.56,percent,5,9,Strictly less than 100% of last primary valuation. Derived from Exhibit 11. IPOs and reverse mergers excluded.,https://assets.contentstack.io/v3/assets/bltabf2a7413d5a8f05/bltf672ea9219e77bcf/6afc8729eaf5cf61ce12f235/Unicorn_Market_Monitor_Q3_2026_final.pdf#page=11
+Sold below half of last mark,Morningstar/PitchBook comparable unicorn acquisitions,Unicorn acquisitions,Q3 2026,44.44,percent,4,9,Strictly less than 50% of last primary valuation. Derived from Exhibit 11. IPOs and reverse mergers excluded.,https://assets.contentstack.io/v3/assets/bltabf2a7413d5a8f05/bltf672ea9219e77bcf/6afc8729eaf5cf61ce12f235/Unicorn_Market_Monitor_Q3_2026_final.pdf#page=11
+Sold below quarter of last mark,Morningstar/PitchBook comparable unicorn acquisitions,Unicorn acquisitions,Q3 2026,33.33,percent,3,9,Strictly less than 25% of last primary valuation. Derived from Exhibit 11. IPOs and reverse mergers excluded.,https://assets.contentstack.io/v3/assets/bltabf2a7413d5a8f05/bltf672ea9219e77bcf/6afc8729eaf5cf61ce12f235/Unicorn_Market_Monitor_Q3_2026_final.pdf#page=11
