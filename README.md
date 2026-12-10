@@ -35,11 +35,12 @@ The workflow sets `BASE_PATH` from the repository name. For a local project-path
 - `src/data/calculators.js`: formulas, editable assumptions, and learning roadmap.
 - `src/data/learning-resources.js`: skill-linked textbooks, courses, code labs, official docs, research feeds, and frontier lab channels.
 - `src/data/visualizations.js`: skill progression, role-to-skill coverage, and company adjacency graphs.
+- `src/data/decision-lab.js` and `src/decision-lab.js`: local-only professional goal and career tradeoff scoring with a separate budget gate.
 - `src/main.js`: reusable renderers, filtering, search, calculators, local checklist, theme, navigation.
 - `src/style.css`: responsive editorial design system.
 
 ## Privacy and evidence
 
-Private compensation, equity, employment terms, personal financial assumptions, employer-specific decision context, and confidential team initiatives from the source handoff are excluded. Calculator inputs are not saved. Theme and checklist preferences are stored in this browser's localStorage. Fonts are bundled locally, so the built site makes no third-party network calls at runtime. Outbound requests occur only if a visitor follows a source/company link.
+Private compensation, equity, employment terms, personal financial assumptions, employer-specific decision context, and confidential team initiatives from the source handoff are excluded from the public build. Calculator inputs are not saved. Theme, checklist, and any decision-lab entries are stored only in this browser's localStorage; nothing is uploaded or synced. Fonts are bundled locally, so the built site makes no third-party network calls at runtime. Outbound requests occur only if a visitor follows a source/company link.
 
 Failure patterns are editorial syntheses and not allegations about specific company incidents. Company entries are examples, not hiring, funding, revenue, valuation, or investment claims. Forecasts and qualitative assessments are labeled. Linked primary sources are intended for verification; implementation documentation can change.
