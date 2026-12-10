@@ -15,16 +15,16 @@ const course=source('#reading-room','Learning resources');
 
 function wealthFigure(plan, home) {
   const model=overrides=>evaluatePlan({...plan,...overrides},home,transport[0]);
-  const flat=model({multiple:1});
+  const flat=model({exitBillions:plan.reference/1000});
   const exits=[{label:'No liquidity',multiple:0},...exitScenarios];
-  const rows=exits.map(({label:name,multiple})=>({name,multiple,...model({multiple})}));
+  const rows=exits.map(({label:name,multiple})=>({name,multiple,...model({exitBillions:plan.reference*multiple/1000,liquidity:multiple?'sale':'round'})}));
   const max=Math.max(1,...rows.map(r=>Math.abs(r.advantage)));
   return `<figure class="th-chart"><figcaption><span class="mini-kicker">FOUR-YEAR SCENARIOS · GROSS USD</span><h3>What would ownership have to earn?</h3>
     <p>Each bar shows option proceeds after exercise minus the cumulative liquid-pay gap. The center line is a tie.</p></figcaption>
     <div class="th-plot">${rows.map(r=>`<div class="th-row"><span>${r.name}<small>${r.multiple?billions(r.modeledValue)+' distributable sale':'$0 realized'}</small></span><div class="th-track" aria-hidden="true"><i class="${r.advantage<0?'loss':'gain'}" style="width:${50*Math.abs(r.advantage)/max}%"></i></div><b>${signed(r.advantage)}</b></div>`).join('')}</div>
     <p class="th-foot">Full vesting, a pro rata distribution to common, flat annual pay and one signing payment. Taxes, debt, preferences and time value can change the result. A financing alone yields $0 of sale proceeds.</p></figure>
     <div class="th-hurdle"><strong>${billions(flat.breakEven)}</strong><p>Distributable sale required to match the <b>${dollars(flat.grossGap)}</b> cash gap. ${b?`A modeled raise to ${dollars(b.promotedBase)} after month ${b.promotionMonth} lowers the hurdle to <b>${billions(model({raise:b.promotedBase-b.income,raiseMonth:b.promotionMonth}).breakEven)}</b>.`:'A higher vested stake lowers the hurdle. More dilution raises it.'}</p></div>
-    ${b?`<p>At the owner-reported financing mark, a sale would pay ${dollars(flat.payout)} after exercise, or ${dollars(flat.afterTax)} after the modeled ${plan.equityTax}% tax. That leaves ${dollars(flat.grossGap-flat.payout)} of the four-year pay gap uncovered. The question is how much cash can reach common shareholders, and when.</p>`:''}`;
+    ${b?`<p>At the owner-reported financing mark, a sale would pay ${dollars(flat.payout)} after exercise, or ${dollars(flat.afterTax)} under the qualifying long-term ISO scenario. That leaves ${dollars(flat.grossGap-flat.payout)} of the four-year pay gap uncovered. The question is how much cash can reach common shareholders, and when.</p>`:''}`;
 }
 function careerEvidence(){
   const roles=['Research Engineer, Cybersecurity RL','Research Engineer, Code RL (Reinforcement Learning)'].map(name=>bands.find(r=>r.role===name));
@@ -57,7 +57,7 @@ function rentFigure(plan,home){
     ${car?`<h4>Left after the savings target with the M340i</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. The figures include expense headroom and subtract the cash portion of the savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
 }
 export function mountConclusion(root){
-  const plan=b?baselinePlan(b):{...initialPlan,multiple:1};
+  const plan=b?baselinePlan(b):{...initialPlan};
   const home=edition?.home || housing.find(h=>h.id===plan.home);
   root.innerHTML=`<header class="section-heading"><div><span class="section-kicker">CLOSING THESIS · 09 DEC 2026</span><h2>${edition?.title || 'Buy the upside you can afford.'}</h2>
     <p class="section-deck">${edition?.lede || 'Favor the role that gives you ownership of a measurable technical result. Give private equity a place in the wealth case only after recurring cash covers the life you want to protect.'}</p></div></header>

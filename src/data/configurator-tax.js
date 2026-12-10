@@ -36,3 +36,23 @@ export function takeHome(wages, options = {}) {
   return Math.max(0, tax.gross - tax.retirement401k - tax.federal - tax.state - tax.payroll);
 }
 
+
+// Incremental sale-year taxes, single CA resident, 2026 brackets.
+export function optionSaleTax(gain, wages, retirement401k, treatment, flatRate) {
+  if (gain <= 0) return 0;
+  if (treatment === 'flat') return gain * flatRate / 100;
+  const options = {retirement401k};
+  const base = wageTax(wages, options);
+  if (treatment === 'nso') {
+    const sale = wageTax(wages+gain, {retirement401k:base.retirement401k});
+    return sale.federal-base.federal + sale.state-base.state + sale.payroll-base.payroll;
+  }
+  const agi = wages-base.retirement401k;
+  const capitalBands = [[0,0],[49450,.15],[545500,.20]];
+  const federal = progressiveTax(agi+gain-FEDERAL_STANDARD,capitalBands)
+                - progressiveTax(agi-FEDERAL_STANDARD,capitalBands);
+  const stateIncome = agi+gain-CA_STANDARD;
+  const state = progressiveTax(stateIncome,CALIFORNIA_2026) + .01*Math.max(0,stateIncome-1000000) - base.state;
+  const niit = .038*Math.min(gain,Math.max(0,agi+gain-200000));
+  return federal+state+niit;
+}

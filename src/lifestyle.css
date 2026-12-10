@@ -60,3 +60,7 @@
 .plan-choice:has([value="current"]) .plan-sticker{display:none}
 .plan-choice:has([value="current"]){justify-content:center;padding:20px;grid-template-columns:1fr}
 .plan-choice:has([value="current"]) .plan-choice-price{grid-column:auto;grid-row:auto}
+.option-gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);margin:14px 0;padding:13px 0}.option-gains span{display:block;color:var(--muted);font:13px var(--mono)}.option-gains strong{display:block;font:500 clamp(21px,2.2vw,34px) var(--serif);color:var(--green);overflow-wrap:anywhere}
+
+.plan-event select{max-width:100%;min-width:0}
+@media(max-width:800px){.plan-layout{grid-template-columns:minmax(0,1fr)}}

@@ -1,4 +1,4 @@
-import {takeHome} from './configurator-tax.js';
+import {takeHome,optionSaleTax} from './configurator-tax.js';
 // Amounts are round, fictional USD examples. Each option retains edits during the session.
 export const housing = [
   {id:'room', name:'Rented room', hint:'Private bedroom · shared common areas', rent:1400, share:100, utilities:100, deposit:1400},
@@ -14,7 +14,7 @@ export const transport = [
 export const initialPlan = {
   home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:220000, net:70,
   essentials:1400, annual:3600, oneOff:1500, buffer:10, savings:15,
-  reference:500, multiple:2, options:40000, shares:50000000, unitStrike:.5, dilution:40, vest:100, equityTax:36, preference:0,
+  reference:500, exitBillions:1, treatment:"iso", options:40000, shares:50000000, unitStrike:.5, dilution:40, vest:100, equityTax:36, preference:0,
   years:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
 };
 
@@ -54,20 +54,30 @@ export function evaluatePlan(s, home, car) {
   const grossGap = (s.alternative - s.income) * s.years - s.bonus - Math.max(0,horizon-s.raiseMonth)*s.raise/12;
   const share = s.options/s.shares * (1-s.dilution/100) * s.vest/100;
   const exercise = s.unitStrike * s.options * s.vest/100;
-  const modeledValue = s.reference * 1e6 * s.multiple;
+  const modeledValue = s.exitBillions * 1e9;
   const commonFraction = 1-s.preference/100;
   const perShare = modeledValue * (1-s.dilution/100) * commonFraction / s.shares;
   const spread = Math.max(0,perShare-s.unitStrike) * s.options * s.vest/100;
   const payout = s.liquidity === 'sale' ? spread : 0;
-  const afterTax = payout * (1-s.equityTax/100);
+  // A qualifying ISO sale assumes exercise has already occurred. Basis is at risk.
+  const gainBeforeTax = s.liquidity !== 'sale' ? 0 : s.treatment === 'iso' ? perShare*s.options*s.vest/100-exercise : payout;
+  let netPayGap = 0;
+  let saleYearPay = s.income;
+  for(let year=0;year<s.years;year++){
+    const raisedMonths=Math.min(12,Math.max(0,(year+1)*12-s.raiseMonth));
+    saleYearPay=s.income+s.raise*raisedMonths/12+(year===0?s.bonus:0);
+    netPayGap+=paycheck(s.alternative)-paycheck(saleYearPay);
+  }
+  const saleTax=optionSaleTax(gainBeforeTax,saleYearPay,s.retirement ?? 0,s.treatment,s.equityTax);
+  const afterTax=gainBeforeTax-saleTax;
   const breakEven = grossGap <= 0 ? 0 : share > 0 ? (grossGap + exercise)/(share*commonFraction) : Infinity;
-  return {afterTax,perShare,alternativeMargin,covered,yearOneListed,cashSurplus:netPay-spending,headroom:spending-recurring,homeCost,payment,carCost:payment+car.running,other,recurring,spending,upFront,netPay,target,margin,requiredNet,firstYear,grossGap,share,exercise,modeledValue,spread,payout,breakEven,advantage:payout-grossGap};
+  return {gainBeforeTax,saleTax,netPayGap,netAdvantage:afterTax-netPayGap,alternative:s.alternative,income:s.income,afterTax,perShare,alternativeMargin,covered,yearOneListed,cashSurplus:netPay-spending,headroom:spending-recurring,homeCost,payment,carCost:payment+car.running,other,recurring,spending,upFront,netPay,target,margin,requiredNet,firstYear,grossGap,share,exercise,modeledValue,spread,payout,breakEven,advantage:gainBeforeTax-grossGap};
 }
 
 export function baselinePlan(b) {
   return {...initialPlan, items:b.items,...Object.fromEntries(b.items.map((x,i)=>['expense'+i,x.amount])), retirement:b.retirement, annual:0, oneOff:b.oneOff, buffer:20, savings:20, income:b.income,alternative:b.alternative,
     bonus:b.bonus,reference:b.reference,options:b.options,shares:b.shares,
-    dilution:b.dilution,unitStrike:b.unitStrike,multiple:b.scenarioExit/(b.reference*1e6),
+    dilution:b.dilution,unitStrike:b.unitStrike,exitBillions:b.scenarioExit/1e9,
     net:Math.round(b.netMonthly*120000/b.income)/100};
 }
 
