@@ -1,0 +1,170 @@
+import {housing,transport,initialPlan,evaluatePlan} from './data/lifestyle.js';
+import './lifestyle.css';
+
+const usd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const compact = n => Math.abs(n)>=1e9 ? '$'+(n/1e9).toLocaleString('en-US',{maximumFractionDigits:2})+'B' : Math.abs(n)>=1e6 ? '$'+(n/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M' : usd(n);
+const signed = n => (Math.round(n)>0?'+':'')+usd(n);
+const field = (id,label,max,step,unit,min=0) => ({id,label,max,step,unit,min});
+const payFields=[
+  field('income','Startup liquid pay per year',1000000,1000,'$'),
+  field('alternative','Alternative liquid pay per year',1000000,1000,'$'),
+  field('net','Take-home share after payroll deductions',100,1,'%',1)
+];
+const housingFields=[
+  field('rent','Monthly lease or room rent',20000,25,'$'),field('utilities','Monthly utilities on that lease',2000,5,'$'),
+  field('share','Your share of rent and utilities',100,1,'%'),field('deposit','Your refundable deposit due now',30000,50,'$')
+];
+const vehicleFields=[
+  field('balance','Loan principal after down payment',180000,250,'$'),field('apr','Loan APR',30,.1,'%'),
+  field('months','Remaining loan term',96,1,'mo',1),field('upfront','Down payment due now',100000,250,'$'),
+  field('running','Insurance, fuel, parking and upkeep / mo',5000,10,'$')
+];
+const livingFields=[
+  field('essentials','Other monthly living expenses',20000,25,'$'),field('annual','Annual travel, health and leisure budget',100000,100,'$'),
+  field('oneOff','Other first-year purchases',100000,100,'$'),field('buffer','Spending headroom',100,1,'%'),
+  field('savings','Cash savings target · % of take-home',95,1,'%')
+];
+const equityFields=[
+  field('reference','Reference valuation',10000,1,'$M',1),field('multiple','Value relative to the reference',30,.01,'×'),
+  field('dilution','Future ownership dilution',100,1,'%'),field('vest','Grant vested by comparison date',100,1,'%')
+];
+const terms=[
+  field('ownership','Original fully diluted ownership',5,.001,'%'),field('strike','Exercise cost of the entire grant',500000,100,'$'),
+  field('years','Comparison horizon',15,1,'yr',1),field('bonus','Startup signing cash',250000,500,'$'),
+  field('raise','Hypothetical annual startup raise',400000,1000,'$'),field('raiseMonth','Months before raise takes effect',180,1,'mo')
+];
+
+function controls(fields,group,values) {
+  return fields.map(({id,label,max,step,unit,min})=>{
+    const key='plan-'+group+'-'+id;
+    return `<div class="plan-control" data-group="${group}" data-key="${id}">
+      <label for="${key}-value">${label}</label><span class="plan-number"><input id="${key}-value" type="number" min="${min}" max="${max}" step="${unit==='$'?1:step}" value="${values[id]}" aria-label="${label} (${unit})"><small>${unit}</small></span>
+      <input id="${key}" type="range" min="${min}" max="${max}" step="${unit==='$'?1:step}" value="${values[id]}" aria-label="${label} slider (${unit})"></div>`;
+  }).join('');
+}
+function choices(items,key,label,selected) {
+  return `<fieldset class="plan-choices"><legend>${label}</legend><div class="plan-choice-grid">${items.map(item=>`<label class="plan-choice"><input type="radio" name="plan-${key}" data-choice="${key}" value="${item.id}" ${selected===item.id?'checked':''}>
+  <span class="plan-sticker sticker-${item.id}" aria-hidden="true"></span><strong>${item.name}</strong><small>${item.hint}</small><b class="plan-choice-price" data-price="${item.id}"></b></label>`).join('')}</div></fieldset>`;
+}
+const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-read="${key}"></b></div>`;
+const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
+export function mountLifestyle(root) {
+  const homes=structuredClone(housing),cars=structuredClone(transport),s={...initialPlan};
+  const activeHome=()=>homes.find(x=>x.id===s.home),activeCar=()=>cars.find(x=>x.id===s.vehicle);
+  const $=selector=>root.querySelector(selector);
+  root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
+  <p class="section-deck">Price the life you want to keep, then see how large a startup exit would need to be to cover the pay you give up.</p></div></div>
+  <div class="plan-tools"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>Reset example</button></div>
+  <p class="plan-caption">Illustrative USD amounts. Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
+  <div class="plan-mobile-summary" aria-live="polite" aria-atomic="true"><span data-mobile-label></span><strong data-mobile-value></strong></div>
+  <div data-pane="budget" class="plan-layout"><div class="plan-editor">
+    ${choices(homes,'home','Where would you live?',s.home)}
+    ${detail('Housing costs','<div data-home-fields></div>',true)}
+    ${choices(cars,'vehicle','How would you get around?',s.vehicle)}
+    ${detail('Transport costs','<div data-car-fields></div>')}
+    ${detail('Living expenses & savings',controls(livingFields,'plan',s))}
+    </div><aside class="plan-receipt" aria-label="Monthly budget">
+    <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Money left after saving</h3>
+    <strong class="plan-total" data-read="margin"></strong><p data-read="budgetNote"></p>
+    <div class="plan-ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
+    ${line('Housing & utilities','homeCost')}${line('Transportation','carCost')}${line('Other recurring costs','other')}${line('Spending with headroom','spending')}${line('Cash savings target','target')}${line('Take-home pay','netPay')}
+    <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Year 1 balance after target','firstYear')}
+    </aside></div>
+  <div data-pane="equity" class="plan-layout" hidden><div class="plan-editor"><h3>Set an outcome</h3>
+    <div class="plan-presets"><span>Value multiple</span><button type="button" data-multiple="0.45">Discount · 0.45×</button><button type="button" data-multiple="1">Flat · 1×</button><button type="button" data-multiple="3.64">Kalshi analogy · 3.64×</button></div>
+    <div class="plan-fields">${controls(equityFields,'plan',s)}</div>
+    <label class="plan-event">At the comparison date <select data-event><option value="sale">Cash sale at modeled value</option><option value="round">Private financing only</option></select></label>
+    ${detail('Grant, horizon & promotion',controls(terms,'plan',s),true)}</div>
+    <aside class="plan-receipt" aria-label="Equity comparison"><span class="plan-overline">EQUITY COMPARISON · BEFORE TAX</span><h3>Startup path advantage</h3><strong class="plan-total" data-read="advantage"></strong><p data-read="equityNote"></p>
+    <figure class="plan-plot"><figcaption>Gross cash gap and option proceeds</figcaption><div><span>Pay gap</span><i data-bar="gap"></i></div><div><span>Options</span><i data-bar="options"></i></div></figure>
+    ${line('Cash pay forgone','grossGap')}${line('Modeled company value','modeledValue')}${line('Diluted, vested ownership','share')}${line('Vested exercise cost','exercise')}${line('Modeled option spread','spread')}${line('Realized option proceeds','payout')}
+    <hr>${line('Break-even distributable sale','breakEven')}</aside></div>
+  ${detail('Income assumptions · both views',controls(payFields,'plan',s),true)}
+  <details class="plan-details"><summary>Model and source notes</summary><div class="plan-notes"><p>Housing uses your selected share of the lease and utilities. The deposit affects first-year cash only. Vehicle financing uses standard monthly amortization of the entered balance. Include purchase taxes and fees in the amount paid or financed. Enter each annual allowance or one-time purchase once. The spending buffer applies to recurring expenses. The savings target is a share of take-home pay.</p>
+  <p>Take-home uses your entered net percentage. The monthly view uses starting recurring pay. Year one includes signing cash, any raise in effect and scheduled loan payments. Enter annual liquid pay that you expect to vest and receive. Taxes on option gains, investment returns and time discounts are excluded.</p>
+  <p>The equity model assumes proceeds are distributed pro rata after debt and any senior claims. Vested stake equals original ownership × retained ownership × vested fraction. Cash sale proceeds equal the positive spread after vested exercise cost. Financing-only events have zero realized option proceeds. The break-even sale covers the cumulative gross pay gap at the selected horizon.</p>
+  <p>Kalshi’s financing mark rose from $11B in December 2025 to $40B in October 2026. The preset applies the rounded multiple to your reference value as a hypothetical. Housing is illustrated by layout. The car cutouts depict a G20 four-door M340i and a G82 two-door M4 Competition. Colors are illustrative. All preset amounts are fictional USD inputs.</p>
+  <p><a href="https://news.kalshi.com/p/kalshi-11-billion-valuation-series-e">Kalshi Series E</a> · <a href="https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation">Series G</a> · <a href="#funding">Funding evidence</a> · <a href="https://www.bmwusa.com/vehicles/3-series/3-series-sedan/bmw-3-series-sedan.html/m340i-xdrive-sedan.bmw">BMW 3 Series</a> · <a href="https://www.bmwusa.com/vehicles/m-series/m4-series/m4-series-coupe-2024-g82.html">BMW M4 coupe</a></p></div></details>`;
+
+  function refreshChoices(){
+    $('[data-home-fields]').innerHTML=controls(housingFields,'home',activeHome());
+    const fields=activeCar().id==='transit'?[field('running','Transit and occasional rides / mo',5000,10,'$')]:vehicleFields;
+    $('[data-car-fields]').innerHTML=controls(fields,'car',activeCar());
+  }
+  function mobileResult(){
+    const budget=!$('[data-pane="budget"]').hidden;
+    $('[data-mobile-label]').textContent=budget?'Left after saving / mo':'Startup path advantage';
+    $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'margin':'advantage')+'"]').textContent;
+  }
+  function render(){
+    const m=evaluatePlan(s,activeHome(),activeCar());
+    const reads={...Object.fromEntries(Object.entries(m).map(([k,v])=>[k,usd(v)])),
+      alternativeMargin:signed(s.alternative*s.net/1200*(1-s.savings/100)-m.spending),margin:signed(m.margin),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
+      breakEven:Number.isFinite(m.breakEven)?compact(m.breakEven):'Unreachable',share:(m.share*100).toLocaleString('en-US',{maximumFractionDigits:6})+'%',
+      budgetNote:m.margin<0?'Monthly shortfall at your selected savings target.':'Monthly surplus after recurring costs, headroom and your savings target.',
+      equityNote:s.liquidity==='sale'?'At the modeled sale, after exercise and the liquid-pay difference.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
+    root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
+    mobileResult();
+    for (const h of homes) $('[data-price="'+h.id+'"]').textContent=usd((h.rent+h.utilities)*h.share/100)+' / mo';
+    for (const car of cars) $('[data-price="'+car.id+'"]').textContent=usd(evaluatePlan(s,activeHome(),car).carCost)+' / mo';
+    const ribbon=$('.plan-ribbon').children;
+    [m.homeCost,m.carCost,m.other].forEach((x,i)=>ribbon[i].style.flexGrow=x);
+    const axis=Math.max(1,m.grossGap,m.payout);
+    $('[data-bar="gap"]').style.width=Math.max(0,m.grossGap)/axis*100+'%';
+    $('[data-bar="options"]').style.width=m.payout/axis*100+'%';
+    for(const k of ['margin','advantage']) $('[data-read="'+k+'"]').classList.toggle('negative',m[k]<0);
+    root.querySelectorAll('[data-multiple]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.multiple)===s.multiple)));
+  }
+  function paint(row){
+    const [num,range]=row.querySelectorAll('input');
+    range.style.setProperty('--progress',(range.value-range.min)/(range.max-range.min)*100+'%');
+    range.setAttribute('aria-valuetext',num.value+' '+row.querySelector('small').textContent);
+  }
+  function sync(){
+    refreshChoices();
+    root.querySelectorAll('.plan-control').forEach(row=>{
+      const v=groupState(row)[row.dataset.key];
+      row.querySelectorAll('input').forEach(i=>{i.value=v});
+      paint(row);
+    });
+    render();
+  }
+  function groupState(row){
+    return row.dataset.group==='home'?activeHome():row.dataset.group==='car'?activeCar():s;
+  }
+  function showView(view){
+    root.querySelectorAll('[data-pane]').forEach(e=>e.hidden=e.dataset.pane!==view);
+    root.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.view===view)));
+    mobileResult();
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.view)showView(b.dataset.view);
+    if(b.dataset.multiple){s.multiple=Number(b.dataset.multiple);sync()}
+    if(b.hasAttribute('data-reset')){
+      Object.assign(s,initialPlan);homes.forEach((x,i)=>Object.assign(x,housing[i]));cars.forEach((x,i)=>Object.assign(x,transport[i]));
+      root.querySelectorAll('[data-choice]').forEach(i=>i.checked=i.value===s[i.dataset.choice]);
+      $('[data-event]').value=s.liquidity;sync();
+    }
+  });
+  root.addEventListener('input',e=>{
+    const row=e.target.closest('.plan-control');
+    if(!row)return;
+    const n=e.target.valueAsNumber;
+    if(!Number.isFinite(n)||!e.target.validity.valid)return;
+    groupState(row)[row.dataset.key]=n;
+    row.querySelector(e.target.type==='range'?'input[type="number"]':'input[type="range"]').value=n;
+    paint(row);render();
+  });
+  root.addEventListener('focusout',e=>{
+    const row=e.target.closest('.plan-control');
+    if(row && e.target.type==='number' && (!e.target.validity.valid||e.target.value===''))e.target.value=groupState(row)[row.dataset.key];
+  });
+  root.addEventListener('change',e=>{
+    if(e.target.dataset.choice){s[e.target.dataset.choice]=e.target.value;sync()}
+    if(e.target.hasAttribute('data-event')){s.liquidity=e.target.value;render()}
+  });
+  sync();
+  return showView;
+}

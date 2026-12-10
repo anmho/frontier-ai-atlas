@@ -16,15 +16,11 @@ npm run build
 npm run preview
 ```
 
-## GitHub Pages deployment
+## Protected deployment
 
-1. Create a public GitHub repository and place this project at its root.
-2. Push the `main` branch.
-3. In **Settings → Pages**, set the source to **GitHub Actions**.
-4. The included `.github/workflows/deploy-pages.yml` builds the site and publishes `dist` on pushes to `main` (or via workflow dispatch).
-5. The project Pages URL is `https://<owner>.github.io/<repository>/`.
+Production runs on Cloudflare Workers Static Assets at `https://atlas.anmho.com/`. Cloudflare Access protects the full hostname with an owner-only allow policy. The Worker configuration disables the workers.dev subdomain and version preview URLs.
 
-The workflow sets `BASE_PATH` from the repository name. For a local project-path build, set `BASE_PATH=/repository-name/`; for a user/organization site at the domain root, set `BASE_PATH=/`. The Vite base path applies to generated assets. Anchored navigation is path-independent.
+Build with `npm run build`. With an authorized Cloudflare account, publish using `npx wrangler@4 deploy`. Keep the Access application bound to the production hostname. Check signed-out requests to the root and a data file for an Access login redirect. GitHub Actions runs the build on changes. Production publishing uses the authenticated Cloudflare deployment command.
 
 ## Content architecture
 
@@ -50,3 +46,9 @@ Failure patterns are editorial syntheses and not allegations about specific comp
 The Funding & exits section reads the two CSV files in `public/data/`. The same files ship as downloads. Edit a row once to update the public table, company timeline and charts. Use USD millions for amounts and a separate USD-per-share field for security prices. Keep lower bounds in their dedicated columns. Blank cells indicate missing observations.
 
 Event rows retain the original date precision, the published round or event type, and source links. The linked outcome columns describe what subsequently happened to the company as of the snapshot. A later outcome is repeated for lookup convenience. Count unique companies when measuring outcomes. The benchmark file records the observation window, population, denominator where available, unit and source. Include only public observations in these files.
+
+## Equity and lifestyle planner
+
+The planner at `#lifestyle` uses fictional example inputs from `src/data/lifestyle.js`. The budget and equity views share income assumptions in memory for the life of the tab. Housing percentages apply to rent and shared utilities. Deposits and down payments affect upfront cash. Enter car principal after any down payment. Annual allowances represent expenses outside the monthly inputs. The equity comparison uses pre-tax cash pay and option spreads, while the lifestyle comparison uses the editable take-home share.
+
+The six original cut-paper illustrations in `src/assets/plan-*.webp` depict representative room layouts and vehicles. The apartment cutaways are illustrations of housing types, independent of specific properties.
