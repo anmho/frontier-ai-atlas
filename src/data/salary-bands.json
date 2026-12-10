@@ -8,7 +8,10 @@
     "low": 405000,
     "high": 485000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5174755008",
-    "track": "General software"
+    "track": "General software",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -19,7 +22,10 @@
     "low": 320000,
     "high": 485000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/4970314008",
-    "track": "General software"
+    "track": "General software",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -30,7 +36,10 @@
     "low": 350000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5224564008",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -41,7 +50,10 @@
     "low": 500000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5438030008",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -52,7 +64,10 @@
     "low": 405000,
     "high": 605000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5367436008",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -63,7 +78,10 @@
     "low": 350000,
     "high": 500000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5364804008",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -74,7 +92,10 @@
     "low": 500000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5254364008",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -85,7 +106,10 @@
     "low": 500000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5459191008",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -96,7 +120,10 @@
     "low": 315000,
     "high": 560000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/4980430008",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -107,7 +134,10 @@
     "low": 350000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/4980427008",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "Anthropic",
@@ -118,7 +148,10 @@
     "low": 500000,
     "high": 850000,
     "source": "https://job-boards.greenhouse.io/anthropic/jobs/5438044008",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -129,7 +162,10 @@
     "low": 266000,
     "high": 445000,
     "source": "https://jobs.ashbyhq.com/openai/e44bfa94-0b82-4d0c-b224-02155b76eea9",
-    "track": "General software"
+    "track": "General software",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -140,7 +176,10 @@
     "low": 230000,
     "high": 490000,
     "source": "https://jobs.ashbyhq.com/openai/f58cb1eb-9642-4a4d-a14d-d7a57d583a11",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "GPU, kernels & compilers",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -151,7 +190,10 @@
     "low": 266000,
     "high": 400000,
     "source": "https://jobs.ashbyhq.com/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -162,7 +204,10 @@
     "low": 266000,
     "high": 445000,
     "source": "https://jobs.ashbyhq.com/openai/ec317080-e2d2-4a73-93e6-e0a9ae6fdf96",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -173,7 +218,10 @@
     "low": 380000,
     "high": 500000,
     "source": "https://jobs.ashbyhq.com/openai/0a6f6736-8743-4528-b17c-4e1f4f8ea45c",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "GPU, kernels & compilers",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -184,7 +232,10 @@
     "low": 318000,
     "high": 485000,
     "source": "https://jobs.ashbyhq.com/openai/a5dd77a2-9ab1-4165-98aa-c7bb0260985b",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -195,7 +246,10 @@
     "low": 347000,
     "high": 445000,
     "source": "https://jobs.ashbyhq.com/openai/348ac6bf-a5c3-43d1-a14a-5f1a3c8d90fa",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -206,7 +260,10 @@
     "low": 230000,
     "high": 385000,
     "source": "https://jobs.ashbyhq.com/openai/c1316397-25bb-4add-9e9d-0e3ea8ba929a",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -217,7 +274,10 @@
     "low": 380000,
     "high": 500000,
     "source": "https://jobs.ashbyhq.com/openai/0503a31f-5550-44e8-bec3-99b493532000",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -228,7 +288,10 @@
     "low": 295000,
     "high": 500000,
     "source": "https://jobs.ashbyhq.com/openai/d4983a0f-1004-4f27-94b3-e1a38c168c1a",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "OpenAI",
@@ -239,7 +302,10 @@
     "low": 380000,
     "high": 500000,
     "source": "https://jobs.ashbyhq.com/openai/4acc3515-887f-4bc9-8c2a-00f36ae480c3",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -250,7 +316,10 @@
     "low": 140000,
     "high": 225000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8966709002",
-    "track": "General software"
+    "track": "General software",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -261,7 +330,10 @@
     "low": 180000,
     "high": 330000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946103002",
-    "track": "General software"
+    "track": "General software",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -272,7 +344,10 @@
     "low": 140000,
     "high": 225000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946075002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -283,7 +358,10 @@
     "low": 160000,
     "high": 250000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946228002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -294,7 +372,10 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946233002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -305,7 +386,10 @@
     "low": 160000,
     "high": 250000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946226002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "GPU, kernels & compilers",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -316,7 +400,10 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946231002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "GPU, kernels & compilers",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -327,7 +414,10 @@
     "low": 160000,
     "high": 250000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946296002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -338,7 +428,10 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8968122002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -349,7 +442,10 @@
     "low": 160000,
     "high": 250000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946298002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -360,7 +456,10 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8968124002",
-    "track": "ML systems & infrastructure"
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -371,7 +470,10 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8963202002",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -382,7 +484,10 @@
     "low": 160000,
     "high": 250000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8946304002",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
   },
   {
     "employer": "SpaceXSI",
@@ -393,6 +498,691 @@
     "low": 220000,
     "high": 357000,
     "source": "https://job-boards.greenhouse.io/spacex/jobs/8968127002",
-    "track": "Model research"
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Engineer (Technical Leadership), FAIR Data",
+    "location": "Menlo Park, CA",
+    "specialization": "Frontier data systems",
+    "level": "Technical leadership",
+    "low": 219000,
+    "high": 301000,
+    "source": "https://www.linkedin.com/jobs/view/research-engineer-technical-leadership-fair-data-meta-superintelligence-labs-at-meta-4422290007",
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Engineer, Evaluations (Tech Leadership)",
+    "location": "Menlo Park, CA",
+    "specialization": "Evaluation infrastructure",
+    "level": "Technical leadership",
+    "low": 219000,
+    "high": 301000,
+    "source": "https://jobs.accel.com/companies/facebook-2-07d2eb1b-d3ad-4084-93df-74a124ac9233/jobs/80247101-research-engineer-evaluations-tech-leadership-meta-superintelligence-labs",
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Engineer, AI Trust",
+    "location": "New York, NY",
+    "specialization": "AI trust & safety",
+    "level": "Unspecified",
+    "low": 154003,
+    "high": 217000,
+    "source": "https://jobs.accel.com/companies/facebook-2-07d2eb1b-d3ad-4084-93df-74a124ac9233/jobs/75351332-research-engineer-ai-trust-meta-superintelligence-labs",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Scientist, Post-Training",
+    "location": "Menlo Park, CA",
+    "specialization": "Post-training research",
+    "level": "Unspecified",
+    "low": 154000,
+    "high": 217000,
+    "source": "https://jobs.accel.com/companies/facebook-2-07d2eb1b-d3ad-4084-93df-74a124ac9233/jobs/88716137-ai-research-scientist-post-training-meta-superintelligence-labs",
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual salary range; bonus/equity excluded unless specified",
+    "checked": "2026-12-09"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Software Engineer - Inference Product",
+    "location": "San Francisco, CA / New York, NY",
+    "specialization": "Inference performance",
+    "level": "Unspecified",
+    "low": 200000,
+    "high": 400000,
+    "source": "https://jobs.ashbyhq.com/baseten/fddec35f-9dbc-4344-b1df-b8ff6e05472a",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Inference & serving"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Software Engineer - Inference Platform",
+    "location": "San Francisco, CA / New York, NY / Seattle, WA / Montreal / Toronto",
+    "specialization": "Inference performance",
+    "level": "Unspecified",
+    "low": 180000,
+    "high": 360000,
+    "source": "https://jobs.ashbyhq.com/baseten/14c4a663-0b1f-4c11-93ff-1359741ee456",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Inference & serving"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Software Engineer - Model Performance Systems",
+    "location": "US (posting locations vary)",
+    "specialization": "Inference performance",
+    "level": "Unspecified",
+    "low": 165000,
+    "high": 330000,
+    "source": "https://jobs.ashbyhq.com/baseten/75d7beac-0298-40fa-b206-2e0c0c08a64f",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Inference & serving"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Applied AI Inference Engineer",
+    "location": "San Francisco, CA / New York, NY / Remote US",
+    "specialization": "Applied inference",
+    "level": "Unspecified",
+    "low": 165000,
+    "high": 330000,
+    "source": "https://jobs.ashbyhq.com/baseten/90e9ff4e-1225-4b1b-b0b4-2362e36d9cfa",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Applied AI & deployment"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Systems Engineer, Fleet Infrastructure",
+    "location": "San Francisco, CA / Seattle, WA / New York, NY / Remote US",
+    "specialization": "GPU fleet infrastructure",
+    "level": "Unspecified",
+    "low": 200000,
+    "high": 300000,
+    "source": "https://jobs.ashbyhq.com/baseten/3911c239-deab-42e3-b435-eb983ffa11b4",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Baseten",
+    "role": "Software Engineer - Training Product",
+    "location": "US (posting locations vary)",
+    "specialization": "Training infrastructure",
+    "level": "Unspecified",
+    "low": 165000,
+    "high": 330000,
+    "source": "https://jobs.ashbyhq.com/baseten/126d54b4-a7bc-4456-bf4d-5d224e4f5d63",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Machine Learning Engineer",
+    "location": "San Francisco, CA",
+    "specialization": "ML research engineering",
+    "level": "Unspecified",
+    "low": 240000,
+    "high": 350000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/0d208029-1d9d-4919-a5bf-5bbcdc678868",
+    "track": "Model research",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Model research & post-training"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, AI Research Scientist",
+    "location": "San Francisco, CA",
+    "specialization": "Scientific AI research",
+    "level": "Unspecified",
+    "low": 210000,
+    "high": 350000,
+    "source": "https://jobs.ashbyhq.com/edison%20scientific/9296e457-11cb-4ad3-81b0-61c6f96ce6c1",
+    "track": "Model research",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Model research & post-training"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Scientific Evals",
+    "location": "San Francisco, CA",
+    "specialization": "Scientific evaluations",
+    "level": "Unspecified",
+    "low": 160000,
+    "high": 220000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/d7644e8f-a067-4c69-9d0d-77149ac32f60",
+    "track": "Model research",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Evaluation & safety"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Applied AI Engineer, Agents",
+    "location": "San Francisco, CA / New York, NY",
+    "specialization": "Applied AI agents",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 240000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/9e5a7b8d-71bb-4f08-a781-72be4d45a043",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Applied AI & deployment"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Software Engineer, Cloud",
+    "location": "San Francisco, CA / New York, NY",
+    "specialization": "Cloud infrastructure",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 240000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/6e0080dc-d9a8-47f4-97c4-ec009ba1d748",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Senior Infrastructure Engineer",
+    "location": "San Francisco, CA",
+    "specialization": "AI infrastructure",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 240000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/9d95d796-298f-4fd5-bacc-bddb9ca91e21",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Applied AI Engineer",
+    "location": "San Francisco, CA / New York, NY",
+    "specialization": "Applied AI agents",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 240000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/a19fe38e-8b14-4ee5-90bc-a133f3a1d4d7",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Applied AI & deployment"
+  },
+  {
+    "employer": "Edison Scientific",
+    "role": "Member of Technical Staff, Principal AI Infrastructure Engineer",
+    "location": "San Francisco, CA",
+    "specialization": "AI infrastructure",
+    "level": "Principal",
+    "low": 200000,
+    "high": 350000,
+    "source": "https://jobs.ashbyhq.com/Edison%20Scientific/059399ca-4f0c-454d-ba18-c9d064c13f27",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Fireworks AI",
+    "role": "Member of Technical Staff, AI Infrastructure Reliability",
+    "location": "San Mateo, CA / New York, NY",
+    "specialization": "AI infrastructure reliability",
+    "level": "Unspecified",
+    "low": 200000,
+    "high": 290000,
+    "source": "https://jobs.ashbyhq.com/fireworks/ff11ca2c-d95f-4802-8370-09c2cf394842/",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Fireworks AI",
+    "role": "Member of Technical Staff, AI Training Infrastructure",
+    "location": "San Mateo, CA / Greater Seattle / New York / San Francisco, CA",
+    "specialization": "Distributed training infrastructure",
+    "level": "Unspecified",
+    "low": 210000,
+    "high": 320000,
+    "source": "https://jobs.ashbyhq.com/fireworks/a2850702-dea3-4e2c-a3ec-7ae257d36eb7",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Fireworks AI",
+    "role": "Member of Technical Staff, LLM Infrastructure",
+    "location": "San Mateo, CA / Greater Seattle / New York, NY",
+    "specialization": "LLM infrastructure",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 220000,
+    "source": "https://jobs.ashbyhq.com/fireworks/82013447-2713-46ca-aab1-b0a34f7b565a/",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Fireworks AI",
+    "role": "Member of Technical Staff, Data Infrastructure",
+    "location": "San Mateo, CA",
+    "specialization": "GPU data movement, storage and caching",
+    "level": "Unspecified",
+    "low": 175000,
+    "high": 220000,
+    "source": "https://jobs.ashbyhq.com/fireworks/46f91fc1-c77a-41fc-9609-fc0ec291c93f",
+    "track": "ML systems & infrastructure",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "ML platform & infrastructure"
+  },
+  {
+    "employer": "Fireworks AI",
+    "role": "AI Deployment Strategist",
+    "location": "San Mateo, CA / New York, NY",
+    "specialization": "Customer inference deployment",
+    "level": "Unspecified",
+    "low": 165000,
+    "high": 220000,
+    "source": "https://jobs.ashbyhq.com/fireworks/782b8fec-ec75-486d-a6fa-69f737f45e58/",
+    "track": "Applied AI & deployment",
+    "payType": "Base salary; equity offered",
+    "checked": "2026-12-10",
+    "family": "Applied AI & deployment"
+  },
+  {
+    "employer": "OpenAI",
+    "role": "Researcher, Frontier Cybersecurity Risks",
+    "location": "San Francisco, CA",
+    "specialization": "Frontier cyber risk mitigation",
+    "level": "Unspecified",
+    "low": 380000,
+    "high": 500000,
+    "source": "https://openai.com/careers/researcher-frontier-cybersecurity-risks-san-francisco/",
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "Published annual base; equity and eligible performance bonus are additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Microsoft AI",
+    "role": "Member of Technical Staff, Safety Post-training (IC4)",
+    "location": "Mountain View, CA / New York, NY",
+    "specialization": "Safety post-training",
+    "level": "IC4",
+    "low": 160200,
+    "high": 261000,
+    "source": "https://microsoft.ai/careers/job/4430492009/safety-post-training/",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Published location-specific annual base; other compensation may apply",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Microsoft AI",
+    "role": "Member of Technical Staff, Safety Post-training (IC5)",
+    "location": "Mountain View, CA / New York, NY",
+    "specialization": "Safety post-training",
+    "level": "IC5",
+    "low": 188000,
+    "high": 304200,
+    "source": "https://microsoft.ai/careers/job/4430492009/safety-post-training/",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Published location-specific annual base; other compensation may apply",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Google DeepMind",
+    "role": "Research Engineer, Tech Lead Manager, Frontier and AGI Security",
+    "location": "San Francisco, CA / Mountain View, CA / New York, NY",
+    "specialization": "Frontier cyber security",
+    "level": "Tech Lead Manager",
+    "low": 207000,
+    "high": 300000,
+    "source": "https://www.google.com/about/careers/applications/jobs/results/107224573174260422-research-engineer-tech-lead-manager-frontier-and-agi-security-deepmind",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Historical posted base + 20% target bonus + equity; official listing now inactive",
+    "checked": "2026-12-10",
+    "status": "Recently closed / inactive"
+  },
+  {
+    "employer": "Google DeepMind",
+    "role": "Research Scientist/Engineer, GenMedia Safety Post-Training TLM",
+    "location": "Mountain View, CA / New York, NY",
+    "specialization": "Safety post-training",
+    "level": "Technical leadership",
+    "low": 262000,
+    "high": 364000,
+    "source": "https://www.google.com/about/careers/applications/jobs/results/115337698482234054-research-scientistengineer-genmedia-safety-posttraining-tlm-deepmind",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "Published annual base + 25% target bonus + equity",
+    "checked": "2026-12-10",
+    "status": "Listed when checked"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Engineer, PAR Safety (Technical Leadership)",
+    "location": "New York, NY",
+    "specialization": "Safety evaluation infrastructure",
+    "level": "Technical leadership",
+    "low": 219000,
+    "high": 301000,
+    "source": "https://www.indeed.com/viewjob?jk=e9222b2c1ea23a6b",
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "Meta-published annual base; bonus and equity additional",
+    "checked": "2026-12-10",
+    "status": "Listed when checked"
+  },
+  {
+    "employer": "Meta MSL",
+    "role": "Research Engineer, AI Safety Systems and Guardrails",
+    "location": "New York, NY",
+    "specialization": "Safety systems & guardrails",
+    "level": "Technical leadership",
+    "low": 183997,
+    "high": 257000,
+    "source": "https://www.indeed.com/viewjob?jk=8782ba04225e4612",
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "Meta-published annual base; bonus and equity additional",
+    "checked": "2026-12-10",
+    "status": "Listed when checked"
+  },
+  {
+    "employer": "SpaceXSI",
+    "role": "Software Engineer, Imagine Safety",
+    "location": "Palo Alto, CA",
+    "specialization": "Multimodal safety systems",
+    "level": "Unspecified",
+    "low": 180000,
+    "high": 440000,
+    "source": "https://job-boards.greenhouse.io/xai/jobs/5151022007",
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "Published annual salary; equity and benefits additional",
+    "checked": "2026-12-10",
+    "status": "Listed when checked"
+  },
+  {
+    "employer": "Tesla AI",
+    "role": "Backend Software Engineer, Machine Learning Platform, SI Infrastructure",
+    "location": "Palo Alto, CA",
+    "specialization": "ML platform infrastructure",
+    "level": "Unspecified",
+    "low": 152000,
+    "high": 444000,
+    "source": "https://www.tesla.com/careers/search/job/backend-software-engineer-machine-learning-platform-ai-infrastructure-255367",
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary; cash and stock awards additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla AI",
+    "role": "Software Engineer, Training Performance, SI Infrastructure",
+    "location": "Palo Alto, CA",
+    "specialization": "Training performance",
+    "level": "Unspecified",
+    "low": 216000,
+    "high": 558000,
+    "source": "https://www.tesla.com/careers/search/job/software-engineer-training-performance-si-infrastructure-285676",
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary; cash and stock awards additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla AI",
+    "role": "Software Engineer, Inference Infrastructure",
+    "location": "Palo Alto, CA",
+    "specialization": "Inference infrastructure",
+    "level": "Unspecified",
+    "low": 152000,
+    "high": 336000,
+    "source": "https://www.tesla.com/careers/search/job/software-engineer-inference-infrastructure-222387",
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary; cash and stock awards additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla AI",
+    "role": "Software Engineer, Distributed Training, SI Infrastructure",
+    "location": "Palo Alto, CA",
+    "specialization": "Distributed training",
+    "level": "Unspecified",
+    "low": 132000,
+    "high": 444000,
+    "source": "https://www.tesla.com/careers/search/job/software-engineer-distributed-training-ai-infrastructure-235860",
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "Published annual salary; cash and stock awards additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla AI",
+    "role": "Software Engineer, SI Inference CoDesign",
+    "location": "Palo Alto, CA",
+    "specialization": "Inference optimization & co-design",
+    "level": "Unspecified",
+    "low": 152000,
+    "high": 444000,
+    "source": "https://www.tesla.com/careers/search/job/software-engineer-si-inference-codesign-262153",
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "Published annual salary; cash and stock awards additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Exa",
+    "role": "Software Engineer, Infrastructure",
+    "location": "San Francisco, CA",
+    "specialization": "AI search & compute infrastructure",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/exa/45866cd1-5965-4c6b-b3d0-2344d26aee51",
+    "track": "ML systems & infrastructure",
+    "family": "ML platform & infrastructure",
+    "payType": "No numerical compensation range in the posting",
+    "checked": "2026-12-10",
+    "status": "Listed when checked"
+  },
+  {
+    "employer": "Reflection AI",
+    "role": "Member of Technical Staff - Evaluations",
+    "location": "San Francisco, CA / New York, NY / London",
+    "specialization": "Research evaluations",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/reflectionai/075f746b-df26-4738-a44a-82e6d1d615dc",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "No numerical range disclosed; company describes salary and equity as top-tier",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Reflection AI",
+    "role": "Member of Technical Staff - Post-Training",
+    "location": "San Francisco, CA / New York, NY / London",
+    "specialization": "Post-training research",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/reflectionai/13e02dca-e042-4ad0-bbbe-be6b09a98211",
+    "track": "Model research",
+    "family": "Model research & post-training",
+    "payType": "No numerical range disclosed; company describes salary and equity as top-tier",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Reflection AI",
+    "role": "Member of Technical Staff - Safety",
+    "location": "San Francisco, CA / New York, NY / London / Washington, D.C.",
+    "specialization": "Safety post-training",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/reflectionai/5c614820-83b4-49ad-bb6d-0d49f09c078b",
+    "track": "Model research",
+    "family": "Evaluation & safety",
+    "payType": "No numerical range disclosed; company describes salary and equity as top-tier",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Reflection AI",
+    "role": "Member of Technical Staff - Pre-Training Evals Infra",
+    "location": "San Francisco, CA / New York, NY / London",
+    "specialization": "Pre-training evaluation infrastructure",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/reflectionai/5c9835ae-4424-41ab-8585-16aefcce5a7a",
+    "track": "ML systems & infrastructure",
+    "family": "Evaluation & safety",
+    "payType": "No numerical range disclosed; company describes salary and equity as top-tier",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Reflection AI",
+    "role": "Member of Technical Staff - Pre-Training Evals Infra (Inference)",
+    "location": "Global office",
+    "specialization": "Inference & evaluation infrastructure",
+    "level": "Unspecified",
+    "low": null,
+    "high": null,
+    "source": "https://jobs.ashbyhq.com/reflectionai/9d237af4-40fe-42e5-a43f-bb221ad2a7b5",
+    "track": "ML systems & infrastructure",
+    "family": "Inference & serving",
+    "payType": "No numerical range disclosed; company describes salary and equity as top-tier",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla Optimus",
+    "role": "Machine Learning Engineer, Realtime Games, Digital Optimus",
+    "location": "Palo Alto, CA",
+    "specialization": "Agentic ML / realtime training",
+    "level": "Unspecified",
+    "low": 148000,
+    "high": 528000,
+    "source": "https://www.tesla.com/careers/search/job/machine-learning-engineer-realtime-games-digital-optimus--285962",
+    "track": "Model research",
+    "family": "Embodied AI & autonomy",
+    "payType": "Published annual salary; cash and stock awards may be additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla Optimus",
+    "role": "SI Engineer, Computer Use Agents, Digital Optimus",
+    "location": "Palo Alto, CA",
+    "specialization": "Agentic ML / computer use",
+    "level": "Unspecified",
+    "low": 148000,
+    "high": 528000,
+    "source": "https://www.tesla.com/careers/search/job/ai-engineer-computer-use-agents-digital-optimus-261090",
+    "track": "Model research",
+    "family": "Embodied AI & autonomy",
+    "payType": "Published annual salary; cash and stock awards may be additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla Optimus",
+    "role": "Reinforcement Learning Engineer, Policy, Optimus",
+    "location": "Palo Alto, CA",
+    "specialization": "Robot learning / reinforcement learning",
+    "level": "Unspecified",
+    "low": 216000,
+    "high": 528000,
+    "source": "https://www.tesla.com/careers/search/job/reinforcement-learning-engineer-optimus-222416",
+    "track": "Model research",
+    "family": "Embodied AI & autonomy",
+    "payType": "Published annual salary; cash and stock awards may be additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla Optimus",
+    "role": "SI Engineer, Policy, Optimus",
+    "location": "Palo Alto, CA",
+    "specialization": "Robot learning / policies",
+    "level": "Unspecified",
+    "low": 148000,
+    "high": 558000,
+    "source": "https://www.tesla.com/careers/search/job/ai-engineer-policy-optimus-273795",
+    "track": "Model research",
+    "family": "Embodied AI & autonomy",
+    "payType": "Published annual salary; cash and stock awards may be additional",
+    "checked": "2026-12-10",
+    "status": "Open"
+  },
+  {
+    "employer": "Tesla Optimus",
+    "role": "SI Engineer, Vision & Foundation Models, Optimus",
+    "location": "Palo Alto, CA",
+    "specialization": "Embodied foundation models / perception",
+    "level": "Unspecified",
+    "low": 216000,
+    "high": 528000,
+    "source": "https://www.tesla.com/careers/search/job/deep-learning-vision-engineer-optimus--233307",
+    "track": "Model research",
+    "family": "Embodied AI & autonomy",
+    "payType": "Published annual salary; cash and stock awards may be additional",
+    "checked": "2026-12-10",
+    "status": "Open"
   }
 ]

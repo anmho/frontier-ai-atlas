@@ -6,6 +6,8 @@
 .pay-band,.pay-scale {display:grid;grid-template-columns:minmax(140px,1fr) minmax(90px,1.4fr) 120px;align-items:center;gap:14px}
 .pay-band {border-top:1px solid var(--line);min-height:52px;padding:8px 0;font-size:14px}
 .pay-band strong {font:500 14px var(--mono);text-align:right}
+.pay-band-unpriced .pay-rail {background:transparent;border-bottom:1px dashed var(--line)}
+.pay-band-unpriced strong {font:12px var(--mono);color:var(--muted)}
 .pay-rail {position:relative;height:10px;background:var(--paper-2);border-radius:2px}
 .pay-rail i {position:absolute;height:100%;background:var(--green-2);border-radius:2px}
 .pay-scale {margin-top:6px;font:11px var(--mono);color:var(--muted)}
@@ -20,5 +22,40 @@
 .pay-scroll thead th {position:sticky;top:0;background:var(--paper-2);font-weight:600}
 .pay-scroll td:nth-last-child(-n+2){font:14px var(--mono);text-align:right;white-space:nowrap}
 #base-pay a {text-decoration:underline;text-underline-offset:.18em;color:var(--green)}
+.tc-evidence {margin:54px 0 30px;padding:28px clamp(18px,3vw,38px);background:var(--paper-raised,var(--paper));border:1px solid var(--line);}
+.tc-evidence-heading {max-width:800px;margin-bottom:22px}
+.tc-evidence-heading h3 {font:500 clamp(24px,3vw,34px)/1.12 var(--serif);margin:10px 0}
+.tc-evidence-heading p,.tc-evidence-card p {color:var(--muted);line-height:1.55}
+.tc-evidence-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tc-evidence-card {min-width:0;padding:20px;background:var(--paper);border:1px solid var(--line)}
+.tc-evidence-card h4 {font:500 20px/1.2 var(--serif);margin:14px 0 8px}
+.tc-tag {font:500 10px/1.3 var(--mono);letter-spacing:.09em;color:var(--muted)}
+.tc-number {display:block;margin:10px 0;color:var(--green);font:500 clamp(26px,3vw,38px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.tc-evidence-card p {min-height:106px;margin:0 0 14px;font-size:14px}
+.tc-evidence-note {margin-top:14px;padding:16px 18px;border-left:3px solid var(--gold);background:var(--paper-muted,var(--paper));line-height:1.55}
+.tc-method {margin-top:14px}
+@media(max-width:800px){.tc-evidence-grid{grid-template-columns:1fr}.tc-evidence-card p{min-height:0}}
 .pay-method {margin-top:16px;max-width:85ch;font-size:14px}.pay-method summary {cursor:pointer;font-weight:600}
 @media(max-width:650px){.pay-band{grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0}.pay-band strong{grid-row:1;grid-column:2;font-size:12px}.pay-rail{grid-column:1/-1;grid-row:2}.pay-scale{grid-template-columns:1fr}.pay-scale span{grid-column:1}.pay-filters label{max-width:100%}}
+.family-ranking {margin:20px 0 46px;padding:clamp(18px,3vw,34px);border:1px solid var(--line-strong);background:var(--white)}
+.family-ranking-head {display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:22px}
+.family-ranking-head>div {max-width:78ch}
+.family-ranking-head h3 {font:500 clamp(24px,3vw,34px)/1.15 var(--serif);margin:10px 0}
+.family-ranking-head p {color:var(--muted);line-height:1.55;margin:0}
+.family-ranking-count {white-space:nowrap;color:var(--muted);font:12px var(--mono)}
+.family-chart {display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:20px}
+.family-chart-row {display:grid;grid-template-columns:34px minmax(170px,230px) minmax(160px,1fr) 88px 54px;gap:14px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);font-size:13px}
+.family-rank,.family-chart-row small {font:12px var(--mono);color:var(--muted)}
+.family-track {position:relative;height:11px;background:var(--paper-2);border-radius:2px}
+.family-track i {position:absolute;top:3px;height:5px;min-width:2px;background:var(--green-2);border-radius:4px}
+.family-track em {position:absolute;top:0;width:11px;height:11px;margin-left:-5px;border:2px solid var(--paper);background:var(--gold);border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+.family-chart-row strong {text-align:right;color:var(--green);font:500 14px var(--mono);white-space:nowrap}
+.family-table-scroll {overflow-x:auto}
+.family-table {border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+.family-table caption {text-align:left;color:var(--muted);padding:8px 0;font-size:12px}
+.family-table :is(th,td) {padding:10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.family-table thead th {font-size:11px;color:var(--muted);font-weight:600}
+.family-table tbody td:nth-child(3),.family-table tbody td:nth-child(4),.family-table tbody td:nth-child(5),.family-table tbody td:last-child {font-family:var(--mono);white-space:nowrap}
+.family-method {margin-top:18px}
+.pay-scroll table {min-width:1100px}
+@media(max-width:760px){.family-ranking-head{display:block}.family-ranking-count{display:block;margin-top:12px}.family-chart-row{grid-template-columns:28px minmax(112px,1fr) 74px 42px;gap:8px;padding:9px 0}.family-chart-row .family-track{grid-column:2;grid-row:2;grid-column-end:4}.family-chart-row strong{grid-column:3;grid-row:1}.family-chart-row small{grid-column:4;grid-row:1;text-align:right}}

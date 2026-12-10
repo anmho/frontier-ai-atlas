@@ -9,8 +9,8 @@ const signed = n => (Math.round(n)>0?'+':'')+usd(n);
 const field = (id,label,max,step,unit,min=0) => ({id,label,max,step,unit,min});
 const payFields=[
   field('income','Startup liquid pay per year',1000000,1000,'$'),
-  field('alternative','Snap liquid pay · year 1',1000000,1000,'$'),
-  field('alternativeLater','Snap liquid pay · year 2 onward',1000000,1000,'$'),
+  field('alternative','Alternative liquid pay · year 1',1000000,1000,'$'),
+  field('alternativeLater','Alternative liquid pay · year 2 onward',1000000,1000,'$'),
   field('net','Take-home share after payroll deductions',100,.01,'%',1)
 ];
 const housingFields=[
@@ -55,7 +55,7 @@ function choices(items,key,label,selected) {
 }
 const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-read="${key}"></b></div>`;
 const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
-function renderPayTimeline(years,paperGrant,mode) {
+function renderPayTimeline(years,paperGrant,mode,labels) {
   const annualRows=years.map(y=>({...y,combined:y.startup+y.paper}));
   const rows=[...annualRows,{
     year:`${years.length}-year total`,
@@ -68,9 +68,9 @@ function renderPayTimeline(years,paperGrant,mode) {
   const annualMax=Math.max(1,...annualRows.flatMap(y=>[y.snap,y.startup,y.combined]));
   const totalMax=Math.max(1,...rows.filter(y=>y.total).flatMap(y=>[y.snap,y.startup,y.combined]));
   const method=paperGrant.offer
-    ? `Offer Explorer assumptions: $${paperGrant.offer.currentMillions}M current preferred-price benchmark; projected ${paperGrant.offer.roundTiming} financing at $${paperGrant.offer.premoneyMillions}M pre-money plus $${paperGrant.offer.investmentMillions}M new investment ($${paperGrant.offer.postmoneyMillions}M post-money). That is a modeled financing scenario, not a completed round. Bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution. Option value is divided evenly across ${years.length} years and is net of exercise cost; ${mode==='afterTax'?'it also deducts modeled sale tax.':'sale tax is not deducted.'} The signed offer lists ${paperGrant.offer.signedOptions.toLocaleString('en-US')} options subject to board approval; this chart uses your requested ${paperGrant.options.toLocaleString('en-US')}-option scenario. Option value is not cash or a promised payout. <a href="https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce">Straiker’s public Series A announcement</a> reports funding but no valuation.`
+    ? `The financing and preferred-price inputs are modeled scenarios, not a completed or announced valuation. Bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution. Option value is divided evenly across ${years.length} years and is net of exercise cost; ${mode==='afterTax'?'it also deducts modeled sale tax.':'sale tax is not deducted.'} Option value is not cash or a promised payout.`
     : `Bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution. Option value is after exercise cost, divided evenly across ${years.length} years${mode==='afterTax'?' and after modeled sale tax':''}. It is a scenario value, not annual cash compensation or a promised payout.`;
-  return `<div class="pay-timeline-legend"><span><i class="startup"></i>Straiker · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="snap"></i>Snap · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="paper"></i>Straiker · liquid + ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'}</span></div>${rows.map(y=>{const scale=y.total?totalMax:annualMax;return `<div class="pay-timeline-row${y.total?' pay-timeline-total':''}"><b class="timeline-year">${y.total?`${years.length}-year total`:`Year ${y.year}`}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/scale}%"></span><small class="timeline-value">${usd(y.startup)}</small></div><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/scale}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar combined" style="width:${100*y.combined/scale}%"><i style="width:${y.combined?100*y.startup/y.combined:0}%"></i></span><small class="timeline-value">${usd(y.combined)}</small></div>${y.total?'':`<small class="timeline-paper">Includes ${usd(y.paper)} ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'} spread evenly</small>`}</div></div>`}).join('')}<p class="timeline-method">${method}</p>`;
+  return `<div class="pay-timeline-legend"><span><i class="startup"></i>${labels.startup} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="snap"></i>${labels.alternative} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="paper"></i>${labels.startup} · liquid + ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'}</span></div>${rows.map(y=>{const scale=y.total?totalMax:annualMax;return `<div class="pay-timeline-row${y.total?' pay-timeline-total':''}"><b class="timeline-year">${y.total?`${years.length}-year total`:`Year ${y.year}`}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/scale}%"></span><small class="timeline-value">${usd(y.startup)}</small></div><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/scale}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar combined" style="width:${100*y.combined/scale}%"><i style="width:${y.combined?100*y.startup/y.combined:0}%"></i></span><small class="timeline-value">${usd(y.combined)}</small></div>${y.total?'':`<small class="timeline-paper">Includes ${usd(y.paper)} ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'} spread evenly</small>`}</div></div>`}).join('')}<p class="timeline-method">${method}</p>`;
 }
 
 export function mountLifestyle(root,onUpdate) {
@@ -80,9 +80,10 @@ export function mountLifestyle(root,onUpdate) {
     const luxury=presets.splice(presets.findIndex(h=>h.id==='sharedLuxury'),1)[0];
     presets.unshift(luxury,edition.currentHome);
   }
-  const carPresets=transport.map(car=>car.id==='sedan' && edition?{...car,...edition.car}:car);
-  const defaults=edition?baselinePlan(edition.baseline):initialPlan;
+  const carPresets=transport.map(car=>car.id==='sedan' && edition?{...car,...edition.car,name:edition.car.name||car.name}:car);
+  const defaults=edition?{...baselinePlan(edition.baseline),home:edition.selectedHome,vehicle:edition.selectedVehicle}:initialPlan;
   const homes=structuredClone(presets),cars=structuredClone(carPresets),s={...defaults};
+  const ownerPayFields=payFields.map(x=>x.id==='alternative'?{...x,label:`${edition?.alternativeName||'Alternative'} liquid pay · year 1`}:x.id==='alternativeLater'?{...x,label:`${edition?.alternativeName||'Alternative'} liquid pay · year 2 onward`}:x.id==='income'?{...x,label:`${edition?.startupName||'Startup'} liquid pay per year`}:x);
   let timelineMode='gross';
   const itemFields=(defaults.items || []).map((x,i)=>field('expense'+i,x.label,10000,1,'$'));
   const expenses=edition?[...itemFields,...livingFields.filter(x=>!['essentials','annual','savings'].includes(x.id)).map(x=>x.id==='savings'?{...x,label:'Total savings target including 401(k) · %'}:x)]:livingFields.filter(x=>x.id!=='savings');
@@ -92,7 +93,7 @@ export function mountLifestyle(root,onUpdate) {
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
   <p class="section-deck">Price the life you want to keep, then see how large a startup exit would need to be to cover the pay you give up.</p></div></div>
   <div class="plan-tools" id="equity-upside" style="scroll-margin-top:85px"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>${edition?'Reset to working baseline':'Reset example'}</button></div>
-  <p class="plan-caption">${edition?'Monthly inputs from the repository’s M340i + Chorus preset, with your selected apartment. The hosted lifestyle model adds expense headroom and credits your employee 401(k) toward the savings target.':'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
+  <p class="plan-caption">${edition?.plannerCaption||'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
   <div class="plan-mobile-summary" aria-live="polite" aria-atomic="true"><span data-mobile-label></span><strong data-mobile-value></strong></div>
   <div data-pane="budget" class="plan-layout"><div class="plan-editor">
     ${choices(homes,'home','Where would you live?',s.home)}
@@ -110,12 +111,12 @@ export function mountLifestyle(root,onUpdate) {
     <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Purchases covered by annual allowances','covered')}${line('Year 1 listed cash outlay','yearOneListed')}${line('Year 1 balance after target','firstYear')}
     </aside></div>
   <div data-pane="equity" class="plan-layout plan-equity-layout" hidden><aside class="plan-receipt equity-receipt" aria-label="Equity comparison">
-    <figure class="equity-timeline"><figcaption><span class="plan-overline" data-timeline-label>YEAR-BY-YEAR · GROSS USD</span><h3>Three pay paths</h3><p>Straiker liquid pay, Snap liquid pay, and Straiker liquid pay plus option value after exercise cost. The option amount is divided evenly across the selected horizon.</p></figcaption>
+    <figure class="equity-timeline"><figcaption><span class="plan-overline" data-timeline-label>YEAR-BY-YEAR · GROSS USD</span><h3>Three pay paths</h3><p>${edition?.startupName||'Startup'} liquid pay, ${edition?.alternativeName||'alternative employer'} liquid pay, and ${edition?.startupName||'startup'} liquid pay plus option value after exercise cost. The option amount is divided evenly across the selected horizon.</p></figcaption>
     <div class="timeline-mode" role="group" aria-label="Timeline tax view"><button type="button" data-timeline-mode="gross" aria-pressed="true">Gross</button><button type="button" data-timeline-mode="afterTax" aria-pressed="false">After tax</button></div>
     <div class="plan-assumptions-menu">
       <button class="plan-adjust-trigger" type="button" data-assumptions-toggle aria-expanded="false" aria-controls="equity-assumptions"><span>Adjust assumptions</span><small>Regular &amp; advanced</small><i aria-hidden="true"></i></button>
       <div class="plan-assumptions-panel" id="equity-assumptions" data-assumptions-panel hidden>
-      <section class="assumption-group" aria-label="Regular assumptions"><h4>Regular</h4><div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}${controls(edition?[...payFields.slice(0,3),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s)}</div></section>
+      <section class="assumption-group" aria-label="Regular assumptions"><h4>Regular</h4><div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}${controls(edition?[...ownerPayFields.slice(0,3),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s)}</div></section>
       <details class="plan-details assumption-advanced"><summary>Advanced</summary><div class="plan-fields"><label class="plan-event">Sale tax treatment <select data-treatment><option value="iso">Qualifying ISO sale · long-term capital gain</option><option value="nso">Nonqualified options · exercise and sell together</option><option value="flat">Financial configurator · flat effective rate</option></select></label><div data-flat-tax hidden>${controls([field('equityTax','Effective tax on option gain',95,1,'%')],'plan',s)}</div>${detail('Vesting, company shares & sale terms',controls(grantFields,'plan',s)+'<label class="plan-event">Liquidity event <select data-event><option value="sale">Cash sale</option><option value="round">Private financing only</option></select></label>')}${detail('Pay comparison assumptions',controls(terms,'plan',s))}${detail('Tax and model assumptions','<p data-read="taxNote"></p><p data-read="comparisonNote"></p>')}${detail('Gross comparison',line('Gross advantage over liquid pay','advantage')+line('Break-even sale vs. gross pay gap','breakEven'))}</div></details>
       </div>
     </div>
@@ -132,8 +133,8 @@ export function mountLifestyle(root,onUpdate) {
   <details class="plan-details"><summary>Model and source notes</summary><div class="plan-notes"><p>Housing uses your selected share of the lease and utilities. The deposit affects first-year cash only. Vehicle financing uses the entered monthly payment where available, or amortizes the entered balance over its term. Include purchase taxes and fees in the amount paid or financed. Enter each annual allowance or one-time purchase once. The spending buffer applies to recurring expenses. The savings target is a share of take-home pay.</p>
   <p>The owner edition uses the configurator’s illustrative California paycheck calculation. The public example uses the entered net percentage. The monthly view uses starting recurring pay. Year one includes signing cash, any raise in effect and scheduled loan payments. Enter annual liquid pay that you expect to vest and receive. The long-term scenario uses 2026 single-filer federal capital-gain brackets, NIIT and California income tax on top of modeled sale-year wages. The NSO scenario uses incremental wage tax including applicable payroll taxes. The flat-rate option reproduces the configurator. Exercise-year AMT, AMT credits, capital losses, other income and QSBS exclusions are outside these estimates. <a href="https://www.irs.gov/publications/p525">IRS option rules</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Federal rates</a> · <a href="https://www.irs.gov/taxtopics/tc559">NIIT</a> · <a href="https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html">California gains</a>. The gross pay comparison excludes taxes and investment returns.</p>
   <p>The financial configurator applies dilution and the preference haircut to the sale price per share, subtracts the strike, floors the gain at zero and taxes the vested positive spread. Enter each senior claim once. Vested stake equals original ownership × retained ownership × vested fraction. Unexercised options can expire worthless. Shares already purchased can sell for less than their exercise cost. Financing-only events have zero realized option proceeds. The break-even sale covers the cumulative gross pay gap at the selected horizon, before tax on both sides. <a href="https://anmho.github.io/financial-configurator/">Financial configurator</a>.</p>
-  <p>Exit valuation is the assumed company equity value at sale. Housing is illustrated by layout. The car cutouts depict a G20 four-door M340i and a G82 two-door M4 Competition. Colors are illustrative. Listing details are dated snapshots. Other preset amounts are illustrative.</p>
-  <p><a href="#funding">Funding evidence</a> · <a href="https://www.bmwusa.com/vehicles/3-series/3-series-sedan/bmw-3-series-sedan.html/m340i-xdrive-sedan.bmw">BMW 3 Series</a> · <a href="https://www.bmwusa.com/vehicles/m-series/m4-series/m4-series-coupe-2024-g82.html">BMW M4 coupe</a></p></div></details>`;
+  <p>Exit valuation is the assumed company equity value at sale. Housing and vehicle choices are illustrative configurations. Colors are illustrative. Listing details are dated snapshots. Other preset amounts are illustrative.</p>
+  <p><a href="#funding">Funding evidence</a></p></div></details>`;
 
   function refreshChoices(){
     const h=activeHome(), note=$('[data-listing]');
@@ -176,7 +177,7 @@ export function mountLifestyle(root,onUpdate) {
     });
     $('[data-timeline-label]').textContent=`YEAR-BY-YEAR · ${timelineMode==='afterTax'?'AFTER TAX':'GROSS'} USD`;
     root.querySelectorAll('[data-timeline-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.timelineMode===timelineMode)));
-    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{exitValue:s.exitBillions*1e9,dilution:s.dilution,offer:edition?.offer,options:s.options},timelineMode);
+    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{exitValue:s.exitBillions*1e9,dilution:s.dilution,offer:edition?.offer,options:s.options},timelineMode,{startup:edition?.startupName||'Startup',alternative:edition?.alternativeName||'Alternative'});
     mobileResult();
     for (const h of homes) $('[data-price="'+h.id+'"]').textContent=exactUSD(housingCost(h))+' / mo';
     for (const car of cars) $('[data-price="'+car.id+'"]').textContent=usd(evaluatePlan(s,activeHome(),car).carCost)+' / mo';

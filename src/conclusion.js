@@ -54,7 +54,7 @@ function rentFigure(plan,home){
     <p>${exact(rent)} in housing costs uses ${(100*rent/takeHome).toFixed(1)}% of ${dollars(takeHome)} in estimated take-home. That leaves <b>${exact(takeHome-rent)}</b> for the vehicle, living expenses and savings.</p>
     <div class="th-rent-bar" aria-hidden="true"><i style="width:${Math.min(100,100*rent/takeHome)}%"></i></div>
     <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} base lease split equally, plus your parking and share of utilities and building fees. Deposit unquoted.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p>
-    ${car?`<h4>Left after monthly expenses with the M340i</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. Main figures subtract expenses and headroom. Smaller figures also subtract the cash savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
+    ${car?`<h4>Left after monthly expenses with the ${car.name}</h4>${compare}<p class="th-foot">Both homes use identical vehicle and living expenses. Main figures subtract expenses and headroom. Smaller figures also subtract the cash savings target after the 401(k) credit. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
 }
 export function mountConclusion(root){
   const plan=b?baselinePlan(b):{...initialPlan};

@@ -4,10 +4,14 @@ import { defineConfig } from 'vite';
 const base = process.env.BASE_PATH || '/';
 const ownerEdition = process.env.ATLAS_OWNER_EDITION === '1';
 const privateFile = name => readFileSync(new URL('./.owner-edition/' + name, import.meta.url));
+const edition = ownerEdition ? {
+  ...JSON.parse(privateFile('edition.json')),
+  careerOpportunities: JSON.parse(privateFile('career-opportunities.json'))
+} : null;
 
 export default defineConfig({
   base,
-  define: { __ATLAS_EDITION__: ownerEdition ? JSON.stringify(JSON.parse(privateFile('edition.json'))) : 'null' },
+  define: { __ATLAS_EDITION__: edition ? JSON.stringify(edition) : 'null' },
   plugins: ownerEdition ? [{
     name: 'owner-housing-art',
     generateBundle() {

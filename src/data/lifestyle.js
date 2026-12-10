@@ -1,20 +1,20 @@
 import {takeHome,optionSaleTax} from './configurator-tax.js';
-// Amounts are round, fictional USD examples. Each option retains edits during the session.
+// Public demo inputs are fictional and intentionally separate from the owner-only planner.
 export const housing = [
-  {id:'room', name:'Rented room', hint:'Private bedroom · shared common areas', rent:1400, share:100, utilities:100, deposit:1400},
-  {id:'shared', name:'Shared two-bedroom', hint:'Two bedrooms · split the lease', rent:4800, share:50, utilities:260, deposit:2400},
-  {id:'sharedLuxury', name:'Shared luxury two-bedroom', hint:'Two tenants · split the luxury lease', rent:6200, share:50, utilities:260, deposit:3100},
-  {id:'luxury', name:'Luxury apartment', hint:'Entire apartment · sole tenant', rent:4200, share:100, utilities:250, deposit:4200}
+  {id:'room', name:'Rented room', hint:'Private bedroom · shared common areas', rent:1100, share:100, utilities:90, deposit:1100},
+  {id:'shared', name:'Shared two-bedroom', hint:'Two bedrooms · split the lease', rent:3600, share:50, utilities:180, deposit:1800},
+  {id:'sharedLuxury', name:'Two-bedroom apartment', hint:'Two bedrooms · illustrative shared lease', rent:4400, share:50, utilities:200, deposit:2200},
+  {id:'luxury', name:'Entire apartment', hint:'Sole tenant · illustrative lease', rent:3300, share:100, utilities:180, deposit:3300}
 ];
 export const transport = [
-  {id:'transit', name:'Transit', hint:'Passes and occasional rides', running:160},
-  {id:'sedan', name:'BMW M340i', hint:'Four-door sports sedan', balance:22000, apr:6, months:48, upfront:0, running:450},
-  {id:'coupe', name:'BMW M4 Competition', hint:'Two-door sports coupe', balance:65000, apr:7, months:60, upfront:12000, running:650}
+  {id:'transit', name:'Public transit', hint:'Passes and occasional rides', running:130},
+  {id:'sedan', name:'Used sedan', hint:'Four-door sedan · illustrative financing', balance:18000, apr:6, months:48, upfront:0, running:300},
+  {id:'coupe', name:'Sport coupe', hint:'Two-door coupe · illustrative financing', balance:42000, apr:7, months:60, upfront:8000, running:420}
 ];
 export const initialPlan = {
-  home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:450000, alternativeLater:600000, net:70,
-  essentials:1400, annual:3600, oneOff:1500, buffer:10, savings:15,
-  reference:500, exitBillions:1, treatment:"iso", options:50000, shares:50000000, unitStrike:.5, dilution:30, vest:100, equityTax:36, preference:0,
+  home:'shared', vehicle:'transit', income:180000, alternative:210000, alternativeLater:220000, net:70,
+  essentials:1000, annual:2400, oneOff:1000, buffer:10, savings:10,
+  reference:500, exitBillions:.75, treatment:"iso", options:12000, shares:100000000, unitStrike:2, dilution:20, vest:100, equityTax:36, preference:0,
   years:4, exitYear:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
 };
 
@@ -70,7 +70,7 @@ export function evaluatePlan(s, home, car) {
     const raisedMonths=Math.min(12,Math.max(0,(year+1)*12-s.raiseMonth));
     const yearPay=s.income+s.raise*raisedMonths/12+(year===0?s.bonus:0);
     if(year+1===modeledExitYear)saleYearPay=yearPay;
-    netPayGap+=paycheck(year===0?s.alternative:(s.alternativeLater??s.alternative))-paycheck(saleYearPay);
+    netPayGap+=paycheck(year===0?s.alternative:(s.alternativeLater??s.alternative))-paycheck(yearPay);
   }
   const saleTax=optionSaleTax(gainBeforeTax,saleYearPay,s.retirement ?? 0,s.treatment,s.equityTax);
   const afterTax=gainBeforeTax-saleTax;
