@@ -29,7 +29,7 @@ const livingFields=[
 const equityFields=[
   field('options','Your number of shares (options)',1000000,1,'shares'),
   field('unitStrike','Average entry price · exercise price per share',1000,.01,'$'),
-  field('dilution','Future dilution',99,1,'%'),field('exitBillions','Company exit valuation',100,.001,'$B')
+  field('dilution','Cumulative dilution to exit',99,1,'%'),field('exitBillions','Company exit valuation',100,.001,'$B')
 ];
 const grantFields=[
   field('shares','Company shares at grant (fully diluted)',1000000000,1,'shares',1),
@@ -67,8 +67,8 @@ function renderPayTimeline(years,paperGrant) {
   const annualMax=Math.max(1,...annualRows.flatMap(y=>[y.snap,y.startup,y.combined]));
   const totalMax=Math.max(1,...rows.filter(y=>y.total).flatMap(y=>[y.snap,y.startup,y.combined]));
   const method=paperGrant.offer
-    ? `Offer Explorer assumptions: $${paperGrant.offer.currentMillions}M current preferred-price benchmark; projected ${paperGrant.offer.roundTiming} financing at $${paperGrant.offer.premoneyMillions}M pre-money plus $${paperGrant.offer.investmentMillions}M new investment ($${paperGrant.offer.postmoneyMillions}M post-money). The $${paperGrant.offer.postmoneyMillions}M value is a modeled financing scenario, not a completed round. The chart applies the selected future dilution and strike, then divides the resulting option spread evenly across ${years.length} years. Your signed offer lists ${paperGrant.offer.signedOptions.toLocaleString('en-US')} options subject to board approval; this chart uses your requested ${paperGrant.options.toLocaleString('en-US')}-option upsize scenario. Paper value is not cash or a promised payout. <a href="https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce">Straiker’s public Series A announcement</a> reports funding but no valuation.`
-    : `The ${compact(paperGrant.reference)} paper mark is an illustrative planning input. The grant’s modeled intrinsic value after dilution and strike is divided evenly across ${years.length} years, then counted once in the total. This is nonliquid paper value, not cash compensation or a promised payout.`;
+    ? `Offer Explorer assumptions: $${paperGrant.offer.currentMillions}M current preferred-price benchmark; projected ${paperGrant.offer.roundTiming} financing at $${paperGrant.offer.premoneyMillions}M pre-money plus $${paperGrant.offer.investmentMillions}M new investment ($${paperGrant.offer.postmoneyMillions}M post-money). The $${paperGrant.offer.postmoneyMillions}M value is a modeled financing scenario, not a completed round. These bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution to exit, then spread the modeled option gain evenly across ${years.length} years for comparison; proceeds are realized only if a qualifying liquidity event occurs. Your signed offer lists ${paperGrant.offer.signedOptions.toLocaleString('en-US')} options subject to board approval; this chart uses your requested ${paperGrant.options.toLocaleString('en-US')}-option upsize scenario. Paper value is not cash or a promised payout. <a href="https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce">Straiker’s public Series A announcement</a> reports funding but no valuation.`
+    : `These bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution to exit. The grant’s modeled intrinsic value after dilution and strike is divided evenly across ${years.length} years, then counted once in the total. It is nonliquid scenario value, not annual cash compensation or a promised payout.`;
   return `<div class="pay-timeline-legend"><span><i class="startup"></i>Straiker · liquid</span><span><i class="snap"></i>Snap · liquid</span><span><i class="paper"></i>Nonliquid paper option value</span></div>${rows.map(y=>{const scale=y.total?totalMax:annualMax;return `<div class="pay-timeline-row${y.total?' pay-timeline-total':''}"><b class="timeline-year">${y.total?`${years.length}-year total`:`Year ${y.year}`}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/scale}%"></span><small class="timeline-value">${usd(y.startup)}</small></div><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/scale}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar combined" style="width:${100*y.combined/scale}%"><i style="width:${100*y.startup/y.combined}%"></i></span><small class="timeline-value">${usd(y.combined)}</small></div>${y.total?'':`<small class="timeline-paper">Includes ${usd(y.paper)} annualized nonliquid option value</small>`}</div></div>`}).join('')}<p class="timeline-method">${method}</p>`;
 }
 
@@ -159,13 +159,13 @@ export function mountLifestyle(root,onUpdate) {
       comparisonNote:`Projection over ${s.years} years. ${edition?.alternativeName||"Alternative"} pay is ${usd(s.alternative)} in year 1 and ${usd(s.alternativeLater??s.alternative)} in later years. Includes the startup signing payment of ${usd(s.bonus)} and any entered raise. The illustrative option sale occurs in year ${Math.min(s.years,s.exitYear||4)}. No investment growth is included.`,
       equityNote:s.liquidity==='sale'?'Gain is net of the exercise price. After-tax gain also deducts the estimated sale tax.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
     root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
-    const paperPrice=(s.reference*1e6*(1-s.dilution/100)*(1-s.preference/100))/s.shares;
+    const paperPrice=(s.exitBillions*1e9*(1-s.dilution/100)*(1-s.preference/100))/s.shares;
     const totalPaperValue=Math.max(0,paperPrice-s.unitStrike)*s.options*s.vest/100;
     const timeline=Array.from({length:s.years},(_,i)=>{
       const months=Math.min(12,Math.max(0,(i+1)*12-s.raiseMonth));
       return {year:i+1,snap:i===0?s.alternative:(s.alternativeLater??s.alternative),startup:s.income+s.raise*months/12+(i===0?s.bonus:0),paper:totalPaperValue/s.years};
     });
-    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{reference:s.reference*1e6,offer:edition?.offer,options:s.options});
+    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{exitValue:s.exitBillions*1e9,dilution:s.dilution,offer:edition?.offer,options:s.options});
     mobileResult();
     for (const h of homes) $('[data-price="'+h.id+'"]').textContent=exactUSD(housingCost(h))+' / mo';
     for (const car of cars) $('[data-price="'+car.id+'"]').textContent=usd(evaluatePlan(s,activeHome(),car).carCost)+' / mo';
