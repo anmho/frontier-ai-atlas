@@ -36,12 +36,18 @@ function careerEvidence(){
     <div class="th-path"><b>Evaluation</b><span>Build a repeatable task</span><span>Validate the scoring rule</span><strong>Measure held-out performance</strong></div>
     <p>${pay} Those postings establish a market for both skills. They give little basis for assuming a cyber pay premium, or that a cyber RL engineer must also specialize in GPU kernel libraries. ${source(cyber.source,'Cyber RL posting')} · ${source(code.source,'Code RL posting')} · ${source('#base-pay','Full salary table')}</p></article>`;
 }
+function escapeHtml(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
 function marketEvidence(){
-  return `<article class="th-block"><h3>Can Straiker turn one finding into repeat business?</h3><p>${edition?.market || 'Straiker announced a $64M Series A, bringing reported funding to $85M. Customer retention and repeatable deployment matter more to the long-term case than the size of a financing.'} ${source('https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce','Straiker funding announcement')}</p>
-    <p>Straiker describes a concrete product workflow. A finding from STAR Labs can become a regression test in Ascend AI and a runtime policy in Defend AI. A customer that reruns the test after each release has a reason to keep paying. A finding that travels safely to a second deployment could make the product cheaper to deliver. ${source('https://www.straiker.ai/platform','Straiker platform')}</p>
-    <p><b>The market hypothesis.</b> The “market for silver bullets” argument is that better information about product capabilities can improve buyer and seller decisions. For Straiker, that thesis matters if realistic, held-out evaluations become credible evidence that changes model, release, or purchasing decisions. The paper supports a testable market mechanism; it does not establish Straiker’s demand, a network effect, or an exit outcome. ${source('https://iang.org/papers/market_for_silver_bullets.html','Ian Grigg, “The Market for Silver Bullets”')}</p>
-    <p><b>What would increase conviction?</b> Two independent customers renew or expand on the same capability, and the second deployment takes less engineering time. Repeated custom work, or data rights that prevent reuse, would weaken the case for a network effect. For the career decision, ask who owns the evaluation and which release or training decision its results can change. ${source('#market-map','Company map')}</p>
-    <p>A round prices the shares investors bought. Preferred shares can carry payout rights that employee common shares lack. The cap table, senior claims, dilution and sale terms determine how much reaches an option holder. ${study} · ${financing}</p></article>`;
+  const thesis=edition?.marketThesis;
+  if(thesis){
+    const paragraphs=thesis.paragraphs.map(text=>`<p>${escapeHtml(text)}</p>`).join('');
+    const links=thesis.sources.map(item=>source(escapeHtml(item.url),escapeHtml(item.label))).join(' · ');
+    return `<article class="th-block"><h3>${escapeHtml(thesis.heading)}</h3>${paragraphs}<p>${links}</p></article>`;
+  }
+  return `<article class="th-block"><h3>How do security markets learn?</h3>
+    <p>Security products are difficult to evaluate because threats adapt and prevention is counterfactual: a buyer rarely observes the loss that did not happen. Funding and feature lists can signal resources or activity, but they do not establish risk reduction.</p>
+    <p>Better capability evaluations can help buyers and builders compare products and find regressions. Their value depends on transfer to held-out attacks and real deployment settings; benchmarks can become stale or be optimized without improving security. ${source('https://iang.org/papers/market_for_silver_bullets.html','Ian Grigg, “The Market for Silver Bullets”')}</p>
+    <p>When assessing a security product, ask which repeatable evidence changes a buyer, release, or model decision, and whether it reduces the cost of serving the next deployment. ${study} · ${financing}</p></article>`;
 }
 function rentFigure(plan,home){
   const rent=housingCost(home);
