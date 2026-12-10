@@ -2,6 +2,7 @@ import bands from './data/salary-bands.json';
 import './salary-bands.css';
 
 const ownerRelevance = __ATLAS_EDITION__?.jobRelevance || null;
+const companyEvaluations = __ATLAS_EDITION__?.companyEvaluations || null;
 const relevanceFor = row => {
   const embedded=ownerRelevance?.scores?.[row.source]?.combinedSimilarity;
   if (Number.isFinite(embedded)) return embedded;
@@ -10,6 +11,19 @@ const relevanceFor = row => {
     + (/(inference|serving|gpu|kernel|distributed training|training performance|runtime)/.test(text)?4:0)
     + (/(evaluation|eval|reinforcement learning|\brl\b|post-training|research engineer)/.test(text)?3:0)
     + (/(machine learning|\bml\b|applied ai|model engineer|research scientist)/.test(text)?2:0);
+};
+// Owner ranking reflects the stated target: cyber/model-training first,
+// reusable eval/RL work next, then portable inference and systems bridges.
+const targetFitFor = row => {
+  const text=[row.role,row.specialization,row.family,row.track].join(' ').toLowerCase();
+  if (/cybersecurity rl/.test(text)) return 10;
+  if (/(cyber safety training|frontier cybersecurity|cyber.*(rl|training)|security.*post-training)/.test(text)) return 9;
+  if (/(post-training|reinforcement learning|\brl\b|evaluation|evaluations|\bevals\b|environment|verifier)/.test(text)) return 8;
+  if (/(inference|serving|model runtime|quantization)/.test(text)) return 7;
+  if (/(gpu|kernel|compiler|distributed training|training performance)/.test(text)) return 6;
+  if (/(safety|safeguards|trust|guardrail)/.test(text)) return 5;
+  if (/(infrastructure|platform|reliability)/.test(text)) return 4;
+  return 0;
 };
 
 const studies = {
@@ -62,6 +76,36 @@ const studies = {
     heading: 'Exa infrastructure posting does not publish pay',
     roles: ['Software Engineer, Infrastructure'],
     note: 'The role covers large-scale infrastructure including GPU or Kubernetes clusters and cloud batch systems. No numerical salary range was published in the posting checked.'
+  },
+  Baseten: {
+    heading: 'Baseten is the clearest commercial inference bridge',
+    roles: ['Software Engineer - Inference Product','Software Engineer - Inference Platform','Software Engineer - Model Performance Systems','Applied AI Inference Engineer','Systems Engineer, Fleet Infrastructure','Software Engineer - Training Product'],
+    note: 'Six priced postings span $165K–$400K base. Inference Product is $200K–$400K and Platform $180K–$360K. Strong, portable serving and performance work; no direct cyber-RL specialization in this sample.'
+  },
+  'Fireworks AI': {
+    heading: 'Fireworks pairs inference operations with training infrastructure',
+    roles: ['Member of Technical Staff, AI Infrastructure Reliability','Member of Technical Staff, AI Training Infrastructure','Member of Technical Staff, LLM Infrastructure','Member of Technical Staff, Data Infrastructure','AI Deployment Strategist'],
+    note: 'Five priced roles span $165K–$320K base. Training Infrastructure is $210K–$320K; AI Infrastructure Reliability is $200K–$290K. Useful evidence for production-scale systems, but this sample does not establish a cyber-model-training path.'
+  },
+  'Edison Scientific': {
+    heading: 'Edison offers research and systems work in a different domain',
+    roles: ['Member of Technical Staff, Machine Learning Engineer','Member of Technical Staff, AI Research Scientist','Scientific Evals','Member of Technical Staff, Applied AI Engineer, Agents','Member of Technical Staff, Software Engineer, Cloud','Member of Technical Staff, Senior Infrastructure Engineer','Member of Technical Staff, Applied AI Engineer','Member of Technical Staff, Principal AI Infrastructure Engineer'],
+    note: 'Eight priced postings span $160K–$350K base. ML Engineer is $240K–$350K and AI Research Scientist $210K–$350K. Evaluation and model-building experience transfers; the scientific application domain is not a direct cyber substitute.'
+  },
+  Mercor: {
+    heading: 'Mercor has unusually broad environments and evaluation coverage',
+    roles: ['AI Infrastructure Engineer','Member of Technical Staff, Enterprise Evals Platform','Research Engineer, Real Environments','Software Engineer, Applied AI - Environments Platform','Software Engineer, Applied AI - Systems','Software Engineer, Applied AI - Evals','Research Engineer - Environments, Data and Post-Training','Research Engineer - Benchmarking','Research Scientist - Environments, Data and Post-Training','Research Scientist, APEX Benchmarks'],
+    note: 'Thirteen checked postings span $160K–$500K, with many very wide bands. Environment, benchmark and post-training roles are relevant work signals; the range width makes the headline ceiling weak evidence of a likely offer. Confirm level, base, bonus and equity separately.'
+  },
+  'Reflection AI': {
+    heading: 'Reflection spans evaluations, post-training, safety and inference',
+    roles: ['Member of Technical Staff - Evaluations','Member of Technical Staff - Post-Training','Member of Technical Staff - Safety','Member of Technical Staff - Pre-Training Evals Infra','Member of Technical Staff - Pre-Training Evals Infra (Inference)'],
+    note: 'Five relevant listings, but none in this collected sample publishes a numerical range. Scope could combine model-facing evaluation with infrastructure; compensation and access to training runs need recruiter confirmation.'
+  },
+  'xAI': {
+    heading: 'xAI safety is adjacent, but the collected role is not a cyber-RL match',
+    roles: ['Software Engineer, Imagine Safety'],
+    note: 'One listed role in this sample, with a $180K–$440K posted band. It is a broad safety signal rather than evidence of dedicated cyber RL or inference specialization; confirm current status and actual team scope.'
   }
 };
 const format = n => '$' + (n / 1000) + 'K';
@@ -89,11 +133,12 @@ export function mountSalaryBands(root) {
       <label>Employer<select name="employer"><option value="">All employers</option>${options(employers)}</select></label>
       <label>Work type<select name="track"><option value="">All work</option>${options([...new Set(bands.map(r=>r.track))].sort())}</select></label>
       <label>Title level<select name="level"><option value="">All levels</option>${options([...new Set(bands.map(r=>r.level))].sort())}</select></label>
-      <label>Sort by<select name="sort"><option value="relevance">Most relevant to my path</option><option value="employer">Employer A–Z</option><option value="low">Highest floor</option><option value="high">Highest ceiling</option></select></label>
+      <label>Sort by<select name="sort">${ownerRelevance?'<option value="target">Personal target fit</option><option value="similarity">Resume ↔ JD similarity</option>':'<option value="relevance">Technical relevance</option>'}<option value="employer">Employer A–Z</option><option value="low">Highest floor</option><option value="high">Highest ceiling</option></select></label>
       <button type="reset">Clear</button>
     </form>
     <p data-count aria-live="polite"></p>
-    ${ownerRelevance?'<p class="relevance-note">Owner-only match: locally embedded resume and Straiker context. Full job descriptions rank first and are sorted by semantic similarity; title/metadata-only matches follow because their shorter text is not directly comparable. Similarity is not a qualification score or hiring probability.</p>':''}
+    ${ownerRelevance?'<p class="relevance-note">Personal target fit prioritizes cyber model training and RL, then reusable evaluations, inference, and systems. Resume ↔ JD similarity is a separate uncalibrated embedding score; small score differences do not establish role fit, qualifications, or hiring probability.</p>':''}
+    ${companyEvaluations?`<section class="company-fit" aria-labelledby="company-fit-title"><div class="company-fit-heading"><span class="mini-kicker">OWNER READ-THROUGH · ALL EMPLOYER FILTERS</span><h3 id="company-fit-title">Where each company fits your path</h3><p>Editorial fit against your stated priorities: cyber/model training, portable inference systems, and high compensation. Pay figures below summarize this saved posting sample, not typical offers.</p></div><div class="company-fit-grid">${companyEvaluations.map(c=>`<article class="company-fit-card"><header><span>${escape(c.fit)}</span><h4>${escape(c.employer)}</h4></header><p>${escape(c.thesis)}</p><dl><dt>Best evidence</dt><dd>${escape(c.evidence)}</dd><dt>Pay signal</dt><dd>${escape(c.pay)}</dd><dt>Open question</dt><dd>${escape(c.question)}</dd></dl><button type="button" data-employer-filter="${escape(c.employer)}">Show ${escape(c.employer)} roles</button></article>`).join('')}</div><p class="company-fit-note">Fit is a career-priority assessment, not a hiring probability. Ranges are posted salary bands; broad ranges can span levels, and bonuses/equity are shown only where the source specifies them. Snapshot checked Dec 9–10, 2026.</p></section>`:''}
     <div class="pay-scroll" tabindex="0" role="region" aria-label="Salary table, scroll horizontally on small screens"><table><caption>Published annual pay ranges · USD; these are not total compensation</caption><thead><tr>${['Employer','Role and source',...(ownerRelevance?['Semantic similarity']:[]),'Job family','Specialization','US location¹','Title level','Minimum','Maximum','Pay notes'].map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody></tbody></table></div><div class="pay-cards" aria-label="Filtered salary postings"></div>
     <section class="tc-evidence" aria-labelledby="tc-evidence-title">
       <div class="tc-evidence-heading"><div><span class="mini-kicker">TOTAL COMPENSATION · EVIDENCE QUALITY MATTERS</span><h3 id="tc-evidence-title">What published and reported pay can tell us</h3><p>Posted base, reported total compensation, and exceptional recruiting headlines answer different questions. This view keeps them separate.</p></div></div>
@@ -131,7 +176,13 @@ export function mountSalaryBands(root) {
     const query = f.query.trim().toLowerCase();
     const rows = bands.filter(r => ['employer','track','level'].every(k => !f[k] || r[k]===f[k]) &&
       [r.role,r.specialization,r.family,r.employer,r.location].join(' ').toLowerCase().includes(query));
-    if (f.sort==='relevance') rows.sort((a,b)=>{
+    if (f.sort==='target') rows.sort((a,b)=>targetFitFor(b)-targetFitFor(a) || relevanceFor(b)-relevanceFor(a));
+    else if (f.sort==='similarity') rows.sort((a,b)=>{
+      const score=row=>ownerRelevance?.scores?.[row.source]?.combinedSimilarity ?? -1;
+      const evidenceRank = row => ownerRelevance?.scores?.[row.source]?.basis === 'full job description' ? 0 : ownerRelevance?.scores?.[row.source] ? 1 : 2;
+      return evidenceRank(a)-evidenceRank(b) || score(b)-score(a);
+    });
+    else if (f.sort==='relevance') rows.sort((a,b)=>{
       if (ownerRelevance) {
         const evidenceRank = row => ownerRelevance.scores?.[row.source]?.basis === 'full job description' ? 0 : ownerRelevance.scores?.[row.source] ? 1 : 2;
         const evidenceOrder = evidenceRank(a) - evidenceRank(b);
@@ -155,5 +206,11 @@ export function mountSalaryBands(root) {
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('input',render);
   form.addEventListener('reset',()=>requestAnimationFrame(render));
+  root.querySelectorAll('[data-employer-filter]').forEach(button=>button.addEventListener('click',()=>{
+    form.elements.employer.value=button.dataset.employerFilter;
+    form.elements.sort.value=ownerRelevance?'target':'relevance';
+    render();
+    root.querySelector('.pay-filters').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
   render();
 }
