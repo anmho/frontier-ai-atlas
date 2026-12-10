@@ -1,4 +1,4 @@
-import { initialPlan, baselinePlan, evaluatePlan, housing, transport } from './data/lifestyle.js';
+import { initialPlan, baselinePlan, evaluatePlan, exitScenarios, housing, transport } from './data/lifestyle.js';
 import bands from './data/salary-bands.json';
 import './conclusion.css';
 
@@ -16,17 +16,15 @@ const course=source('#reading-room','Learning resources');
 function wealthFigure(plan, home) {
   const model=overrides=>evaluatePlan({...plan,...overrides},home,transport[0]);
   const flat=model({});
-  const exits=[['No liquidity',0],['Sale at the reference mark',1],['Sale at twice the mark',2],['Sale at the Kalshi multiple',40/11]];
-  const rows=exits.map(([name,multiple])=>({name,multiple,...model({multiple})}));
-  const upperSale=flat.modeledValue*3.125;
-  const upperPayout=model({multiple:3.125}).payout;
+  const exits=[{label:'No liquidity',multiple:0},...exitScenarios];
+  const rows=exits.map(({label:name,multiple})=>({name,multiple,...model({multiple})}));
   const max=Math.max(1,...rows.map(r=>Math.abs(r.advantage)));
   return `<figure class="th-chart"><figcaption><span class="mini-kicker">FOUR-YEAR SCENARIOS · GROSS USD</span><h3>What would ownership have to earn?</h3>
     <p>Each bar shows option proceeds after exercise minus the cumulative liquid-pay gap. The center line is a tie.</p></figcaption>
     <div class="th-plot">${rows.map(r=>`<div class="th-row"><span>${r.name}<small>${r.multiple?billions(r.modeledValue)+' distributable sale':'$0 realized'}</small></span><div class="th-track" aria-hidden="true"><i class="${r.advantage<0?'loss':'gain'}" style="width:${50*Math.abs(r.advantage)/max}%"></i></div><b>${signed(r.advantage)}</b></div>`).join('')}</div>
     <p class="th-foot">Full vesting, a pro rata distribution to common, flat annual pay and one signing payment. Taxes, debt, preferences and time value can change the result. A financing alone yields $0 of sale proceeds.</p></figure>
     <div class="th-hurdle"><strong>${billions(flat.breakEven)}</strong><p>Distributable sale required to match the <b>${dollars(flat.grossGap)}</b> cash gap. ${b?`A modeled raise to ${dollars(b.promotedBase)} after month ${b.promotionMonth} lowers the hurdle to <b>${billions(model({raise:b.promotedBase-b.income,raiseMonth:b.promotionMonth}).breakEven)}</b>.`:'A higher vested stake lowers the hurdle. More dilution raises it.'}</p></div>
-    ${b?`<p>To put a price on conviction, imagine just two outcomes at year four, a ${billions(upperSale)} distributable sale or zero. The sale would pay ${dollars(upperPayout)} gross after exercise. It would take a ${(100*flat.grossGap/upperPayout).toFixed(0)}% chance of that outcome to cover the expected flat-pay gap. That percentage is a hurdle from an intentionally simple model. The funding data cannot supply the actual odds.</p>`:''}`;
+    ${b?`<p>At the owner-reported financing mark, a distributable sale would pay ${dollars(flat.payout)} after exercise. That leaves ${dollars(flat.grossGap-flat.payout)} of the four-year pay gap uncovered. The question is how much cash can reach common shareholders, and when.</p>`:''}`;
 }
 function careerEvidence(){
   const roles=['Research Engineer, Cybersecurity RL','Research Engineer, Code RL (Reinforcement Learning)'].map(name=>bands.find(r=>r.role===name));
@@ -39,17 +37,24 @@ function careerEvidence(){
     <p>${pay} Those postings establish a market for both skills. They give little basis for assuming a cyber pay premium, or that a cyber RL engineer must also specialize in GPU kernel libraries. ${source(cyber.source,'Cyber RL posting')} · ${source(code.source,'Code RL posting')} · ${source('#base-pay','Full salary table')}</p></article>`;
 }
 function marketEvidence(){
-  return `<article class="th-block"><h3>What would make the market thesis investable?</h3><p>${edition?.market || 'As agents take on more work, buyers need ways to test permissions, measure failures and verify fixes. Several vendors can grow with that demand. Repeat purchases and reuse across customers are better evidence of durable pricing power than the number of pilots.'} ${source('https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce','Company funding announcement')} · ${source('#market-map','Company map')}</p>
-    <p>Kalshi’s move from $11B to $40B shows how quickly investors can reprice a market. An exchange attracts traders through existing liquidity. A security vendor has to demonstrate its own feedback loop. In the atlas’s Q3 2026 sample, five of nine comparable unicorn acquisitions closed below the preceding mark. It is a selected set of acquisitions, too small to assign this company an exit probability. ${source('https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation','Kalshi Series G')} · ${financing}</p>
-    <p>A round prices the shares investors bought. Preferred shares can carry payout rights that employee common shares lack. The cap table, senior claims, dilution and sale terms determine how much reaches an option holder. ${study}</p></article>`;
+  return `<article class="th-block"><h3>Can Straiker turn one finding into repeat business?</h3><p>${edition?.market || 'Straiker announced a $64M Series A, bringing reported funding to $85M. Customer retention and repeatable deployment matter more to the long-term case than the size of a financing.'} ${source('https://www.straiker.ai/blog/straiker-raises-64m-series-a-to-secure-the-agentic-workforce','Straiker funding announcement')}</p>
+    <p>Straiker describes a concrete product workflow. A finding from STAR Labs can become a regression test in Ascend AI and a runtime policy in Defend AI. A customer that reruns the test after each release has a reason to keep paying. A finding that travels safely to a second deployment could make the product cheaper to deliver. ${source('https://www.straiker.ai/platform','Straiker platform')}</p>
+    <p><b>What would increase conviction?</b> Two independent customers renew or expand on the same capability, and the second deployment takes less engineering time. Repeated custom work, or data rights that prevent reuse, would weaken the case for a network effect. For the career decision, ask who owns the evaluation and which release or training decision its results can change. ${source('#market-map','Company map')}</p>
+    <p>A round prices the shares investors bought. Preferred shares can carry payout rights that employee common shares lack. The cap table, senior claims, dilution and sale terms determine how much reaches an option holder. ${study} · ${financing}</p></article>`;
 }
 function rentFigure(plan,home){
   const rent=home.rent*home.share/100;
   const takeHome=plan.income*plan.net/1200;
+  const car=edition?.car;
+  const compare=car?[home,edition.currentHome].map(h=>{
+    const m=evaluatePlan(plan,h,car);
+    return `<div class="plan-line"><span>${h.name}</span><b>${signed(m.margin)} / mo</b></div>`;
+  }).join(''):'';
   return `<figure class="th-rent"><figcaption><span class="mini-kicker">MONTHLY CASH · ${b?'WORKING ESTIMATE':'ILLUSTRATION'}</span><h3>Protect the apartment first.</h3></figcaption>
     <p>${exact(rent)} in rent uses ${(100*rent/takeHome).toFixed(1)}% of ${dollars(takeHome)} in estimated take-home. That leaves <b>${exact(takeHome-rent)}</b> for utilities, transport, other spending and savings.</p>
     <div class="th-rent-bar" aria-hidden="true"><i style="width:${Math.min(100,100*rent/takeHome)}%"></i></div>
-    <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} lease split equally. Fees and deposit still need quotes.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p></figure>`;
+    <p class="th-foot">${b?`${home.name} · ${dollars(home.rent)} lease split equally. Fees and deposit still need quotes.`:'Illustrative shared lease and starting pay.'} ${source(b?'#shared-luxury':'#lifestyle','See housing costs')}</p>
+    ${car?`<h4>Monthly margin with the M340i</h4>${compare}<p class="th-foot">Both homes use the same Copilot spending baseline, modeled car costs, ${plan.buffer}% headroom and ${plan.savings}% savings target. Utilities and new parking charges can reduce the margin. ${source('#lifestyle','Edit the comparison')}</p>`:''}</figure>`;
 }
 export function mountConclusion(root){
   const plan=b?baselinePlan(b):{...initialPlan,multiple:1};
@@ -57,7 +62,7 @@ export function mountConclusion(root){
   root.innerHTML=`<header class="section-heading"><div><span class="section-kicker">CLOSING THESIS · 09 DEC 2026</span><h2>${edition?.title || 'Buy the upside you can afford.'}</h2>
     <p class="section-deck">${edition?.lede || 'Favor the role that gives you ownership of a measurable technical result. Give private equity a place in the wealth case only after recurring cash covers the life you want to protect.'}</p></div></header>
     <p class="th-meta">AI-authored assessment · ${b?'Owner-reported terms and public evidence':'Illustrative baseline and public evidence'}</p>
-    ${careerEvidence()}${marketEvidence()}
+    ${marketEvidence()}${careerEvidence()}
     <div class="th-block"><span class="mini-kicker">${b?'OWNER-REPORTED BASELINE':'ILLUSTRATIVE BASELINE'}</span><h3>The price of taking the equity risk</h3>
     <p>${b?`${edition.alternativeName}’s next twelve months total ${dollars(plan.alternative)} ${edition.payBasis}. ${edition.startupName} pays ${dollars(plan.income)} base plus a one-time ${dollars(plan.bonus)} signing payment. That makes the first-year gross gap <b>${dollars(plan.alternative-plan.income-plan.bonus)}</b>. Only year one has that pay baseline. The chart holds both paths flat thereafter.`:`The example compares ${dollars(plan.alternative)} of annual liquid pay with ${dollars(plan.income)} on the startup path. The scenarios carry both figures forward four years.`}</p>
     ${wealthFigure(plan,home)}

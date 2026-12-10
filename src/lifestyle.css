@@ -57,3 +57,6 @@
 .plan-listing{font-size:14px;line-height:1.55;border-inline-start:3px solid var(--gold);padding-inline-start:12px}
 .plan-listing a{text-decoration:underline}
 @media(max-width:420px){.plan-home-choices .plan-choice-grid{grid-template-columns:1fr}}
+.plan-choice:has([value="current"]) .plan-sticker{display:none}
+.plan-choice:has([value="current"]){justify-content:center;padding:20px;grid-template-columns:1fr}
+.plan-choice:has([value="current"]) .plan-choice-price{grid-column:auto;grid-row:auto}

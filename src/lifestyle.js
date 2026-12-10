@@ -1,4 +1,4 @@
-import {housing,transport,initialPlan,evaluatePlan,baselinePlan} from './data/lifestyle.js';
+import {housing,transport,initialPlan,evaluatePlan,baselinePlan,exitScenarios} from './data/lifestyle.js';
 import './lifestyle.css';
 
 const usd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
@@ -21,7 +21,7 @@ const vehicleFields=[
   field('running','Insurance, fuel, parking and upkeep / mo',5000,10,'$')
 ];
 const livingFields=[
-  field('essentials','Other monthly living expenses',20000,25,'$'),field('annual','Annual travel, health and leisure budget',100000,100,'$'),
+  field('essentials','Other monthly spending',20000,25,'$'),field('annual','Annual travel, health and leisure budget',100000,100,'$'),
   field('oneOff','Other first-year purchases',100000,100,'$'),field('buffer','Spending headroom',100,1,'%'),
   field('savings','Cash savings target · % of take-home',95,1,'%')
 ];
@@ -39,8 +39,8 @@ function controls(fields,group,values) {
   return fields.map(({id,label,max,step,unit,min})=>{
     const key='plan-'+group+'-'+id;
     return `<div class="plan-control" data-group="${group}" data-key="${id}">
-      <label for="${key}-value">${label}</label><span class="plan-number"><input id="${key}-value" type="number" min="${min}" max="${max}" step="${unit==='$'?1:step}" value="${values[id]}" aria-label="${label} (${unit})"><small>${unit}</small></span>
-      <input id="${key}" type="range" min="${min}" max="${max}" step="${unit==='$'?1:step}" value="${values[id]}" aria-label="${label} slider (${unit})"></div>`;
+      <label for="${key}-value">${label}</label><span class="plan-number"><input id="${key}-value" type="number" min="${min}" max="${max}" step="${unit==='$' ? 0.01 : step}" value="${values[id]}" aria-label="${label} (${unit})"><small>${unit}</small></span>
+      <input id="${key}" type="range" min="${min}" max="${max}" step="${unit==='$' ? 0.01 : step}" value="${values[id]}" aria-label="${label} slider (${unit})"></div>`;
   }).join('');
 }
 function choices(items,key,label,selected) {
@@ -51,13 +51,20 @@ const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-rea
 const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
 export function mountLifestyle(root,onUpdate) {
   const presets=housing.map(h=>h.id==='sharedLuxury' ? {...h,...__ATLAS_EDITION__?.home} : h);
-  const homes=structuredClone(presets),cars=structuredClone(transport),s={...initialPlan};
+  const edition=__ATLAS_EDITION__;
+  if(edition){
+    const luxury=presets.splice(presets.findIndex(h=>h.id==='sharedLuxury'),1)[0];
+    presets.unshift(luxury,edition.currentHome);
+  }
+  const carPresets=transport.map(car=>car.id==='sedan' && edition?{...car,...edition.car}:car);
+  const defaults=edition?baselinePlan(edition.baseline):initialPlan;
+  const homes=structuredClone(presets),cars=structuredClone(carPresets),s={...defaults};
   const activeHome=()=>homes.find(x=>x.id===s.home),activeCar=()=>cars.find(x=>x.id===s.vehicle);
   const $=selector=>root.querySelector(selector);
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
   <p class="section-deck">Price the life you want to keep, then see how large a startup exit would need to be to cover the pay you give up.</p></div></div>
-  <div class="plan-tools"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>Reset example</button></div>
-  <p class="plan-caption">Illustrative USD amounts unless a listing is cited. Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
+  <div class="plan-tools"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>${edition?'Reset to working baseline':'Reset example'}</button></div>
+  <p class="plan-caption">${edition?'Working budget using the selected lease, M340i and Copilot spending history. Other presets are illustrative.':'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
   <div class="plan-mobile-summary" aria-live="polite" aria-atomic="true"><span data-mobile-label></span><strong data-mobile-value></strong></div>
   <div data-pane="budget" class="plan-layout"><div class="plan-editor">
     ${choices(homes,'home','Where would you live?',s.home)}
@@ -65,6 +72,7 @@ export function mountLifestyle(root,onUpdate) {
     ${detail('Housing costs','<div data-home-fields></div>',true)}
     ${choices(cars,'vehicle','How would you get around?',s.vehicle)}
     ${detail('Transport costs','<div data-car-fields></div>')}
+    ${edition?detail('Copilot spending and car assumptions','<p>'+edition.budgetNote+'</p><p>'+edition.otherNote+'</p>'):''}
     ${detail('Living expenses & savings',controls(livingFields,'plan',s))}
     </div><aside class="plan-receipt" aria-label="Monthly budget">
     <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Money left after saving</h3>
@@ -74,7 +82,7 @@ export function mountLifestyle(root,onUpdate) {
     <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Year 1 balance after target','firstYear')}
     </aside></div>
   <div data-pane="equity" class="plan-layout" hidden><div class="plan-editor"><h3>Set an outcome</h3>
-    <div class="plan-presets"><span>Value multiple</span><button type="button" data-multiple="0.45">Discount · 0.45×</button><button type="button" data-multiple="1">Flat · 1×</button><button type="button" data-multiple="3.64">Kalshi analogy · 3.64×</button></div>
+    <div class="plan-presets"><span>Value multiple</span>${exitScenarios.map(x=>`<button type="button" data-multiple="${x.multiple}">${x.label} · ${x.multiple}×</button>`).join('')}</div>
     <div class="plan-fields">${controls(equityFields,'plan',s)}</div>
     <label class="plan-event">At the comparison date <select data-event><option value="sale">Cash sale at modeled value</option><option value="round">Private financing only</option></select></label>
     ${detail('Grant, horizon & promotion',controls(terms,'plan',s),true)}</div>
@@ -83,11 +91,11 @@ export function mountLifestyle(root,onUpdate) {
     ${line('Cash pay forgone','grossGap')}${line('Modeled company value','modeledValue')}${line('Diluted, vested ownership','share')}${line('Vested exercise cost','exercise')}${line('Modeled option spread','spread')}${line('Realized option proceeds','payout')}
     <hr>${line('Break-even distributable sale','breakEven')}</aside></div>
   ${detail('Income assumptions · both views',controls(payFields,'plan',s),true)}
-  <details class="plan-details"><summary>Model and source notes</summary><div class="plan-notes"><p>Housing uses your selected share of the lease and utilities. The deposit affects first-year cash only. Vehicle financing uses standard monthly amortization of the entered balance. Include purchase taxes and fees in the amount paid or financed. Enter each annual allowance or one-time purchase once. The spending buffer applies to recurring expenses. The savings target is a share of take-home pay.</p>
+  <details class="plan-details"><summary>Model and source notes</summary><div class="plan-notes"><p>Housing uses your selected share of the lease and utilities. The deposit affects first-year cash only. Vehicle financing uses the entered monthly payment where available, or amortizes the entered balance over its term. Include purchase taxes and fees in the amount paid or financed. Enter each annual allowance or one-time purchase once. The spending buffer applies to recurring expenses. The savings target is a share of take-home pay.</p>
   <p>Take-home uses your entered net percentage. The monthly view uses starting recurring pay. Year one includes signing cash, any raise in effect and scheduled loan payments. Enter annual liquid pay that you expect to vest and receive. Taxes on option gains, investment returns and time discounts are excluded.</p>
   <p>The equity model assumes proceeds are distributed pro rata after debt and any senior claims. Vested stake equals original ownership × retained ownership × vested fraction. Cash sale proceeds equal the positive spread after vested exercise cost. Financing-only events have zero realized option proceeds. The break-even sale covers the cumulative gross pay gap at the selected horizon.</p>
-  <p>Kalshi’s financing mark rose from $11B in December 2025 to $40B in October 2026. The preset applies the rounded multiple to your reference value as a hypothetical. Housing is illustrated by layout. The car cutouts depict a G20 four-door M340i and a G82 two-door M4 Competition. Colors are illustrative. Listing details are dated snapshots. Other preset amounts are illustrative.</p>
-  <p><a href="https://news.kalshi.com/p/kalshi-11-billion-valuation-series-e">Kalshi Series E</a> · <a href="https://news.kalshi.com/p/kalshi-series-g-40-billion-valuation">Series G</a> · <a href="#funding">Funding evidence</a> · <a href="https://www.bmwusa.com/vehicles/3-series/3-series-sedan/bmw-3-series-sedan.html/m340i-xdrive-sedan.bmw">BMW 3 Series</a> · <a href="https://www.bmwusa.com/vehicles/m-series/m4-series/m4-series-coupe-2024-g82.html">BMW M4 coupe</a></p></div></details>`;
+  <p>The sale presets scale the entered reference value. Each is a sensitivity test. Housing is illustrated by layout. The car cutouts depict a G20 four-door M340i and a G82 two-door M4 Competition. Colors are illustrative. Listing details are dated snapshots. Other preset amounts are illustrative.</p>
+  <p><a href="#funding">Funding evidence</a> · <a href="https://www.bmwusa.com/vehicles/3-series/3-series-sedan/bmw-3-series-sedan.html/m340i-xdrive-sedan.bmw">BMW 3 Series</a> · <a href="https://www.bmwusa.com/vehicles/m-series/m4-series/m4-series-coupe-2024-g82.html">BMW M4 coupe</a></p></div></details>`;
 
   function refreshChoices(){
     const h=activeHome(), note=$('[data-listing]');
@@ -96,10 +104,10 @@ export function mountLifestyle(root,onUpdate) {
     if(h.note){
       const source=document.createElement('a');
       source.href=h.source;source.textContent='Building leasing map';
-      note.append(h.note+' ',source);
+      note.append(h.note);if(h.source)note.append(' ',source);
     }
     $('[data-home-fields]').innerHTML=controls(housingFields,'home',activeHome());
-    const fields=activeCar().id==='transit'?[field('running','Transit and occasional rides / mo',5000,10,'$')]:vehicleFields;
+    const fields=activeCar().id==='transit'?[field('running','Transit and occasional rides / mo',5000,10,'$')]:activeCar().fixedPayment!=null?[field('fixedPayment','Monthly auto loan payment',10000,.01,'$'),field('running','Fuel and other bundled car costs / mo',10000,.01,'$')]:vehicleFields;
     $('[data-car-fields]').innerHTML=controls(fields,'car',activeCar());
   }
   function mobileResult(){
@@ -155,7 +163,7 @@ export function mountLifestyle(root,onUpdate) {
     if(b.dataset.view)showView(b.dataset.view);
     if(b.dataset.multiple){s.multiple=Number(b.dataset.multiple);sync()}
     if(b.hasAttribute('data-reset')){
-      Object.assign(s,initialPlan);homes.forEach((x,i)=>Object.assign(x,presets[i]));cars.forEach((x,i)=>Object.assign(x,transport[i]));
+      Object.assign(s,defaults);homes.forEach((x,i)=>Object.assign(x,presets[i]));cars.forEach((x,i)=>Object.assign(x,carPresets[i]));
       root.querySelectorAll('[data-choice]').forEach(i=>i.checked=i.value===s[i.dataset.choice]);
       $('[data-event]').value=s.liquidity;sync();
     }
@@ -190,7 +198,7 @@ export function mountLifestyle(root,onUpdate) {
     if(!__ATLAS_EDITION__)return;
     Object.assign(s,baselinePlan(__ATLAS_EDITION__.baseline));
     homes.forEach((x,i)=>Object.assign(x,presets[i]));
-    cars.forEach((x,i)=>Object.assign(x,transport[i]));
+    cars.forEach((x,i)=>Object.assign(x,carPresets[i]));
     root.querySelectorAll('[data-choice]').forEach(i=>i.checked=i.value===s[i.dataset.choice]);
     $('[data-event]').value=s.liquidity;showView('budget');sync();
   });

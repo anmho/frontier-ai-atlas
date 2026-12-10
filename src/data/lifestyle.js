@@ -11,7 +11,7 @@ export const transport = [
   {id:'coupe', name:'BMW M4 Competition', hint:'Two-door sports coupe', balance:65000, apr:7, months:60, upfront:12000, running:650}
 ];
 export const initialPlan = {
-  home:'shared', vehicle:'transit', income:150000, alternative:220000, net:70,
+  home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:220000, net:70,
   essentials:1400, annual:3600, oneOff:1500, buffer:10, savings:15,
   reference:500, multiple:2, ownership:0.08, dilution:25, vest:100, strike:20000,
   years:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
@@ -25,7 +25,7 @@ export function monthlyPayment(principal, annualPercent, months) {
 export function evaluatePlan(s, home, car) {
   const homeCost = (home.rent + home.utilities) * home.share / 100;
   const horizon = s.years * 12;
-  const payment = car.months ? monthlyPayment(car.balance,car.apr,car.months) : 0;
+  const payment = car.fixedPayment ?? (car.months ? monthlyPayment(car.balance,car.apr,car.months) : 0);
   const other = s.essentials + s.annual / 12;
   const recurring = homeCost + payment + car.running + other;
   const spending = recurring * (1 + s.buffer/100);
@@ -36,7 +36,7 @@ export function evaluatePlan(s, home, car) {
   const requiredNet = spending / (1 - s.savings/100);
   const firstYearNet = (s.income + s.bonus + s.raise * Math.max(0,12-s.raiseMonth)/12) * s.net/100;
   // Only scheduled loan installments enter the first year if the remaining term is short.
-  const yearSpend = spending*12 - payment * Math.max(0,12-(car.months || 0)) * (1+s.buffer/100);
+  const yearSpend = spending*12 - payment * (car.fixedPayment == null ? Math.max(0,12-(car.months || 0)) : 0) * (1+s.buffer/100);
   const firstYear = firstYearNet * (1-s.savings/100) - yearSpend - upFront;
   const grossGap = (s.alternative - s.income) * s.years - s.bonus - Math.max(0,horizon-s.raiseMonth)*s.raise/12;
   const share = s.ownership/100 * (1-s.dilution/100) * s.vest/100;
@@ -49,8 +49,10 @@ export function evaluatePlan(s, home, car) {
 }
 
 export function baselinePlan(b) {
-  return {...initialPlan, home:'sharedLuxury',income:b.income,alternative:b.alternative,
+  return {...initialPlan, essentials:b.otherMonthly, annual:0, oneOff:0, income:b.income,alternative:b.alternative,
     bonus:b.bonus,reference:b.reference,ownership:b.options/b.shares*100,
     dilution:b.dilution,strike:b.options*b.unitStrike,multiple:1,
     net:Math.round(b.netMonthly*120000/b.income)/100};
 }
+
+export const exitScenarios = [{label:'Half the reference mark',multiple:0.5},{label:'At the reference mark',multiple:1},{label:'Twice the reference mark',multiple:2}];
