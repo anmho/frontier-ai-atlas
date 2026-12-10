@@ -20,7 +20,7 @@ npm run preview
 
 Production runs on Cloudflare Workers Static Assets at `https://atlas.anmho.com/`. Cloudflare Access protects the full hostname with an owner-only allow policy. The Worker configuration disables the workers.dev subdomain and version preview URLs.
 
-Build with `npm run build`. With an authorized Cloudflare account, publish using `npx wrangler@4 deploy`. Keep the Access application bound to the production hostname. Check signed-out requests to the root and a data file for an Access login redirect. GitHub Actions runs the build on changes. Production publishing uses the authenticated Cloudflare deployment command.
+Build the protected owner edition with `ATLAS_OWNER_EDITION=1 npm run build`, then publish with `npx wrangler@4 deploy` from an authorized Cloudflare account. The owner build reads `.owner-edition/edition.json`, `career-opportunities.json`, `job-relevance.json`, and `home.webp`; keep all four local and out of GitHub Pages or public build artifacts. Keep Cloudflare Access bound to the production hostname and check signed-out requests for an Access login redirect. GitHub Actions builds the public edition only.
 
 ## Content architecture
 
@@ -57,4 +57,4 @@ The six original cut-paper illustrations in `src/assets/plan-*.webp` depict repr
 
 The closing thesis combines the dated research with figures computed by the lifestyle model. The final scenario commentary updates in the browser when the planner or career review changes. Running `npm run build` always produces the public, illustrative edition.
 
-The existing owner deployment supplies local, Git-ignored files in `.owner-edition/` (edition.json and home.webp). Only for the Access-protected custom domain, run `ATLAS_OWNER_EDITION=1 npm run build` followed by `wrangler deploy`. Keep private builds out of GitHub Pages and public artifact uploads. Rebuild normally before using dist for a public preview.
+The owner edition reads local, Git-ignored files in `.owner-edition/` (`edition.json`, `career-opportunities.json`, `job-relevance.json`, and `home.webp`). For the Access-protected custom domain, run `ATLAS_OWNER_EDITION=1 npm run build` followed by `npx wrangler@4 deploy`. Keep private builds out of GitHub Pages and public artifact uploads. Rebuild normally before using `dist` for a public preview.
