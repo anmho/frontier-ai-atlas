@@ -64,3 +64,9 @@
 
 .plan-event select{max-width:100%;min-width:0}
 @media(max-width:800px){.plan-layout{grid-template-columns:minmax(0,1fr)}}
+
+.plan-layout>.plan-receipt{min-width:0;width:100%;box-sizing:border-box}
+.plan-line{min-width:0;align-items:flex-start}
+.plan-line span{min-width:0;flex:1;overflow-wrap:anywhere}
+.plan-line b{flex:0 0 auto;max-width:52%;overflow-wrap:anywhere}
+.plan-receipt p{overflow-wrap:anywhere}
