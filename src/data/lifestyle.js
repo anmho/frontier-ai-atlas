@@ -62,7 +62,7 @@ export function evaluatePlan(s, home, car) {
   const spread = Math.max(0,perShare-s.unitStrike) * s.options * s.vest/100;
   const payout = s.liquidity === 'sale' ? spread : 0;
   // A qualifying ISO sale assumes exercise has already occurred. Basis is at risk.
-  const gainBeforeTax = s.liquidity !== 'sale' ? 0 : s.treatment === 'iso' ? perShare*s.options*s.vest/100-exercise : payout;
+  const gainBeforeTax = s.liquidity !== 'sale' ? 0 : spread;
   let netPayGap = 0;
   let saleYearPay = s.income;
   const modeledExitYear=Math.min(s.years,s.exitYear||s.years);
