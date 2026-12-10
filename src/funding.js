@@ -43,7 +43,7 @@ export function mountFunding(root) {
   const cohortSource = funnel[0].source_url;
   root.innerHTML = `
     <div class="section-heading"><div><span class="section-kicker">VENTURE RESEARCH · DECEMBER 9, 2026</span><h2>From funding round <em>to exit.</em></h2>
-    <p class="section-deck">Follow the cash invested, the price implied by each financing, and what a buyer ultimately paid. Explore the <a href="#lifestyle" data-planner-view="equity">equity scenario sliders</a> to compare employee proceeds with the liquid pay gap.</p></div></div>
+    <p class="section-deck">Follow the cash invested, the price implied by each financing, and what a buyer ultimately paid. Explore the <a href="#equity-upside">equity scenario sliders</a> to compare employee proceeds with the liquid pay gap.</p></div></div>
     <div class="fund-stats">
       <article><h3>${formatPercent(down.value)}</h3><strong>Financings priced down</strong><p>Cooley’s classified deals in Q2 2026, up from 10.9% in Q1. A firm can also sell, close or continue operating without raising another round. ${source(down.source_url,'Cooley report')}</p></article>
       ${acquisitions.slice(0,2).map((r,i)=>`<article><h3>${r.numerator}<small> / ${r.denominator}</small></h3><strong>${i?'Sold below half the last mark':'Sold below the last mark'}</strong><p>${formatPercent(r.value)} of the Q3 2026 unicorn acquisitions with comparable prices in Morningstar’s Exhibit 11. ${i?'Three sold below one quarter of the mark.':'IPOs and reverse mergers are excluded.'} ${source(r.source_url,'Exhibit 11')}</p></article>`).join('')}

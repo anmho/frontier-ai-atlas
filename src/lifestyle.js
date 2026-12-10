@@ -26,11 +26,12 @@ const livingFields=[
   field('savings','Cash savings target · % of take-home',95,1,'%')
 ];
 const equityFields=[
-  field('reference','Reference valuation',10000,1,'$M',1),field('multiple','Value relative to the reference',30,.01,'×'),
-  field('dilution','Future ownership dilution',100,1,'%'),field('vest','Grant vested by comparison date',100,1,'%')
+  field('reference','Reference valuation',10000,1,'$M',1),field('multiple','Value relative to the reference',30,.001,'×'),
+  field('dilution','Future ownership dilution',99,1,'%'),field('vest','Grant vested by comparison date',100,1,'%'),
+  field('preference','Preference haircut on common proceeds',99,1,'%'),field('equityTax','Illustrative effective tax on option gain',95,1,'%')
 ];
 const terms=[
-  field('ownership','Original fully diluted ownership',5,.001,'%'),field('strike','Exercise cost of the entire grant',500000,100,'$'),
+  field('options','Options in the grant',1000000,1,'options'),field('shares','Fully diluted shares at grant',1000000000,1,'shares',1),field('unitStrike','Strike per option',1000,.01,'$'),
   field('years','Comparison horizon',15,1,'yr',1),field('bonus','Startup signing cash',250000,500,'$'),
   field('raise','Hypothetical annual startup raise',400000,1000,'$'),field('raiseMonth','Months before raise takes effect',180,1,'mo')
 ];
@@ -65,7 +66,7 @@ export function mountLifestyle(root,onUpdate) {
   const $=selector=>root.querySelector(selector);
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
   <p class="section-deck">Price the life you want to keep, then see how large a startup exit would need to be to cover the pay you give up.</p></div></div>
-  <div class="plan-tools"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>${edition?'Reset to working baseline':'Reset example'}</button></div>
+  <div class="plan-tools" id="equity-upside" style="scroll-margin-top:85px"><nav aria-label="Scenario views"><button type="button" data-view="budget" aria-pressed="true">Lifestyle budget</button><button type="button" data-view="equity" aria-pressed="false">Equity upside</button></nav><button type="button" data-reset>${edition?'Reset to working baseline':'Reset example'}</button></div>
   <p class="plan-caption">${edition?'Monthly inputs from the repository’s M340i + Chorus preset, with your selected apartment. The hosted lifestyle model adds expense headroom and credits your employee 401(k) toward the savings target.':'Illustrative USD amounts unless a listing is cited.'} Edit any slider or type a value. Your inputs stay in this tab until reload.</p>
   <div class="plan-mobile-summary" aria-live="polite" aria-atomic="true"><span data-mobile-label></span><strong data-mobile-value></strong></div>
   <div data-pane="budget" class="plan-layout"><div class="plan-editor">
@@ -88,14 +89,15 @@ export function mountLifestyle(root,onUpdate) {
     <div class="plan-fields">${controls(equityFields,'plan',s)}</div>
     <label class="plan-event">At the comparison date <select data-event><option value="sale">Cash sale at modeled value</option><option value="round">Private financing only</option></select></label>
     ${detail('Grant, horizon & promotion',controls(terms,'plan',s),true)}</div>
-    <aside class="plan-receipt" aria-label="Equity comparison"><span class="plan-overline">EQUITY COMPARISON · BEFORE TAX</span><h3>Startup path advantage</h3><strong class="plan-total" data-read="advantage"></strong><p data-read="equityNote"></p>
+    <aside class="plan-receipt" aria-label="Equity comparison"><span class="plan-overline">OPTION GRANT · AFTER EXERCISE AND TAX</span><h3>Net option proceeds</h3><strong class="plan-total" data-read="afterTax"></strong><p data-read="equityNote"></p>
     <figure class="plan-plot"><figcaption>Gross cash gap and option proceeds</figcaption><div><span>Pay gap</span><i data-bar="gap"></i></div><div><span>Options</span><i data-bar="options"></i></div></figure>
-    ${line('Cash pay forgone','grossGap')}${line('Modeled company value','modeledValue')}${line('Diluted, vested ownership','share')}${line('Vested exercise cost','exercise')}${line('Modeled option spread','spread')}${line('Realized option proceeds','payout')}
-    <hr>${line('Break-even distributable sale','breakEven')}</aside></div>
+    <p class="plan-equation">Net sale proceeds = vested options × max(0, common price per share − strike) × (1 − effective tax rate).</p>
+    ${line('Cash pay forgone','grossGap')}${line('Modeled company value','modeledValue')}${line('Diluted, vested ownership','share')}${line('Modeled common price per share','perShare')}${line('Vested exercise cost','exercise')}${line('Modeled option spread','spread')}${line('Sale proceeds before tax','payout')}${line('Gross advantage over liquid pay','advantage')}
+    <hr>${line('Break-even sale vs. gross pay gap','breakEven')}</aside></div>
   ${detail('Income assumptions · both views',controls(edition?[...payFields.slice(0,2),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s),true)}
   <details class="plan-details"><summary>Model and source notes</summary><div class="plan-notes"><p>Housing uses your selected share of the lease and utilities. The deposit affects first-year cash only. Vehicle financing uses the entered monthly payment where available, or amortizes the entered balance over its term. Include purchase taxes and fees in the amount paid or financed. Enter each annual allowance or one-time purchase once. The spending buffer applies to recurring expenses. The savings target is a share of take-home pay.</p>
-  <p>The owner edition uses the configurator’s illustrative California paycheck calculation. The public example uses the entered net percentage. The monthly view uses starting recurring pay. Year one includes signing cash, any raise in effect and scheduled loan payments. Enter annual liquid pay that you expect to vest and receive. Taxes on option gains, investment returns and time discounts are excluded.</p>
-  <p>The equity model assumes proceeds are distributed pro rata after debt and any senior claims. Vested stake equals original ownership × retained ownership × vested fraction. Cash sale proceeds equal the positive spread after vested exercise cost. Financing-only events have zero realized option proceeds. The break-even sale covers the cumulative gross pay gap at the selected horizon.</p>
+  <p>The owner edition uses the configurator’s illustrative California paycheck calculation. The public example uses the entered net percentage. The monthly view uses starting recurring pay. Year one includes signing cash, any raise in effect and scheduled loan payments. Enter annual liquid pay that you expect to vest and receive. Net option proceeds use the effective tax rate entered in Equity upside. The gross pay comparison excludes taxes and investment returns.</p>
+  <p>The financial configurator applies dilution and the preference haircut to the sale price per share, subtracts the strike, floors the gain at zero and taxes the vested positive spread. Enter each senior claim once. Vested stake equals original ownership × retained ownership × vested fraction. Cash sale proceeds equal the positive spread after vested exercise cost. Financing-only events have zero realized option proceeds. The break-even sale covers the cumulative gross pay gap at the selected horizon, before tax on both sides. <a href="https://anmho.github.io/financial-configurator/">Financial configurator</a>.</p>
   <p>The sale presets scale the entered reference value. Each is a sensitivity test. Housing is illustrated by layout. The car cutouts depict a G20 four-door M340i and a G82 two-door M4 Competition. Colors are illustrative. Listing details are dated snapshots. Other preset amounts are illustrative.</p>
   <p><a href="#funding">Funding evidence</a> · <a href="https://www.bmwusa.com/vehicles/3-series/3-series-sedan/bmw-3-series-sedan.html/m340i-xdrive-sedan.bmw">BMW 3 Series</a> · <a href="https://www.bmwusa.com/vehicles/m-series/m4-series/m4-series-coupe-2024-g82.html">BMW M4 coupe</a></p></div></details>`;
 
@@ -114,16 +116,16 @@ export function mountLifestyle(root,onUpdate) {
   }
   function mobileResult(){
     const budget=!$('[data-pane="budget"]').hidden;
-    $('[data-mobile-label]').textContent=budget?'Left each month':'Startup path advantage';
-    $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'margin':'advantage')+'"]').textContent;
+    $('[data-mobile-label]').textContent=budget?'Left each month':'Net option proceeds';
+    $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'margin':'afterTax')+'"]').textContent;
   }
   function render(){
     const m=evaluatePlan(s,activeHome(),activeCar());
     const reads={...Object.fromEntries(Object.entries(m).map(([k,v])=>[k,usd(v)])),
-      ...Object.fromEntries(itemFields.map(x=>[x.id,exactUSD(s[x.id])])),...Object.fromEntries(['recurring','headroom','cashSurplus','carCost','target','yearOneListed','upFront','covered'].map(k=>[k,exactUSD(Math.round(m[k]*100)/100)])),homeCost:exactUSD(m.homeCost),alternativeMargin:signed(m.alternativeMargin),margin:(m.margin>0?'+':'')+exactUSD(Math.round(m.margin*100)/100),spending:exactUSD(Math.round(m.spending*100)/100),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
+      ...Object.fromEntries(itemFields.map(x=>[x.id,exactUSD(s[x.id])])),...Object.fromEntries(['recurring','headroom','cashSurplus','carCost','target','yearOneListed','upFront','covered'].map(k=>[k,exactUSD(Math.round(m[k]*100)/100)])),perShare:exactUSD(Math.round(m.perShare*100)/100),homeCost:exactUSD(m.homeCost),alternativeMargin:signed(m.alternativeMargin),margin:(m.margin>0?'+':'')+exactUSD(Math.round(m.margin*100)/100),spending:exactUSD(Math.round(m.spending*100)/100),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
       breakEven:Number.isFinite(m.breakEven)?compact(m.breakEven):'Unreachable',share:(m.share*100).toLocaleString('en-US',{maximumFractionDigits:6})+'%',
       budgetNote:!s.savings && !s.buffer?'Estimated take-home less the entered monthly budget, before any additional savings.':m.margin<0?'Monthly shortfall at your selected savings target.':'Monthly surplus after recurring costs, headroom and your savings target.',
-      equityNote:s.liquidity==='sale'?'At the modeled sale, after exercise and the liquid-pay difference.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
+      equityNote:s.liquidity==='sale'?'Conditional on a cash sale at the selected value. The estimated tax applies only to the positive option gain.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
     root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
     mobileResult();
     for (const h of homes) $('[data-price="'+h.id+'"]').textContent=exactUSD(housingCost(h))+' / mo';
@@ -162,7 +164,10 @@ export function mountLifestyle(root,onUpdate) {
   root.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    if(b.dataset.view)showView(b.dataset.view);
+    if(b.dataset.view){
+      showView(b.dataset.view);
+      history.replaceState(null,'',b.dataset.view==='equity'?'#equity-upside':'#lifestyle');
+    }
     if(b.dataset.multiple){s.multiple=Number(b.dataset.multiple);sync()}
     if(b.hasAttribute('data-reset')){
       Object.assign(s,defaults);homes.forEach((x,i)=>Object.assign(x,presets[i]));cars.forEach((x,i)=>Object.assign(x,carPresets[i]));
@@ -188,6 +193,8 @@ export function mountLifestyle(root,onUpdate) {
     if(e.target.hasAttribute('data-event')){s.liquidity=e.target.value;render()}
   });
   function selectLinkedHome(){
+    if(location.hash==='#equity-upside')showView('equity');
+    if(location.hash==='#lifestyle')showView('budget');
     if(location.hash==='#shared-luxury'){
       showView('budget');
       const choice=$('[value="sharedLuxury"]');

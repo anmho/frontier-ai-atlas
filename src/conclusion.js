@@ -15,7 +15,7 @@ const course=source('#reading-room','Learning resources');
 
 function wealthFigure(plan, home) {
   const model=overrides=>evaluatePlan({...plan,...overrides},home,transport[0]);
-  const flat=model({});
+  const flat=model({multiple:1});
   const exits=[{label:'No liquidity',multiple:0},...exitScenarios];
   const rows=exits.map(({label:name,multiple})=>({name,multiple,...model({multiple})}));
   const max=Math.max(1,...rows.map(r=>Math.abs(r.advantage)));
@@ -24,7 +24,7 @@ function wealthFigure(plan, home) {
     <div class="th-plot">${rows.map(r=>`<div class="th-row"><span>${r.name}<small>${r.multiple?billions(r.modeledValue)+' distributable sale':'$0 realized'}</small></span><div class="th-track" aria-hidden="true"><i class="${r.advantage<0?'loss':'gain'}" style="width:${50*Math.abs(r.advantage)/max}%"></i></div><b>${signed(r.advantage)}</b></div>`).join('')}</div>
     <p class="th-foot">Full vesting, a pro rata distribution to common, flat annual pay and one signing payment. Taxes, debt, preferences and time value can change the result. A financing alone yields $0 of sale proceeds.</p></figure>
     <div class="th-hurdle"><strong>${billions(flat.breakEven)}</strong><p>Distributable sale required to match the <b>${dollars(flat.grossGap)}</b> cash gap. ${b?`A modeled raise to ${dollars(b.promotedBase)} after month ${b.promotionMonth} lowers the hurdle to <b>${billions(model({raise:b.promotedBase-b.income,raiseMonth:b.promotionMonth}).breakEven)}</b>.`:'A higher vested stake lowers the hurdle. More dilution raises it.'}</p></div>
-    ${b?`<p>At the owner-reported financing mark, a distributable sale would pay ${dollars(flat.payout)} after exercise. That leaves ${dollars(flat.grossGap-flat.payout)} of the four-year pay gap uncovered. The question is how much cash can reach common shareholders, and when.</p>`:''}`;
+    ${b?`<p>At the owner-reported financing mark, a sale would pay ${dollars(flat.payout)} after exercise, or ${dollars(flat.afterTax)} after the modeled ${plan.equityTax}% tax. That leaves ${dollars(flat.grossGap-flat.payout)} of the four-year pay gap uncovered. The question is how much cash can reach common shareholders, and when.</p>`:''}`;
 }
 function careerEvidence(){
   const roles=['Research Engineer, Cybersecurity RL','Research Engineer, Code RL (Reinforcement Learning)'].map(name=>bands.find(r=>r.role===name));
@@ -66,11 +66,11 @@ export function mountConclusion(root){
     <div class="th-block"><span class="mini-kicker">${b?'OWNER-REPORTED BASELINE':'ILLUSTRATIVE BASELINE'}</span><h3>The price of taking the equity risk</h3>
     <p>${b?`${edition.alternativeName}’s next twelve months total ${dollars(plan.alternative)} ${edition.payBasis}. ${edition.startupName} pays ${dollars(plan.income)} base plus a one-time ${dollars(plan.bonus)} signing payment. That makes the first-year gross gap <b>${dollars(plan.alternative-plan.income-plan.bonus)}</b>. Only year one has that pay baseline. The chart holds both paths flat thereafter.`:`The example compares ${dollars(plan.alternative)} of annual liquid pay with ${dollars(plan.income)} on the startup path. The scenarios carry both figures forward four years.`}</p>
     ${wealthFigure(plan,home)}
-    <details><summary>Grant assumptions and promotion evidence</summary><p>${b?`The owner reports ${b.options.toLocaleString('en-US')} options at ${exact(b.unitStrike)} against ${(b.shares/1e6)}M shares. With ${plan.dilution}% assumed dilution, the fully vested stake is ${(plan.ownership*(1-plan.dilution/100)).toFixed(3)}%. The ${billions(plan.reference*1e6)} ${edition.roundLabel} is owner-confirmed. The sale values are hypothetical. ${edition.promotion}`:`The example uses ${plan.ownership}% initial ownership, ${plan.dilution}% future dilution, full vesting and ${dollars(plan.strike)} of exercise cost. All sale values are hypothetical.`}</p></details></div>
+    <details><summary>Grant assumptions and promotion evidence</summary><p>${b?`The owner reports ${b.options.toLocaleString('en-US')} options at ${exact(b.unitStrike)} against ${(b.shares/1e6)}M shares. With ${plan.dilution}% assumed dilution, the fully vested stake is ${(plan.options/plan.shares*100*(1-plan.dilution/100)).toFixed(3)}%. The ${billions(plan.reference*1e6)} ${edition.roundLabel} is owner-confirmed. The sale values are hypothetical. ${edition.promotion}`:`The example uses ${(plan.options/plan.shares*100).toFixed(3)}% initial ownership, ${plan.dilution}% future dilution, full vesting and ${dollars(plan.unitStrike*plan.options)} of exercise cost. All sale values are hypothetical.`}</p></details></div>
     ${rentFigure(plan,home)}
     <aside class="th-live"><span class="mini-kicker">YOUR CURRENT PLANNER SETTINGS · RECALCULATED LOCALLY</span><h3>Does this scenario support the move?</h3>
       <p data-live-budget></p><p data-live-equity></p><p data-live-career></p>
-      <div class="th-links">${source('#lifestyle','Edit budget and equity ↗')} · ${source('#career-decision-lab','Review career priorities ↗')}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
+      <div class="th-links">${source('#lifestyle','Edit budget ↗')} · ${source('#equity-upside','Open equity upside ↗')} · ${source('#career-decision-lab','Review career priorities ↗')}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
     </aside>
     <div class="th-final"><span class="mini-kicker">WHAT WOULD CHANGE THE CALL?</span><h3>Make the first 90 days count.</h3><p>${edition?.reversal || 'Favor the liquid-pay path if recurring cash falls short or the startup role lacks access to model outcomes. Revisit the choice when written scope, recurring pay or repeat customer demand changes.'}</p>
     <p>In month one, secure a workload, a baseline and a decision-maker who will use the result. By day 90, demonstrate one reproducible improvement with a quality guardrail. At six months, check whether a second team or customer adopted it and whether the compensation review actually happened. That gives the career move a payoff you can document even if the equity takes years to resolve. ${source('#failure-atlas','Production failure atlas')} · ${course}</p></div>`;
@@ -91,6 +91,6 @@ export function mountConclusion(root){
   return ({plan:s,metrics:m,homeName,carName})=>{
     root.querySelector('[data-live-budget]').textContent=`${homeName} with ${carName} leaves ${signed(m.margin)} per month ${s.buffer || s.savings?'after the entered expenses, headroom and savings target':'after budgeted expenses and before additional savings'}. ${m.margin<0?'Reduce recurring costs or secure more liquid pay before relying on this plan.':'The entered monthly budget clears. Check omitted expenses and the upfront cash requirement of '+dollars(m.upFront)+'.'}`;
     const hurdle=m.grossGap<=0?'Startup liquid pay already covers the comparison.':Number.isFinite(m.breakEven)?'The break-even distributable sale is '+billions(m.breakEven)+'.':'With zero vested ownership, a sale cannot close this pay gap.';
-    root.querySelector('[data-live-equity]').textContent=`Over ${s.years} year${s.years===1?'':'s'}, ${s.liquidity==='round'?'a financing yields zero cash proceeds':'the selected sale yields '+dollars(m.payout)+' after exercise'}. The startup path finishes ${dollars(Math.abs(m.advantage))} ${m.advantage<0?'behind':m.advantage>0?'ahead of':'away from'} the alternative in gross cash. ${hurdle}`;
+    root.querySelector('[data-live-equity]').textContent=`Over ${s.years} year${s.years===1?'':'s'}, ${s.liquidity==='round'?'a financing yields zero cash proceeds':'the selected sale yields '+dollars(m.afterTax)+' after exercise and modeled tax'}. The startup path finishes ${dollars(Math.abs(m.advantage))} ${m.advantage<0?'behind':m.advantage>0?'ahead of':'away from'} the alternative in gross cash. ${hurdle}`;
   };
 }
