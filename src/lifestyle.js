@@ -1,5 +1,6 @@
 import {housing,transport,initialPlan,evaluatePlan,housingCost,baselinePlan} from './data/lifestyle.js';
 import './lifestyle.css';
+import {takeHome} from './data/configurator-tax.js';
 
 const usd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const exactUSD = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2});
@@ -36,7 +37,7 @@ const grantFields=[
 ];
 const terms=[
   field('years','Comparison horizon',15,1,'yr',1),field('bonus','Startup signing cash',250000,500,'$'),
-  field('raise','Hypothetical annual startup raise',400000,1000,'$'),field('raiseMonth','Months before raise takes effect',180,1,'mo')
+  field('raise','Hypothetical annual startup raise',400000,1000,'$'),field('raiseMonth','Months before raise takes effect',180,1,'mo'),field('exitYear','Illustrative liquidity year',15,1,'yr',1)
 ];
 
 function controls(fields,group,values) {
@@ -53,6 +54,11 @@ function choices(items,key,label,selected) {
 }
 const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-read="${key}"></b></div>`;
 const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
+function renderPayTimeline(years, equityAfterTax, hasSale, exitYear) {
+  const max=Math.max(1,...years.flatMap(y=>[y.snap,y.startup]));
+  return `<div class="pay-timeline-legend"><span><i class="snap"></i>Snap · liquid pay</span><span><i class="startup"></i>Straiker · take-home</span></div>${years.map(y=>`<div class="pay-timeline-row"><b class="timeline-year">Year ${y.year}</b><div class="timeline-bars"><span class="timeline-bar snap" style="width:${100*y.snap/max}%"><small>Snap ${usd(y.snap)}</small></span><span class="timeline-bar startup" style="width:${100*y.startup/max}%"><small>Straiker ${usd(y.startup)}</small></span>${hasSale&&y.year===exitYear?`<strong class="timeline-equity">Exit proceeds ${usd(equityAfterTax)}</strong>`:''}</div></div>`).join('')}`;
+}
+
 export function mountLifestyle(root,onUpdate) {
   const presets=housing.map(h=>({fees:0,parking:0,...h})).map(h=>h.id==='sharedLuxury' ? {...h,...__ATLAS_EDITION__?.home} : h);
   const edition=__ATLAS_EDITION__;
@@ -64,7 +70,8 @@ export function mountLifestyle(root,onUpdate) {
   const defaults=edition?baselinePlan(edition.baseline):initialPlan;
   const homes=structuredClone(presets),cars=structuredClone(carPresets),s={...defaults};
   const itemFields=(defaults.items || []).map((x,i)=>field('expense'+i,x.label,10000,1,'$'));
-  const expenses=edition?[...itemFields,...livingFields.filter(x=>!['essentials','annual'].includes(x.id)).map(x=>x.id==='savings'?{...x,label:'Total savings target including 401(k) · %'}:x)]:livingFields;
+  const expenses=edition?[...itemFields,...livingFields.filter(x=>!['essentials','annual','savings'].includes(x.id)).map(x=>x.id==='savings'?{...x,label:'Total savings target including 401(k) · %'}:x)]:livingFields.filter(x=>x.id!=='savings');
+  const savingsField=livingFields.find(x=>x.id==='savings');
   const activeHome=()=>homes.find(x=>x.id===s.home),activeCar=()=>cars.find(x=>x.id===s.vehicle);
   const $=selector=>root.querySelector(selector);
   root.innerHTML=`<div class="section-heading"><div><span class="section-kicker">CAREER FINANCE · SCENARIO PLANNER</span><h2>Equity &amp; <em>everyday life.</em></h2>
@@ -79,10 +86,10 @@ export function mountLifestyle(root,onUpdate) {
     ${choices(cars,'vehicle','How would you get around?',s.vehicle)}
     ${detail('Transport costs','<div data-car-fields></div>')}
     ${edition?detail('Source assumptions and one-time costs','<p>'+edition.budgetNote+'</p><p>'+edition.otherNote+'</p><p><a href="https://anmho.github.io/financial-configurator/">Hosted lifestyle model</a> · <a href="https://github.com/anmho/financial-configurator/blob/272ba96ae877d14d9d229f70ce8227b74fe2cdd1/index.html">Itemized source preset</a> · <a href="https://anmho.github.io/sf-luxury-2b2b-ranking/">Building fee and parking research</a></p>'):''}
-    ${detail('Living expenses & savings',controls(expenses,'plan',s))}
+    ${detail('Living expenses & headroom',controls(expenses,'plan',s))}${controls([savingsField],'plan',s)}
     </div><aside class="plan-receipt" aria-label="Monthly budget">
-    <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Left after the savings target</h3>
-    <strong class="plan-total" data-read="margin"></strong><p data-read="budgetNote"></p>
+    <span class="plan-overline">MONTHLY BUDGET · STARTUP PATH</span><h3>Left after monthly expenses</h3>
+    <strong class="plan-total" data-read="cashSurplus"></strong><p data-read="budgetNote"></p><div class="plan-after-target"><span>Left after savings target</span><strong data-read="margin"></strong></div>
     <div class="plan-ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
     ${line('Housing including parking & fees','homeCost')}${line('Vehicle including fuel','carCost')}${edition?itemFields.map(x=>line(x.label,x.id)).join(''):line('Living expenses & annual allowances','other')}${line('Listed monthly spending','recurring')}${line('Expense headroom','headroom')}${line('Spending with headroom','spending')}${line('Cash left after all-in costs','cashSurplus')}${line('Additional cash savings target','target')}${line('Take-home pay','netPay')}
     <hr>${line('Alternative monthly margin','alternativeMargin')}${line('Take-home needed / month','requiredNet')}${line('Upfront cash needed','upFront')}${line('Purchases covered by annual allowances','covered')}${line('Year 1 listed cash outlay','yearOneListed')}${line('Year 1 balance after target','firstYear')}
@@ -102,7 +109,7 @@ export function mountLifestyle(root,onUpdate) {
     <p data-read="equityNote"></p><p data-read="taxNote"></p><hr>
     <h3>${edition?.alternativeName || 'Alternative'} baseline</h3>
     ${line('Annual liquid compensation','alternative')}${line((edition?.startupName || 'Startup')+' annual starting pay','income')}${line('Gross liquid pay forgone over horizon','grossGap')}${line('After-tax pay forgone over horizon','netPayGap')}${line('Startup advantage after tax','netAdvantage')}
-    <p data-read="comparisonNote"></p>
+    <p data-read="comparisonNote"></p><figure class="equity-timeline"><figcaption><span class="plan-overline">YEAR-BY-YEAR · AFTER TAX PAY</span><h4>Cash compensation and exit timing</h4><p>Annual take-home pay with the assumed option sale shown in its selected year. No investment growth is included.</p></figcaption><div data-pay-timeline></div></figure>
     ${detail('Gross comparison',line('Gross advantage over liquid pay','advantage')+line('Break-even sale vs. gross pay gap','breakEven'))}
     </aside></div>
   ${detail('Income assumptions · both views',controls(edition?[...payFields.slice(0,2),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s))}
@@ -127,19 +134,26 @@ export function mountLifestyle(root,onUpdate) {
   }
   function mobileResult(){
     const budget=!$('[data-pane="budget"]').hidden;
-    $('[data-mobile-label]').textContent=budget?'Left each month':'After-tax grant gain';
-    $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'margin':'afterTax')+'"]').textContent;
+    $('[data-mobile-label]').textContent=budget?'Left after expenses':'After-tax grant gain';
+    $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'cashSurplus':'afterTax')+'"]').textContent;
   }
   function render(){
     const m=evaluatePlan(s,activeHome(),activeCar());
     const reads={...Object.fromEntries(Object.entries(m).map(([k,v])=>[k,usd(v)])),
       ...Object.fromEntries(itemFields.map(x=>[x.id,exactUSD(s[x.id])])),...Object.fromEntries(['recurring','headroom','cashSurplus','carCost','target','yearOneListed','upFront','covered'].map(k=>[k,exactUSD(Math.round(m[k]*100)/100)])),perShare:exactUSD(Math.round(m.perShare*100)/100),homeCost:exactUSD(m.homeCost),alternativeMargin:signed(m.alternativeMargin),margin:(m.margin>0?'+':'')+exactUSD(Math.round(m.margin*100)/100),spending:exactUSD(Math.round(m.spending*100)/100),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
       breakEven:Number.isFinite(m.breakEven)?compact(m.breakEven):'Unreachable',share:(m.share*100).toLocaleString('en-US',{maximumFractionDigits:6})+'%',
-      budgetNote:!s.savings && !s.buffer?'Estimated take-home less the entered monthly budget, before any additional savings.':m.margin<0?'Monthly shortfall at your selected savings target.':'Monthly surplus after recurring costs, headroom and your savings target.',
+      budgetNote:'Monthly take-home after listed expenses and expense headroom. The smaller figure below subtracts your savings target.',
       taxNote:s.treatment==='iso'?'Qualifying ISO scenario for a single California filer. Hold the shares more than one year after exercise and more than two years after grant. Exercise-year AMT and later credits are excluded.':s.treatment==='nso'?'Assumes same-day NSO exercise and sale. The spread is wage income.':'Uses the financial configurator’s editable effective rate.',
-      comparisonNote:`Projection over ${s.years} years at flat ${edition?.alternativeName || "alternative"} pay. Includes the startup signing payment of ${usd(s.bonus)} and any entered raise. After-tax pay and grant gains are compared without reinvestment.`,
+      comparisonNote:`Projection over ${s.years} years at flat ${edition?.alternativeName || "alternative"} pay. Includes the startup signing payment of ${usd(s.bonus)} and any entered raise. The illustrative option sale occurs in year ${Math.min(s.years,s.exitYear||4)}. No investment growth is included.`,
       equityNote:s.liquidity==='sale'?'Gain is net of the exercise price. After-tax gain also deducts the estimated sale tax.':'A financing can change the paper mark. Realized option proceeds here are $0.'};
     root.querySelectorAll('[data-read]').forEach(e=>{e.textContent=reads[e.dataset.read]});
+    const netOf=gross=>s.retirement==null?gross*s.net/100:takeHome(gross,{retirement401k:s.retirement});
+    const timeline=Array.from({length:s.years},(_,i)=>{
+      const months=Math.min(12,Math.max(0,(i+1)*12-s.raiseMonth));
+      const start=s.income+s.raise*months/12+(i===0?s.bonus:0);
+      return {year:i+1,snap:netOf(s.alternative),startup:netOf(start)};
+    });
+    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,m.afterTax,s.liquidity==='sale',Math.min(s.years,s.exitYear||4));
     mobileResult();
     for (const h of homes) $('[data-price="'+h.id+'"]').textContent=exactUSD(housingCost(h))+' / mo';
     for (const car of cars) $('[data-price="'+car.id+'"]').textContent=usd(evaluatePlan(s,activeHome(),car).carCost)+' / mo';

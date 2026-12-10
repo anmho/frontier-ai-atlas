@@ -14,8 +14,8 @@ export const transport = [
 export const initialPlan = {
   home:'sharedLuxury', vehicle:'sedan', income:150000, alternative:220000, net:70,
   essentials:1400, annual:3600, oneOff:1500, buffer:10, savings:15,
-  reference:500, exitBillions:1, treatment:"iso", options:40000, shares:50000000, unitStrike:.5, dilution:40, vest:100, equityTax:36, preference:0,
-  years:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
+  reference:500, exitBillions:1, treatment:"iso", options:50000, shares:50000000, unitStrike:.5, dilution:30, vest:100, equityTax:36, preference:0,
+  years:4, exitYear:4, bonus:0, raise:0, raiseMonth:12, liquidity:'sale'
 };
 
 export function monthlyPayment(principal, annualPercent, months) {
@@ -63,9 +63,11 @@ export function evaluatePlan(s, home, car) {
   const gainBeforeTax = s.liquidity !== 'sale' ? 0 : s.treatment === 'iso' ? perShare*s.options*s.vest/100-exercise : payout;
   let netPayGap = 0;
   let saleYearPay = s.income;
+  const modeledExitYear=Math.min(s.years,s.exitYear||s.years);
   for(let year=0;year<s.years;year++){
     const raisedMonths=Math.min(12,Math.max(0,(year+1)*12-s.raiseMonth));
-    saleYearPay=s.income+s.raise*raisedMonths/12+(year===0?s.bonus:0);
+    const yearPay=s.income+s.raise*raisedMonths/12+(year===0?s.bonus:0);
+    if(year+1===modeledExitYear)saleYearPay=yearPay;
     netPayGap+=paycheck(s.alternative)-paycheck(saleYearPay);
   }
   const saleTax=optionSaleTax(gainBeforeTax,saleYearPay,s.retirement ?? 0,s.treatment,s.equityTax);
