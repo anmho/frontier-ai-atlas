@@ -55,7 +55,7 @@ function choices(items,key,label,selected) {
 }
 const line=(label,key)=>`<div class="plan-line"><span>${label}</span><b data-read="${key}"></b></div>`;
 const detail=(title,body,open=false)=>`<details class="plan-details" ${open?'open':''}><summary>${title}</summary><div class="plan-fields">${body}</div></details>`;
-function renderPayTimeline(years,paperGrant,mode,labels) {
+function renderPayTimeline(years,paperGrant,mode,labels,promotionNote) {
   const annualRows=years.map(y=>({...y,combined:y.startup+y.paper}));
   const rows=[...annualRows,{
     year:`${years.length}-year total`,
@@ -70,7 +70,7 @@ function renderPayTimeline(years,paperGrant,mode,labels) {
   const method=paperGrant.offer
     ? `The financing and preferred-price inputs are modeled scenarios, not a completed or announced valuation. Bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution. Option value is divided evenly across ${years.length} years and is net of exercise cost; ${mode==='afterTax'?'it also deducts modeled sale tax.':'sale tax is not deducted.'} Option value is not cash or a promised payout.`
     : `Bars use the selected ${compact(paperGrant.exitValue)} exit scenario and ${paperGrant.dilution}% cumulative dilution. Option value is after exercise cost, divided evenly across ${years.length} years${mode==='afterTax'?' and after modeled sale tax':''}. It is a scenario value, not annual cash compensation or a promised payout.`;
-  return `<div class="pay-timeline-legend"><span><i class="startup"></i>${labels.startup} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="snap"></i>${labels.alternative} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="paper"></i>${labels.startup} · liquid + ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'}</span></div>${rows.map(y=>{const scale=y.total?totalMax:annualMax;return `<div class="pay-timeline-row${y.total?' pay-timeline-total':''}"><b class="timeline-year">${y.total?`${years.length}-year total`:`Year ${y.year}`}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/scale}%"></span><small class="timeline-value">${usd(y.startup)}</small></div><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/scale}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar combined" style="width:${100*y.combined/scale}%"><i style="width:${y.combined?100*y.startup/y.combined:0}%"></i></span><small class="timeline-value">${usd(y.combined)}</small></div>${y.total?'':`<small class="timeline-paper">Includes ${usd(y.paper)} ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'} spread evenly</small>`}</div></div>`}).join('')}<p class="timeline-method">${method}</p>`;
+  return `<div class="pay-timeline-legend"><span><i class="startup"></i>${labels.startup} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="snap"></i>${labels.alternative} · ${mode==='afterTax'?'take-home':'gross liquid pay'}</span><span><i class="paper"></i>${labels.startup} · liquid + ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'}</span></div>${promotionNote?`<p class="timeline-scenario">${promotionNote}</p>`:''}${rows.map(y=>{const scale=y.total?totalMax:annualMax;return `<div class="pay-timeline-row${y.total?' pay-timeline-total':''}"><b class="timeline-year">${y.total?`${years.length}-year total`:`Year ${y.year}`}</b><div class="timeline-bars"><div class="timeline-entry"><span class="timeline-bar startup" style="width:${100*y.startup/scale}%"></span><small class="timeline-value">${usd(y.startup)}</small></div><div class="timeline-entry"><span class="timeline-bar snap" style="width:${100*y.snap/scale}%"></span><small class="timeline-value">${usd(y.snap)}</small></div><div class="timeline-entry"><span class="timeline-bar combined" style="width:${100*y.combined/scale}%"><i style="width:${y.combined?100*y.startup/y.combined:0}%"></i></span><small class="timeline-value">${usd(y.combined)}</small></div>${y.total?'':`<small class="timeline-paper">Includes ${usd(y.paper)} ${mode==='afterTax'?'after-tax option proceeds':'option gain after exercise'} spread evenly</small>`}</div></div>`}).join('')}<p class="timeline-method">${method}</p>`;
 }
 
 export function mountLifestyle(root,onUpdate) {
@@ -117,7 +117,7 @@ export function mountLifestyle(root,onUpdate) {
     <div class="plan-assumptions-menu">
       <button class="plan-adjust-trigger" type="button" data-assumptions-toggle aria-expanded="false" aria-controls="equity-assumptions"><span>Adjust assumptions</span><small>Regular &amp; advanced</small><i aria-hidden="true"></i></button>
       <div class="plan-assumptions-panel" id="equity-assumptions" data-assumptions-panel hidden>
-      <section class="assumption-group" aria-label="Regular assumptions"><h4>Regular</h4><div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}${controls(edition?[...ownerPayFields.slice(0,3),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s)}</div></section>
+      <section class="assumption-group" aria-label="Regular assumptions"><h4>Regular</h4>${edition?`<label class="plan-event">Straiker pay progression <select data-promotion-scenario><option value="none">Signed base · no raise assumed</option><option value="month3">Illustrative $${edition.baseline.promotedBase.toLocaleString('en-US')} base after 3 months</option><option value="month6">Illustrative $${edition.baseline.promotedBase.toLocaleString('en-US')} base after 6 months</option><option value="custom">Custom pay change</option></select></label><p class="plan-event-note">A reported peer recalibration within 3 months supports asking for an early review; it does not establish your raise timing or amount.</p>`:''}<div class="plan-fields">${controls(equityFields,'plan',s)}${line('Total exercise cost at selected vesting','exercise')}${controls(edition?[...ownerPayFields.slice(0,3),field('retirement','Annual employee 401(k)',50000,1,'$')]:payFields,'plan',s)}</div></section>
       <details class="plan-details assumption-advanced"><summary>Advanced</summary><div class="plan-fields"><label class="plan-event">Sale tax treatment <select data-treatment><option value="iso">Qualifying ISO sale · long-term capital gain</option><option value="nso">Nonqualified options · exercise and sell together</option><option value="flat">Financial configurator · flat effective rate</option></select></label><div data-flat-tax hidden>${controls([field('equityTax','Effective tax on option gain',95,1,'%')],'plan',s)}</div>${detail('Vesting, company shares & sale terms',controls(grantFields,'plan',s)+'<label class="plan-event">Liquidity event <select data-event><option value="sale">Cash sale</option><option value="round">Private financing only</option></select></label>')}${detail('Pay comparison assumptions',controls(terms,'plan',s))}${detail('Tax and model assumptions','<p data-read="taxNote"></p><p data-read="comparisonNote"></p>')}${detail('Gross comparison',line('Gross advantage over liquid pay','advantage')+line('Break-even sale vs. gross pay gap','breakEven'))}</div></details>
       </div>
     </div>
@@ -156,6 +156,7 @@ export function mountLifestyle(root,onUpdate) {
     $('[data-mobile-value]').textContent=$('[data-read="'+(budget?'cashSurplus':'afterTax')+'"]').textContent;
   }
   function render(){
+    const promotionSelect=$('[data-promotion-scenario]');if(promotionSelect){const raise=(edition.baseline.promotedBase||s.income)-s.income;promotionSelect.value=s.raise===0?'none':s.raise===raise&&s.raiseMonth===3?'month3':s.raise===raise&&s.raiseMonth===6?'month6':'custom'}
     const m=evaluatePlan(s,activeHome(),activeCar());
     const reads={...Object.fromEntries(Object.entries(m).map(([k,v])=>[k,usd(v)])),
       ...Object.fromEntries(itemFields.map(x=>[x.id,exactUSD(s[x.id])])),...Object.fromEntries(['recurring','headroom','cashSurplus','carCost','target','yearOneListed','upFront','covered'].map(k=>[k,exactUSD(Math.round(m[k]*100)/100)])),perShare:exactUSD(Math.round(m.perShare*100)/100),homeCost:exactUSD(m.homeCost),alternativeMargin:signed(m.alternativeMargin),margin:(m.margin>0?'+':'')+exactUSD(Math.round(m.margin*100)/100),spending:exactUSD(Math.round(m.spending*100)/100),firstYear:signed(m.firstYear),advantage:signed(m.advantage),modeledValue:compact(m.modeledValue),
@@ -178,7 +179,8 @@ export function mountLifestyle(root,onUpdate) {
     });
     $('[data-timeline-label]').textContent=`YEAR-BY-YEAR · ${timelineMode==='afterTax'?'AFTER TAX':'GROSS'} USD`;
     root.querySelectorAll('[data-timeline-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.timelineMode===timelineMode)));
-    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{exitValue:s.exitBillions*1e9,dilution:s.dilution,offer:edition?.offer,options:s.options},timelineMode,{startup:edition?.startupName||'Startup',alternative:edition?.alternativeName||'Alternative'});
+    const promotionNote=edition?(s.raise>0?`Illustrative pay scenario: $${(s.income+s.raise).toLocaleString('en-US')} base after ${s.raiseMonth} months. This raise is not in the signed offer.`:`Signed-pay baseline: $${s.income.toLocaleString('en-US')} base; no unawarded raise assumed.`):'';
+    $('[data-pay-timeline]').innerHTML=renderPayTimeline(timeline,{exitValue:s.exitBillions*1e9,dilution:s.dilution,offer:edition?.offer,options:s.options},timelineMode,{startup:edition?.startupName||'Startup',alternative:edition?.alternativeName||'Alternative'},promotionNote);
     mobileResult();
     for (const h of homes) $('[data-price="'+h.id+'"]').textContent=exactUSD(housingCost(h))+' / mo';
     for (const car of cars) $('[data-price="'+car.id+'"]').textContent=usd(evaluatePlan(s,activeHome(),car).carCost)+' / mo';
@@ -195,6 +197,7 @@ export function mountLifestyle(root,onUpdate) {
   }
   function sync(){
     $('[data-treatment]').value=s.treatment;
+    const promo=$('[data-promotion-scenario]');if(promo){const delta=(edition.baseline.promotedBase||s.income)-s.income;promo.value=s.raise===0?'none':s.raise===delta&&s.raiseMonth===3?'month3':s.raise===delta&&s.raiseMonth===6?'month6':'custom'}
     refreshChoices();
     root.querySelectorAll('.plan-control').forEach(row=>{
       const v=groupState(row)[row.dataset.key];
@@ -265,6 +268,13 @@ export function mountLifestyle(root,onUpdate) {
     if(e.target.dataset.choice){s[e.target.dataset.choice]=e.target.value;sync()}
     if(e.target.hasAttribute('data-treatment')){s.treatment=e.target.value;render()}
     if(e.target.hasAttribute('data-event')){s.liquidity=e.target.value;render()}
+    if(e.target.hasAttribute('data-promotion-scenario')){
+      const base=edition?.baseline.promotedBase||s.income;
+      if(e.target.value==='none'){s.raise=0;s.raiseMonth=12}
+      if(e.target.value==='month3'){s.raise=base-s.income;s.raiseMonth=3}
+      if(e.target.value==='month6'){s.raise=base-s.income;s.raiseMonth=6}
+      sync();
+    }
   });
   function selectLinkedHome(){
     if(location.hash==='#equity-upside')showView('equity');
