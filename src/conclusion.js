@@ -4,6 +4,7 @@ import './conclusion.css';
 
 const dollars=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const exact=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const externalIcon = '<svg class="external-mark" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5"/></svg>';
 const billions=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':dollars(n/1e6)+'M';
 const signed=n=>(n>0?'+':'')+dollars(n);
 const edition=__ATLAS_EDITION__;
@@ -81,7 +82,7 @@ export function mountConclusion(root){
     ${rentFigure(plan,home)}
     <aside class="th-live"><span class="mini-kicker">YOUR CURRENT PLANNER SETTINGS · RECALCULATED LOCALLY</span><h3>Does this scenario support the move?</h3>
       <p data-live-budget></p><p data-live-equity></p><p data-live-career></p>
-      <div class="th-links">${source('#lifestyle','Edit budget ↗')} · ${source('#equity-upside','Open equity upside ↗')} · ${source('#career-decision-lab','Review career priorities ↗')}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
+      <div class="th-links">${source('#lifestyle',`Edit budget ${externalIcon}`)} · ${source('#equity-upside',`Open equity upside ${externalIcon}`)} · ${source('#career-decision-lab',`Review career priorities ${externalIcon}`)}${b?' · <button type="button" data-baseline>Load working pay, grant and housing assumptions</button>':''}</div>
     </aside>
     <div class="th-final"><span class="mini-kicker">WHAT WOULD CHANGE THE CALL?</span><h3>Make the first 90 days count.</h3><p>${edition?.reversal || 'Favor the liquid-pay path if recurring cash falls short or the startup role lacks access to model outcomes. Revisit the choice when written scope, recurring pay or repeat customer demand changes.'}</p>
     ${edition?.decisionPlan?`<section class="th-decision-plan" aria-label="Recommended career decision plan"><p>${edition.decisionPlan.recommendation}</p><ol>${edition.decisionPlan.milestones.map(m=>`<li><b>${escapeHtml(m.when)}</b><span>${escapeHtml(m.action)}</span></li>`).join('')}</ol><p class="th-foot">${escapeHtml(edition.decisionPlan.compensationContext)}</p></section>`:`<p>In month one, secure a workload, a baseline and a decision-maker who will use the result. By day 90, demonstrate one reproducible improvement with a quality guardrail. At six months, check whether a second team or customer adopted it and whether the compensation review actually happened. That gives the career move a payoff you can document even if the equity takes years to resolve.</p>`} <p>${source('#failure-atlas','Production failure atlas')} · ${course}</p></div>`;
